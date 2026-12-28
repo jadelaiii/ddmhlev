@@ -1,0 +1,1911 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#285c5b"><meta name="application-name" content="環保出坡"><meta name="apple-mobile-web-app-title" content="環保出坡"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png"><title>環保出坡義工登記</title>
+<style>*{box-sizing:border-box}
+:root{--ink:#1b3544;--green:#216177;--line:#dce7eb;--muted:#506977;--pale:#e4f1f4;font:100%/1.55 "Microsoft JhengHei","PingFang TC",system-ui,sans-serif;color:var(--ink);background:#f6f9fa}
+body,h1,h2,h3,p{margin:0}
+button,input{font:inherit;color:inherit}
+button{background:none;border:none;padding:0;cursor:pointer;font-weight:600}
+button:hover{color:var(--green);background:#edf6f9}
+button:disabled{cursor:default;opacity:.56}
+:focus-visible{outline:3px solid #cd7510;outline-offset:2px}
+button,.row,.pill,h1,h2,h3,.area,.head,.line{display:flex;align-items:center;gap:9px}
+.spread{justify-content:space-between}
+.wrap{max-width:1200px;width:93%;margin:auto}
+header{background:white;border-bottom:1px solid var(--line)}
+header .wrap{min-height:76px}
+h1{font-size:1.38rem;letter-spacing:1px;font-weight:750}
+.mark{width:41px;height:41px;margin-right:3px}
+.ico{width:1.2em;height:1.2em;flex:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;fill:none}
+.refresh{border:1px solid #d4e2e7;padding:8px 13px;border-radius:9px;margin-left:14px}
+.banner{position:relative;isolation:isolate;overflow:hidden;margin:24px 0;border-radius:18px;background:linear-gradient(108deg,#dff2e9,#edf7ed 64%,#deefe5);padding:21px 32px;min-height:174px}
+.scene{height:100%;position:absolute;bottom:0;right:0;z-index:-1;max-width:60%}
+main{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:22px;align-items:start;padding-bottom:50px}
+.card,dialog{border:1px solid var(--line);border-radius:17px;background:white;box-shadow:0 3px 10px #21473305}
+.card{overflow:hidden}
+h2{font-size:1.25rem;letter-spacing:.6px}
+h2 .ico{color:var(--green)}
+.top{padding:21px 23px 16px}
+.seg button,.floors button{border-radius:7px;padding:6px 13px;font-size:.9375rem;color:#48636f;white-space:nowrap;justify-content:center}
+.floors [aria-pressed=true],.primary,.primary:hover{background:var(--green);color:white;border-color:var(--green)}
+.head,.line{display:grid;grid-template-columns:34% 21% minmax(0,1fr);gap:0}
+h3{font-size:1rem;padding:11px 23px;background:#eaf3f6;color:#295a6f}
+h3 span{font-size:.875rem;font-weight:500;color:var(--muted)}
+input[type=checkbox]{margin:0;width:22px;height:22px;flex:none;accent-color:var(--green);cursor:pointer}
+.entry{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;row-gap:1px}
+.entry time{white-space:nowrap;font-variant-numeric:tabular-nums}
+.entry b{color:var(--ink)}
+aside{position:sticky;top:14px}
+#form{padding:22px 23px}
+#form h2{margin-bottom:16px}
+#basket{background:#f3f7f9;padding:14px 15px;border-radius:11px;max-height:26vh;overflow:auto;margin-bottom:20px}
+#basket b{color:var(--green)}
+#basket p,.hint,footer{font-size:.9rem;color:var(--muted);margin-top:6px}
+#chips{display:flex;flex-wrap:wrap;gap:7px}
+#chips button{font-size:.875rem;border-radius:6px;background:#deedf1;padding:5px 8px;gap:6px;color:#16576a;margin-top:6px}
+#chips button:hover{background:#c7e2ec}
+#clear{font-size:.875rem;text-decoration:underline}
+.field{font-weight:600;display:block;margin:16px 0 7px}
+.field em{color:#ba511d;font-style:normal}
+.field small{font-size:.875rem;color:var(--muted);font-weight:400}
+input:not([type=checkbox]){border:1px solid #c4d4db;padding:10px 12px;border-radius:9px;width:100%;min-width:0;height:47px;background:white}
+.primary{justify-content:center;font-size:1.06rem;min-height:50px;border-radius:10px;width:100%;margin-top:22px}
+.primary:hover{background:#18495d}
+.hint{margin:15px 4px;line-height:1.75}
+#info{line-height:1.65;font-size:.94rem;color:#8b410f;background:#fff1dc;border-radius:9px;padding:12px;margin-bottom:14px}
+#alert{font-size:.94rem;color:#aa350f;margin-top:10px}
+#alert:empty{display:none}
+#toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#1b4052;color:white;z-index:5;box-shadow:0 4px 18px #14382a18;padding:14px 20px;border-radius:12px;width:max-content;max-width:92vw}
+#toast button{color:#fff5bd;text-decoration:underline;margin-left:8px;padding:4px;flex:none}
+#toast button:hover{background:#275064}
+dialog{color:inherit;padding:0;width:min(92%,460px);max-height:90dvh}
+dialog::backdrop{background:#102c3966}
+#history{padding:22px}
+#history .entry{border-top:1px solid var(--line);padding:13px 0}
+#history p{color:var(--muted);margin:6px 0 15px}
+.close{padding:7px}
+.empty{padding:45px 18px;text-align:center;color:var(--muted)}
+.mobile,[hidden]{display:none!important}
+@media(max-width:1050px){main{grid-template-columns:minmax(0,1fr) 300px;gap:15px}.top,.head,.line,h3,#form{padding-inline:16px}.floors{padding-inline:16px}.floors button{padding-inline:12px}.head small{display:block;margin:0}.seg button{padding-inline:9px}.area{gap:8px}.scene{max-width:54%}}
+@media(max-width:850px){
+main{display:block;padding-bottom:106px}
+aside,#date,.refresh span,.head,.wide{display:none!important}
+.mobile{display:flex!important}
+.wrap{width:94%}
+header .wrap{min-height:62px}
+h1{font-size:1.17rem;gap:6px}
+.mark{width:34px;height:34px}
+.refresh{padding:10px}
+.banner{padding:15px 18px;margin:14px 0;min-height:138px}
+.scene{width:57%;height:auto;right:-5%}
+#dock{position:fixed;bottom:0;left:0;right:0;background:white;padding:11px 4% calc(11px + env(safe-area-inset-bottom));box-shadow:0 -3px 15px #183f3412;z-index:2;border-top:1px solid var(--line)}
+#dock .primary{width:auto;padding:0 22px;margin:0}
+#toast{bottom:100px}
+.top{padding:16px 14px 12px}
+.top h2{font-size:1.09rem}
+.top h2 .ico{display:none}
+#form{padding:20px}
+}
+@media(max-width:560px){.scene{max-width:none;width:285px;right:-36px}.banner{min-height:149px}.track{width:42%}.nums{gap:9px}.nums b{font-size:1.58rem;margin-right:3px}.nums span{font-size:.89rem}.banner h2{gap:7px}.top{flex-wrap:wrap}.top h2{font-size:1.05rem}.seg button{padding:6px 7px}}
+@media(max-width:390px){.scene{width:240px}.top{gap:7px}.seg{flex:1}.seg button{flex:auto}.banner{padding:13px}.nums{gap:7px}.mark{margin:0}.floors button{font-size:.86rem}}
+#adminOpen{gap:6px;padding:8px 11px;border-radius:9px;border:1px solid #c3d8df;color:var(--green);font-size:.94rem}
+#adminOpen .ico{width:17px}
+.hist .entry button,.remove{font-size:.88rem;color:#a53e27;text-decoration:none;padding:6px 9px;border-radius:7px;margin-left:auto}
+.remove:hover,.hist .entry button:hover{background:#fcece6;color:#832c17}
+#confirmBox,#ledger,#keyBox{padding:24px}
+#confirmBox{max-width:390px}
+#confirmText{font-weight:600;font-size:1.09rem;margin:15px 0 8px}
+.actions{margin-top:22px;justify-content:end}
+.actions button,#ledger button.secondary{border:1px solid var(--line);padding:9px 17px;justify-content:center;border-radius:8px}
+.actions .danger{background:#ad432a;color:white;border-color:#ad432a}
+#ledger{width:min(1040px,95vw);max-height:92dvh}
+#ledger[open]{display:flex;flex-direction:column;gap:13px}
+#ledger small,.sub{font-size:.9rem;color:var(--muted);line-height:1.65}
+#ledger h2{font-size:1.35rem}
+#ledger .tag{font-size:.82rem;letter-spacing:.03em;color:#25576d;background:#e4f0f6;font-weight:600;padding:4px 9px;border-radius:7px}
+#tools{flex-wrap:wrap;align-items:end;gap:10px}
+#tools label{display:grid;flex:1 1 150px;gap:4px;font-size:.9rem;font-weight:600}
+#tools input{font-size:1rem;font-weight:400;height:43px;padding:7px 9px}
+#tools .secondary{height:43px}
+#grid{overflow:auto;min-height:90px;border:1px solid var(--line);border-radius:11px;flex:1 1 auto;overscroll-behavior:contain}
+table{border-collapse:separate;border-spacing:0;width:100%;font-variant-numeric:tabular-nums;text-align:left}
+td,th{padding:12px 14px;border-bottom:1px solid var(--line);overflow-wrap:anywhere;min-width:82px}
+th{background:#eaf3f6;color:#235567;position:sticky;top:0;font-size:.93rem}
+td:first-child{white-space:nowrap}
+td:nth-child(5){max-width:250px}
+tbody tr:last-child td{border:none}
+tbody tr:hover{background:#f6faf8}
+tr .remove{margin:0}
+#ledgerCount{font-size:.94rem;font-weight:600}
+.warn{color:#9c3824;font-size:.91rem}
+#keyBox label{display:block;margin-top:12px}
+@media(max-width:850px){
+.refresh{margin:0}
+#adminOpen{font-size:.87rem;padding:9px}
+#adminOpen .ico{display:none}
+#ledger,#keyBox{padding:15px}
+#ledger h2{font-size:1.13rem}
+#ledger[open]{gap:9px}
+#tools{gap:7px}
+#tools label{flex:1 1 36%;min-width:0}
+#tools label:nth-child(3){flex-basis:55%}
+#ledger #tools button.secondary{padding:6px 10px}
+#tools input{height:38px;min-width:0}
+#ledgerCount{font-size:.87rem}
+}
+@media(max-width:680px){
+table,tbody{display:block}
+thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+tbody tr{display:grid;grid-template-columns:auto 1fr auto;align-items:center;padding:12px 14px;gap:4px 8px;border-bottom:1px solid var(--line)}
+td,td:first-child,td:nth-child(5){min-width:0;padding:0;max-width:100%;border:none;display:block}
+td:nth-child(1),td:nth-child(2){font-size:.9rem;color:var(--muted)}
+td:nth-child(3),td:nth-child(4){font-weight:700}
+td:nth-child(5){grid-column:1 / 3}
+td:nth-child(5):before{content:"出坡義工　";color:var(--muted);font-size:.88rem}
+td:nth-child(6){grid-column:3;grid-row:1 / 4}
+td[colspan]{grid-column:1/-1}
+#ledger .tag{font-size:.78rem}
+}
+@media(max-width:390px){h1{font-size:1.02rem}.mark{width:28px;height:28px}header .row{gap:5px}.refresh,#adminOpen{padding:7px}#ledger .tag{display:none}}#qrDialog{padding:22px;text-align:center}
+#qrDialog img{display:block;width:min(100%,360px);height:auto;margin:8px auto;image-rendering:pixelated}
+.quick button,.quick a,.qrDownload,#adminNotice a{color:var(--green);font-size:.96rem;font-weight:600;padding:9px 4px;text-underline-offset:4px}
+.qrDownload{display:inline-block;margin-top:8px}
+#adminNotice{padding:13px 16px;background:#e7f1f6;border-radius:12px;margin:14px 0}
+#personNote{font-size:.88rem;line-height:1.5;color:var(--muted);margin-top:6px}
+
+#gate{max-width:410px}
+#accessForm{padding:25px}
+#gate .sub{margin-top:12px}
+.passWrap{position:relative}
+#accessForm #passcode{padding-right:68px}
+#peek{position:absolute;right:6px;top:5px;height:36px;padding:0 10px;font-size:.9rem;color:var(--green);border-radius:6px}
+#authError:not(:empty){margin-top:12px;color:#9c3824}
+#closeLedger{border:1px solid #bccfd9;background:#fff;border-radius:8px;padding:8px 15px;color:var(--green);font-size:1rem;flex-shrink:0}
+#closeLedger:hover{background:var(--pale)}
+@media(max-width:480px){#accessForm{padding:18px}#ledger .tag{display:none}#ledgerTitle{font-size:1.08rem}#closeLedger{padding:6px 10px}}
+
+#ownerSettings{max-width:450px;padding:24px}
+#ownerSettings .field{margin:14px 0 6px}
+#ownerSettings .sub{margin-top:10px}
+#ownerSettings input{width:100%}
+#ownerSettings .passWrap button{position:absolute;right:6px;top:5px;height:36px;padding:0 10px;font-size:.88rem;color:var(--green)}
+#ownerSettings .passWrap input{padding-right:64px}
+#ownerSettings a{text-decoration:none}
+#ownerSettings .primary{display:flex;align-items:center}
+#settingsLink{display:block;margin:15px auto 0;font-size:.94rem;text-align:center;color:var(--green);text-underline-offset:3px}
+#changeError:not(:empty){margin:12px 0}
+#changeError:empty{display:none}
+#ownerSettings #savePassword{margin-top:16px}
+#ownerChange{color:var(--green);font-size:.92rem;white-space:nowrap;padding:8px}
+#ownerSettings #passwordTitle{font-size:1.2rem}
+#passwordOK{text-align:center}
+#passwordOK .ico{margin:12px auto 0;display:block;width:48px;height:48px;border-radius:50%;padding:10px;color:var(--green);background:var(--pale)}
+#ownerSettings #changeForm small{font-size:.875rem;font-weight:400;color:var(--muted)}
+@media(max-width:600px){#ownerSettings{padding:19px}#ledger .tag{display:none}#ledger .row:has(#ownerChange){flex-wrap:wrap}#ownerChange{padding:6px 1px}}
+
+.banner{background:linear-gradient(105deg,#def1e9 8%,#eaf6ef 46%,#deeff1 81%,#cde8e7)}
+.scene{width:60%;height:100%;max-width:660px;right:0}
+#personNote{display:block;margin-top:2px;font-size:.89rem;font-weight:400;line-height:1.55;color:var(--muted)}
+label[for=person] em{font-size:1rem}
+@media(min-width:851px) and (max-width:1000px){.head,.line{grid-template-columns:38% 20% minmax(0,1fr)}.area{font-size:1rem}}
+@media(max-width:850px){.scene{width:56%;height:auto}.banner{min-height:146px}}
+@media(max-width:650px){.scene{width:360px;max-width:100%;height:auto}.banner{min-height:202px}.track{width:47%}.nums{margin:4px 0 6px}}
+@media(max-width:390px){.banner{min-height:195px}.area{gap:8px;font-size:1rem}h1{letter-spacing:0}}
+@media(max-width:350px){.mark{width:24px;height:24px}h1{font-size:1rem;gap:4px}header .row{gap:3px}.refresh,#adminOpen{padding:5px}.area{font-size:.93rem;gap:6px}.line{padding-inline:10px}}
+.banner{padding:22px 3.7%;min-height:186px;background:#f1f7f9;box-shadow:inset 0 0 0 1px #23435a0c;display:flex;justify-content:flex-end;align-items:center}
+.banner .scene{width:76%;max-width:none;height:100%;left:0;right:auto;bottom:0}
+#ledger .report{flex-wrap:wrap;gap:8px}
+.report .row{margin-left:auto;gap:8px}
+#ledger #exportExcel{color:white;background:var(--green);border-color:var(--green);gap:7px}
+#ledger #exportExcel:hover{background:#16485d}
+#exportExcel:disabled{opacity:.48}
+#ledger .reportNote{font-size:.88rem;color:var(--muted)}
+#ledger #tools label:nth-child(3){flex-grow:1.55}
+@media(max-width:980px){.banner .scene{width:71%}.progress{min-width:272px}.nums{gap:12px}}
+@media(max-width:850px){.banner{min-height:162px;padding:17px 4%}.progress{min-width:242px}.progress h2{letter-spacing:.02em}.verse{font-size:1rem;margin-top:12px}.nums{gap:9px}}
+@media(max-width:680px){
+.banner{padding:0;display:block;min-height:0}
+.banner .scene{position:relative;display:block;width:100%;height:clamp(102px,29vw,150px)}
+.banner #mist stop{stop-opacity:0}
+#ledger .report .secondary{padding:7px 12px;white-space:nowrap}
+#ledger .report .row{margin-left:0;flex:1 0 100%}
+#ledger .report .row button{flex:1}
+#ledger .reportNote{font-size:.875rem}
+#ledger #tools label:nth-child(3){flex-basis:55%}
+}
+@media(max-width:400px){.verse{top:10px;font-size:.94rem;letter-spacing:.04em}#ledger .report .secondary{padding:7px 5px}#ledger .reportNote{font-size:.83rem}}
+@media(max-width:350px){#dock .primary{padding:0 12px}.nums{gap:4px}.progress{padding-inline:12px}.progress h2{gap:3px}.verse{top:8px;right:9px}}
+@media(max-height:540px){#ledger[open]{display:block}#ledger>*+*{margin-top:10px}#grid{max-height:60vh}}
+
+.wrap{max-width:1080px;width:min(94%,1080px)}
+header .wrap{min-height:68px}
+h1{font-size:1.31rem;letter-spacing:.06em}
+#adminOpen{min-height:41px;background:white;padding:8px 14px;border-color:#ccdce3;gap:7px}
+#adminOpen .ico{display:block;width:18px}
+#adminOpen:hover,#recent:hover,#refresh:hover{background:var(--pale)}
+.banner{height:144px;min-height:0;margin:18px 0;padding:0 4%;border-radius:14px}
+.banner .scene{position:absolute;width:74%;height:100%;left:0;top:0}
+.banner #mist stop:nth-child(1){stop-opacity:0}
+.banner #mist stop:nth-child(2){stop-opacity:.04}
+.banner #mist stop:nth-child(3){stop-opacity:.8}
+.banner #mist stop:nth-child(4){stop-opacity:1}
+.intro{display:grid;gap:6px;justify-items:start;min-width:33%}
+#today{display:flex;gap:7px;align-items:center;color:#396073;font-weight:500;font-size:1rem}
+#headline{font-size:1.65rem;color:#194358;letter-spacing:.05em;line-height:1.4}
+main{display:block;padding-bottom:105px}
+.listing{background:white;border:1px solid var(--line);border-radius:15px;padding:0 26px}
+.aux,.options,.bottomBar,.foot,.timeFilter{display:flex;align-items:center}
+.bottomBar,.foot,.timeFilter{justify-content:space-between}
+
+
+
+
+
+
+
+.aux{gap:10px}
+.aux button{min-height:42px;color:var(--green);font-size:.96rem;gap:6px;padding:7px 9px;border-radius:8px}
+#guide{color:#506977;font-size:1rem;padding:16px 0 6px}
+
+
+
+.tasks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.task{border-radius:10px;border:1px solid #d7e3e9;overflow:hidden;background:white}
+.task label{display:flex;cursor:pointer;align-items:center;gap:11px;padding:10px 13px;min-height:52px;height:100%;font-size:1.07rem;font-weight:550;color:#203c4a;line-height:1.5}
+.task:has(:checked){background:#e4f4f3;border-color:#318291}
+.task:has(:checked) label{color:#10576b}
+.task:focus-within{outline:2px solid #246d82;outline-offset:2px}
+.task input{width:21px;height:21px}
+.task input:focus-visible{outline:none}
+@media(hover:hover){.task:hover{border-color:#6e9aab}}
+.finished label{height:auto;padding-bottom:4px;min-height:44px}
+.times{padding:2px 12px 9px}
+.times .entry,#records .entry{font-size:1rem;color:#38596b;min-height:34px;justify-content:space-between;align-items:center;flex-wrap:nowrap;gap:3px}
+.times .entry+.entry{border-top:1px solid var(--line)}
+.times .remove,#records .remove{min-height:36px;padding:4px 6px;font-size:.91rem}
+.foot{padding:16px 6px;gap:10px;flex-wrap:wrap}
+
+#shareQR{padding:9px 3px;font-size:.94rem;color:var(--green)}
+#dock{position:fixed;bottom:0;left:0;right:0;background:white;border-top:1px solid var(--line);padding:12px 0 calc(12px + env(safe-area-inset-bottom));box-shadow:0 -5px 22px #193d520d;z-index:2}
+.bottomBar{font-size:1.07rem;padding:0 6px;gap:8px}
+#dock .primary{width:auto;min-width:210px;padding:0 18px;margin:0;font-size:1.07rem;min-height:50px}
+body:has(#dock:not([hidden])) #toast{bottom:100px}
+#quit{display:flex}
+#form h2{margin:0}
+#basket{margin-top:15px}
+#history{width:min(95vw,570px);padding:21px}
+#history[open]{display:flex;flex-direction:column;gap:13px}
+#records{overflow:auto;overscroll-behavior:contain;min-height:80px}
+#history .past p,#history .entry{padding:6px 12px;margin:0;border:0;line-height:1.65}
+#history .past p{font-size:.94rem}
+#history .past+.past{margin-top:11px}
+#history .entry+.entry{border-top:1px solid var(--line)}
+#period{font-size:.94rem;color:var(--muted)}
+.timeFilter{gap:6px}
+@media(max-width:975px){.tasks{grid-template-columns:repeat(3,minmax(0,1fr))}.listing{padding-inline:19px}.banner{height:125px}.intro{min-width:35%}#headline{font-size:1.45rem}}
+@media(max-width:760px){.tasks{grid-template-columns:repeat(2,minmax(0,1fr))}.aux{gap:1px}.aux button{padding:7px 5px}.banner{display:flex;justify-content:flex-end;height:110px}.banner .scene{width:65%}.intro{min-width:39%}#headline{font-size:1.22rem}#refresh span{display:none}}
+@media(max-width:600px){
+header .wrap{min-height:60px}
+h1{font-size:1.1rem;letter-spacing:0;gap:7px}
+.mark{width:32px;height:32px;margin:0}
+#adminOpen{font-size:.9rem;padding:7px 9px;gap:4px;min-height:39px}
+#adminOpen .ico{width:16px}
+.banner{margin:12px 0;height:94px;padding:0 3%;border-radius:12px}
+.banner .scene{width:67%}
+.intro{min-width:0;gap:5px;align-items:center;justify-items:end}
+#today{font-size:.92rem;gap:5px}
+#headline{font-size:1.13rem;letter-spacing:0}
+.banner #mist stop:nth-child(2){stop-opacity:.20}
+.listing{padding:0 12px}
+
+
+
+
+.aux button{font-size:.91rem;gap:3px}
+#recent .ico{display:none}
+#refresh{width:34px;justify-content:center}
+#guide{font-size:.95rem;padding:13px 0 0}
+
+
+.tasks{gap:8px}
+.task label{padding:10px 9px;min-height:50px;gap:8px;font-size:1rem}
+.task input{width:20px;height:20px}
+.finished label{padding-bottom:2px;min-height:39px}
+.times{padding:0 8px 7px}
+#dock .primary{min-width:0}
+.foot{padding:9px 2px}
+#history{padding:16px}#history .entry{padding:6px 3px}
+}
+@media(max-width:374px){#adminOpen .ico,#recent span,#today .ico{display:none}h1{font-size:1rem}.mark{width:28px;height:28px}.listing{padding-inline:9px}.tasks{gap:6px}.task label{font-size:.96rem;gap:6px;padding-inline:7px}.aux button{padding-inline:3px}#headline{font-size:1.03rem}.banner{height:82px}#guide{font-size:.88rem}.times .remove{padding-inline:2px}}
+@media(max-width:319px){.choices,.bottomBar,header .wrap{flex-wrap:wrap}.tasks{grid-template-columns:1fr}}
+
+#recent{gap:0}#recent .ico{margin-right:6px}
+.task label span{text-wrap:balance}
+.task.finished{display:flex;flex-direction:column}
+.task.finished label{flex:1}
+@media(max-width:600px){
+ .tasks .task:last-child:nth-child(odd):has([data-id="20"]){grid-column:1/-1}
+ .task:has([data-id="20"]) label{gap:6px;padding-inline:7px}
+ #toast{bottom:22px}
+}
+@media(min-width:375px) and (max-width:420px){
+ .task:has([data-id="20"]) label span{letter-spacing:-.035em;font-size:.96rem}
+}
+@media(max-width:374px){
+ .task:has([data-id="19"]),.task:has([data-id="20"]){grid-column:1/-1}
+}
+
+.task>button,.task>strong{display:flex;align-items:center;justify-content:space-between;gap:5px;width:100%;min-height:52px;height:100%;padding:9px 13px;font-weight:600;font-size:1.06rem;text-align:left;line-height:1.45}
+.task>button .ico{display:none}
+.task:has(button[aria-pressed=true]){border-color:#246f80;background:#e3f3f3}
+.task>button[aria-pressed=true]{color:#145568}
+.task>button[aria-pressed=true] .ico{display:block;flex:none}
+.task>strong{min-height:34px;height:auto;padding-bottom:1px}
+.task.occupied{background:#fbf7ed;border-color:#eaddbe}
+.occupied .times{color:#825c20;font-size:.96rem}
+#myWork{padding:17px 24px;background:#eaf5f5;border:1px solid #b9dcde;border-radius:14px;margin:0 0 16px}
+#myWork h2{font-size:1.15rem;color:#135567;margin-bottom:10px}
+#myWork h2 small{font-size:.93rem;color:#436474;font-weight:500;letter-spacing:0}
+.myJob{display:flex;align-items:center;gap:16px;padding:8px 14px;background:white;border-radius:9px;border:1px solid #d2e6e9}
+.myJob+.myJob{margin-top:6px}
+.myJob div{flex:1;min-width:0}
+.myJob strong{display:block;line-height:1.5;font-size:1.05rem}
+.myJob small{color:var(--muted);display:block;font-size:.91rem}
+.myJob label{display:flex;letter-spacing:1px;align-items:center;justify-content:center;gap:8px;padding:9px 16px;color:#125b67;background:#e5f2f2;border-radius:9px;min-height:44px;font-weight:650;cursor:pointer}
+.myJob .remove{margin:0;font-size:.94rem;padding:8px 4px}
+#arrivalHint{font-size:.94rem;margin-top:13px;color:var(--muted)}
+#myWork input[type=checkbox]{width:22px;height:22px}
+#guide{padding-bottom:2px}
+#history .entry{flex-wrap:wrap}
+#grid .timing{font-variant-numeric:tabular-nums;white-space:nowrap}
+#grid .timing small{display:block}
+.timing b{font-size:.93rem;font-weight:550;color:var(--green)}
+#ledger th:nth-child(2){min-width:122px}
+#records time{white-space:normal}
+@media(max-width:680px){
+ .myJob{gap:10px;padding:9px}
+ #myWork{padding:12px;margin-bottom:12px}
+ #myWork h2{justify-content:space-between;font-size:1.05rem}
+ .myJob strong,.myJob label{font-size:1rem}
+ .myJob label{gap:5px;padding:7px 9px}
+ .myJob .remove{font-size:.9rem;min-height:44px;padding:4px}
+ 
+ 
+ 
+ 
+ #recent span{display:inline}
+ #refresh span{display:inline}
+ #refresh{width:auto}
+ #guide{font-size:.95rem;line-height:1.5}
+ .task>button,.task>strong{font-size:1rem;padding:10px;min-height:48px}
+ .task>strong{min-height:34px;padding-bottom:3px}
+ .task>button .ico{width:17px}
+ .task>button span{text-wrap:balance}
+ .task:has([data-id="20"]):last-child:nth-child(odd){grid-column:1/-1}
+ #grid td.timing{grid-column:1/-1;grid-row:2;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+ #grid td.timing small{display:inline}
+ #grid td:nth-child(6){grid-row:3}
+ #grid td:nth-child(4){grid-row:1;grid-column:3}
+ #grid td:nth-child(3){grid-row:1;grid-column:2}
+}
+@media(max-width:365px){.myJob{gap:7px}.myJob strong{font-size:.94rem}.myJob .remove{font-size:.89rem}.myJob label{padding:6px}.myJob label input{width:19px;height:19px}}
+
+#rows{padding:4px 0 8px}
+.floorGroup+.floorGroup{border-top:1px solid var(--line)}
+.floorGroup h3{display:block;background:none;padding:0;margin:0}
+.floorToggle{display:flex;width:100%;align-items:center;min-height:64px;padding:10px 10px 10px 7px;color:#1b4458;gap:12px;text-align:left;font-size:1.15rem;font-weight:650;letter-spacing:.04em;border-radius:9px}
+.floorToggle .floorCount{font-size:1rem;color:#496675;font-weight:500;letter-spacing:0;margin-left:auto;white-space:nowrap;font-variant-numeric:tabular-nums}
+.floorToggle .ico{color:#416879;stroke-width:2;width:20px}
+.floorToggle[aria-expanded=true]{color:#126076}
+.floorToggle[aria-expanded=true] .ico{transform:rotate(180deg)}
+.floorToggle:focus-visible{outline-offset:-3px}
+.floorToggle .floorChoice{font-size:.9rem;color:#13635b;background:#e5f4ee;padding:3px 8px;font-weight:550;letter-spacing:0;border-radius:6px;white-space:nowrap}
+.floorGroup .tasks{padding:2px 6px 19px}
+#guide{padding:17px 7px 6px}
+#history .floorToggle{min-height:57px;font-size:1.06rem;padding:9px 6px}
+#history .pastList{padding:1px 3px 14px}
+#history .past h4{padding:8px 12px;margin:0;background:#eaf3f6;color:#295a6f;border-radius:7px;font-size:1rem}
+#history .floorCount{font-size:.97rem}
+#history #records{border-top:1px solid var(--line)}
+#history[open]{height:min(79dvh,570px)}
+@media(max-width:680px){
+ .floorToggle{padding-inline:4px;min-height:60px;font-size:1.12rem;gap:9px}
+ .floorToggle .floorCount{font-size:.97rem}
+ .floorGroup .tasks{padding:1px 2px 15px}
+ #guide{padding:14px 4px 4px;line-height:1.55}
+ #rows{padding:3px 0}
+}
+@media(hover:none){.floorToggle:hover{background:transparent}}
+
+.floorToggle>span:first-child{font:inherit;color:inherit}
+.floorToggle[aria-expanded=true]>span:first-child{color:#14596b}
+.floorToggle[aria-expanded=true]{background:#f1f7f9}
+.floorGroup .tasks,.floorGroup .pastList{padding-top:9px}
+#records .floorToggle{min-height:56px}
+
+body[data-view=home] main{padding-bottom:24px}
+body[data-view=home] .banner{height:192px;margin:26px 0 24px}
+body[data-view=home] #headline{font-size:clamp(1.65rem,2.5vw,2rem);letter-spacing:.09em}
+body[data-view=home] .intro{gap:10px}
+body[data-view=home] .banner .scene{width:78%}
+body[data-view=home] .foot{padding-top:24px}
+#headline:focus{outline:none}
+#switchRole{padding:9px 14px;min-height:42px;font-size:.97rem;color:#215f73;border:1px solid #c9dce3;border-radius:9px;white-space:nowrap}
+#roles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-bottom:20px}
+#roles .roleChoice{--tint:#e2f3ee;--accent:#236f61;width:100%;background:white;color:var(--ink);border:1px solid #d4e2e8;border-radius:16px;min-height:199px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:18px;padding:26px 16px 29px;text-align:center;box-shadow:0 3px 8px #1f526905;transition:border-color .16s,box-shadow .16s}
+#roles #finish{--tint:#e4f1fa;--accent:#27638b}
+#roles #adminOpen{--tint:#f4eee2;--accent:#8d622d}
+#roles .roleIcon{display:grid;place-items:center;flex:none;width:66px;height:66px;border-radius:50%;color:var(--accent);background:var(--tint)}
+.roleIcon svg{width:36px;height:36px;fill:none;stroke:currentColor;stroke-width:2.25;stroke-linecap:round;stroke-linejoin:round}
+.roleWords{display:grid;gap:6px}
+#roles strong{font-weight:700;font-size:1.4rem;line-height:1.45;color:#1a3d4f;letter-spacing:.08em}
+.roleWords>span{color:#506876;line-height:1.55;font-size:1rem;font-weight:500}
+#roles .roleChoice:focus-visible{outline-color:var(--accent)}
+@media(hover:hover){#roles .roleChoice:hover{border-color:var(--accent);box-shadow:0 5px 18px #1f526912}}
+#roles .roleChoice:active{background:var(--tint)}
+body[data-view=home] #myWork{margin-top:0}
+@media(max-width:940px){
+ #roles{gap:12px}
+ #roles .roleChoice{padding-inline:9px;min-height:185px}
+ #roles strong{font-size:1.24rem}
+ .roleWords>span{font-size:.94rem}
+ body[data-view=home] .banner{height:154px;margin:20px 0}
+ body[data-view=home] .intro{min-width:35%}
+}
+@media(max-width:760px){
+ #roles{grid-template-columns:1fr;gap:12px;margin-bottom:14px}
+ #roles .roleChoice{flex-direction:row;padding:20px;min-height:113px;justify-content:flex-start;text-align:left;gap:19px}
+ #roles strong{font-size:1.32rem;letter-spacing:.05em}
+ #roles .roleIcon{width:56px;height:56px}
+ .roleIcon svg{width:31px;height:31px}
+ .roleWords{gap:4px}
+ body[data-view=home] .banner{height:127px;margin:16px 0}
+ body[data-view=home] .banner .scene{width:69%}
+ body[data-view=home] #headline{font-size:1.36rem;letter-spacing:.04em}
+ body[data-view=home] .intro{min-width:0;gap:6px}
+ body[data-view=home] .foot{padding-top:3px}
+}
+@media(max-width:600px){
+ #switchRole{padding:8px 11px;font-size:.92rem;min-height:39px}
+ body[data-view=home] .banner{height:106px;margin:14px 0}
+ body[data-view=home] #headline{font-size:1.18rem;letter-spacing:.02em}
+ body[data-view=home] .banner .scene{width:67%}
+ #roles .roleChoice{border-radius:13px;padding:18px 16px;min-height:104px;gap:15px}
+ #roles .roleIcon{width:52px;height:52px}
+ #roles strong{font-size:1.21rem}
+ .roleWords>span{font-size:.955rem}
+}
+@media(max-width:365px){
+ #roles .roleChoice{padding:14px 12px;gap:11px;min-height:93px}
+ #roles .roleIcon{width:45px;height:45px}
+ .roleIcon svg{width:26px;height:26px}
+ #roles strong{font-size:1.13rem}
+ .roleWords>span{font-size:.9rem}
+ body[data-view=home] #headline{font-size:1.09rem}
+ body[data-view=home] .banner{height:92px}
+}
+
+.groupTitle,.groupTitle h2,.statusLine{display:flex;align-items:center}
+.groupTitle,.statusLine{justify-content:space-between;gap:10px}
+.groupTitle{min-height:63px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding:12px 5px;color:#4a6674;font-size:.97rem}
+.groupTitle h2,#myWork .groupTitle h2{font-size:1.2rem;color:#1c495d;gap:10px;line-height:1.5;margin:0}
+.groupTitle b{white-space:nowrap;background:#e4f1f6;color:#1e5e77;padding:2px 10px;border-radius:8px;letter-spacing:0;font-size:1rem}
+#myWork .groupTitle b{color:#81550f;background:#fbf0d8}
+#finishedPanel .groupTitle b{color:#146450;background:#e2f3eb}
+#myWork{background:#fff;border:1px solid var(--line);border-radius:15px;padding:0 24px 6px;margin:0 0 16px}
+#myJobs:not(:empty){margin:13px 0 8px}
+#myJobs .myJob{background:#f1f9f8;border:1px solid #cee3e3}
+#myJobs label{background:#fff;border:1px solid #bedcda}
+#myJobs strong,.statusLine strong{font-weight:600;text-wrap:balance}
+#myJobs small{font-size:.91rem}
+.statusLine{padding:10px 5px;line-height:1.5;min-height:60px;font-size:1.06rem}
+.statusLine+.statusLine{border-top:1px solid #e5eef1}
+.statusLine .times{padding:0;flex:none}
+.statusLine .entry{gap:14px;font-variant-numeric:tabular-nums}
+.statusLine .remove{margin:0}
+.statusEmpty{padding:23px 5px;text-align:center;color:var(--muted)}
+#workList .aux{display:flex;justify-content:space-between;gap:10px;margin:5px 0 0}
+#workList .aux button{min-height:44px}
+#workList .aux #refresh{width:auto}
+#workList .aux #refresh span,#workList .aux #recent .ico{display:inline}
+#workList .groupTitle #guide{font-size:inherit;padding:0}
+#workList .foot{margin:0}
+body:not([data-view=home]) .foot{border-top:1px solid var(--line)}
+@media(max-width:600px){
+ .groupTitle{padding:10px 2px;gap:5px;min-height:54px;font-size:.9rem}
+ .groupTitle h2,#myWork .groupTitle h2{font-size:1.08rem;gap:6px}
+ .groupTitle b{font-size:.94rem;padding:2px 7px}
+ #myWork{padding:0 12px 4px;margin-bottom:12px}
+ #myJobs:not(:empty){margin:10px 0 6px}
+ #myJobs .myJob{gap:8px;padding:10px}
+ #myJobs .myJob strong{font-size:1rem}
+ #myJobs .myJob small{font-size:.875rem}
+ .statusLine{padding:8px 2px;min-height:53px;gap:7px;font-size:1rem}
+ .statusLine .entry{gap:6px}
+ .statusLine .times .entry{font-size:.96rem}
+ .statusLine .times .remove{padding-inline:4px}
+ .statusEmpty{font-size:.95rem;padding:20px 4px}
+}
+@media(max-width:365px){
+ .groupTitle{font-size:.88rem}
+ #myJobs .myJob{display:grid;grid-template-columns:1fr auto;gap:6px}
+ #myJobs .myJob>div{grid-column:1/-1}
+ #myJobs .myJob .remove{padding-inline:8px}
+}
+/* Management corrections keep the existing ledger and volunteer design. */
+#ledger .editRow{display:flex;flex-wrap:wrap;gap:5px;min-width:160px}
+#ledger .editRow button{padding:6px 9px;border:1px solid #c9dce3;border-radius:6px;font-size:.9rem;min-height:36px;color:#15566a;background:white}
+#ledger .editRow button:hover{background:#e4f1f4}
+#ledger .editRow .remove{color:#9e3928;border-color:#e7cbc3}
+#ledger .removedRow{background:#f7f8f8;color:#536673}
+#ledger .removedRow .timing b{color:#8b4b24}
+#ledger .ledgerOptions{display:flex;align-items:center;flex-wrap:wrap;gap:12px;margin:9px 0;font-size:.94rem;color:var(--muted)}
+#ledger .ledgerOptions label{display:flex;gap:8px;align-items:center;min-height:44px;cursor:pointer}
+#ledger .ledgerOptions a{color:#15566a;text-decoration:underline}
+#adminEdit,#auditDialog{padding:22px}
+#adminEdit .sub,#auditDialog .sub{margin:12px 0;color:var(--muted)}
+#adminEdit .primary{margin-top:16px}
+#auditHistory{display:grid;gap:8px;padding:0;list-style:none;margin:14px 0 0;max-height:58dvh;overflow:auto}
+#auditHistory li{padding:10px 12px;background:#f2f6f8;border-radius:8px;line-height:1.65;overflow-wrap:anywhere}
+@media(max-width:600px){#ledger .editRow button{min-height:44px}#adminEdit,#auditDialog{padding:18px}}
+
+/* Calm coastal palette with clearer visual hierarchy and accessible status cues. */
+:root{
+ --arrival-ink:#255f55;--arrival-wash:#edf6f1;--arrival-line:#c4dbce;
+ --waiting-ink:#1e5573;--waiting-wash:#e6f1f7;--waiting-line:#c5dce8;
+ --working-ink:#805019;--working-wash:#fff1d8;--working-line:#e8d4b1;
+ --done-ink:#1d6550;--done-wash:#e3f3e9;--done-line:#bcdcc8;
+ --admin-ink:#65594c;--admin-wash:#f3efe8;--admin-line:#dfd6c9;
+}
+body[data-view=home] .banner{height:218px;margin:26px 0 24px;border-radius:18px;padding:0 5%;box-shadow:inset 0 0 0 1px #23435a0b}
+body[data-view=home] .banner .scene{width:75%}
+body[data-view=home] .intro{width:40%;min-width:0;gap:13px;padding:14px 0 15px 8px}
+body[data-view=home] #today{color:#365e71;font-size:1rem;font-weight:600}
+body[data-view=home] #headline{font-size:clamp(1.8rem,3.25vw,2.44rem);line-height:1.36;font-weight:750;letter-spacing:.065em;color:#153f52;text-wrap:balance}
+#roles{gap:18px}
+#roles .roleChoice{--card-bg:#f3faf6;--tint:#dcefe5;--accent:var(--arrival-ink);--card-border:var(--arrival-line);border:1px solid var(--card-border);background:var(--card-bg);box-shadow:0 4px 12px #254d5e08;min-height:201px;padding:27px 20px;gap:17px}
+#roles #finish{--card-bg:#f1f8fa;--tint:#d9ebf0;--accent:#245d72;--card-border:#c7dfe6}
+#roles #adminOpen{--card-bg:#faf8f3;--tint:#eee8dd;--accent:var(--admin-ink);--card-border:var(--admin-line);background:var(--card-bg)}
+#roles .roleIcon{width:70px;height:70px;background:var(--tint);border:1px solid var(--card-border);color:var(--accent)}
+#roles strong{color:var(--accent);font-size:1.42rem;letter-spacing:.055em}
+#roles .roleWords>span{font-weight:500;color:#405966;font-size:1rem;line-height:1.6}
+#roles #adminOpen .roleWords>span{color:#645d53}
+#roles .roleChoice:active{background:var(--tint);box-shadow:none}
+@media(hover:hover){#roles .roleChoice:hover{border-color:var(--accent);box-shadow:0 6px 20px #284f6020;transform:translateY(-2px)}}
+@media(prefers-reduced-motion:reduce){#roles .roleChoice{transition:none}#roles .roleChoice:hover{transform:none}}
+/* Text, icon and number reinforce status; meaning never depends on color alone. */
+#arrivalPanel{--state-ink:var(--waiting-ink);--state-wash:var(--waiting-wash);--state-line:var(--waiting-line);border-color:var(--state-line)}
+#myWork{--state-ink:var(--working-ink);--state-wash:var(--working-wash);--state-line:var(--working-line);border-color:var(--state-line)}
+#finishedPanel{--state-ink:var(--done-ink);--state-wash:var(--done-wash);--state-line:var(--done-line);border-color:var(--state-line)}
+#workList .groupTitle{padding:14px 2px;min-height:68px;border-bottom-color:var(--state-line)}
+#workList .groupTitle h2{color:var(--state-ink);font-size:1.22rem;gap:8px;font-weight:750;letter-spacing:.025em}
+#workList .groupTitle h2 .ico{display:block;width:26px;height:26px;padding:4px;border-radius:7px;background:var(--state-wash);color:var(--state-ink);stroke-width:2}
+#workList .groupTitle b{font-size:1.08rem;font-weight:750;color:var(--state-ink);background:var(--state-wash);border:1px solid var(--state-line);padding:3px 10px;border-radius:8px;font-variant-numeric:tabular-nums}
+#workList .groupTitle>span{color:#455e6a;font-weight:500}
+#myJobs .myJob{background:#fff9ed;border:1px solid var(--working-line)}
+#myJobs .myJob small{color:var(--working-ink)}
+#myJobs label{background:var(--done-wash);border:1px solid var(--done-line);color:var(--done-ink)}
+#myJobs label:hover{background:#d5eedf}
+.statusLine.occupied .times{color:var(--working-ink)}
+.statusLine.finished .times{color:var(--done-ink)}
+.statusTag{display:inline-flex;align-items:center;max-width:100%;width:max-content;white-space:nowrap;font-size:.92rem;font-weight:650;line-height:1.45;padding:3px 9px;border:1px solid transparent;border-radius:7px;letter-spacing:.01em}
+.statusTag.state-waiting{background:var(--waiting-wash);border-color:var(--waiting-line);color:var(--waiting-ink)}
+.statusTag.state-working{background:var(--working-wash);border-color:var(--working-line);color:var(--working-ink)}
+.statusTag.state-done{background:var(--done-wash);border-color:var(--done-line);color:var(--done-ink)}
+.statusTag.state-removed{background:var(--admin-wash);border-color:var(--admin-line);color:var(--admin-ink)}
+#history .entry .statusTag{margin-right:auto;flex:none}
+#history .entry{gap:7px}
+#ledger .timing .statusTag{font-size:.91rem;margin-top:3px}
+#ledger .removedRow .timing .state-removed{color:var(--admin-ink)}
+@media(max-width:940px){body[data-view=home] .banner{height:184px;margin:20px 0}body[data-view=home] .intro{width:43%}#roles{gap:13px}#roles .roleChoice{padding:24px 12px;min-height:187px}#roles strong{font-size:1.28rem}}
+@media(max-width:760px){body[data-view=home] .banner{height:150px;margin:16px 0;padding:0 4%;border-radius:15px}body[data-view=home] .banner .scene{width:70%}body[data-view=home] .intro{width:48%;padding:12px 0;gap:8px}body[data-view=home] #headline{font-size:clamp(1.3rem,3.5vw,1.8rem)}#roles .roleChoice{padding:18px 20px;min-height:108px;gap:17px}#roles .roleIcon{width:56px;height:56px}#roles strong{font-size:1.28rem}#roles .roleWords>span{font-size:1rem}}
+@media(max-width:600px){body[data-view=home] .banner{height:132px;margin:14px 0}body[data-view=home] .intro{width:50%;gap:7px}body[data-view=home] #headline{font-size:clamp(1.23rem,5.2vw,1.52rem);letter-spacing:.015em}body[data-view=home] #today{font-size:.94rem}body[data-view=home] .banner .scene{width:68%}#roles .roleChoice{min-height:102px;padding:15px 16px;gap:14px;border-radius:14px}#roles .roleIcon{width:52px;height:52px}#roles strong{font-size:1.22rem}#roles .roleWords>span{font-size:1rem}#workList .groupTitle{min-height:58px;padding:10px 0;gap:7px}#workList .groupTitle h2{font-size:1.1rem;gap:6px}#workList .groupTitle h2 .ico{width:23px;height:23px;padding:3px}#workList .groupTitle b{font-size:1rem;padding:2px 8px}#workList .groupTitle>span{font-size:.91rem}.statusTag{font-size:.92rem;padding:3px 8px}}
+@media(max-width:365px){body[data-view=home] .banner{height:120px}body[data-view=home] .intro{width:53%;gap:6px}body[data-view=home] #headline{font-size:1.2rem}#roles .roleChoice{padding:13px 12px;gap:11px;min-height:96px}#roles .roleIcon{width:47px;height:47px}#roles strong{font-size:1.16rem}#roles .roleWords>span{font-size:.95rem}#history .entry{flex-wrap:wrap}}
+
+/* 首頁的義工操作說明 */
+body[data-view=home] .intro{width:fit-content;min-width:39%;justify-items:center;padding-inline:0}
+body[data-view=home] #headline{font-size:clamp(1.55rem,2.93vw,2.3rem);letter-spacing:.04em}
+body:not([data-view=home]) .volunteerGuide{display:none}
+.volunteerGuide{line-height:1.65;font-size:1.1rem;margin:0 auto 22px;text-align:center}
+.volunteerGuide b{color:var(--arrival-ink);font-weight:700}
+.foot{justify-content:center}
+body[data-view=home] .foot{padding-top:4px}
+@media(max-width:760px){
+ body[data-view=home] .intro{min-width:44%}
+ body[data-view=home] #headline{font-size:clamp(1rem,4.7vw,1.6rem);letter-spacing:.015em}
+ .volunteerGuide{font-size:1rem;margin-bottom:16px}
+}
+@media(max-width:600px){
+ .volunteerGuide{margin-bottom:14px}
+ body[data-view=home] .banner .scene{width:62%}
+}
+/* 隨喜出坡 */
+#roles #offer{--card-bg:#f6f7ee;--card-border:#d4dfbe;--tint:#e6edd4;--accent:#4a662f}
+@media(min-width:761px){
+ #roles{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(min-width:1000px){
+ #roles{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+ #roles .roleChoice{padding-inline:10px}
+}
+@media(max-width:600px){
+ #roles{gap:10px}
+ #roles .roleChoice{min-height:90px;padding-block:13px}
+}
+#offerPanel{--state-ink:#42622f;--state-wash:#eef4e4;--state-line:#d9e4cd}
+#offerRows{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding:16px 0 20px}
+.offerJob{background:#f7faf4;color:#1b4150;display:flex;flex-direction:column;align-items:stretch;justify-content:center;text-align:left;gap:4px;padding:12px 14px;min-height:82px;border:1px solid #d7e2cb;border-radius:12px}
+.offerJob:hover,.offerJob:focus-visible{border-color:#628558;background:#eef5e6}
+.offerJob span{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.offerJob strong{font-size:1.09rem;line-height:1.5}
+.offerJob b{font-size:.95rem;font-weight:600;color:#3d612a;display:flex;gap:3px;align-items:center;flex:none}
+.offerJob b svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2}
+.offerJob small{font-size:.94rem;color:#45616a;line-height:1.6}
+#offerRows .statusEmpty{grid-column:1/-1}
+@media(max-width:940px){#offerRows{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:690px){
+ #offerRows{grid-template-columns:1fr;gap:9px;padding:12px 0}
+ .offerJob{padding:10px 12px;min-height:76px}
+ #offerPanel .groupTitle{min-height:55px;padding:9px 0}
+}
+@media(max-width:365px){.offerJob{padding-inline:9px}.offerJob small{font-size:.88rem}}
+
+/* Team-lead dashboard — same quiet coastal palette, compact on phones. */
+#ledger{width:min(1140px,96vw)}
+#ledgerOverview{border:1px solid #d4e3e7;border-radius:13px;padding:12px;background:#f4f8fa}
+#ledgerOverview h3{padding:0;margin:0 0 8px;font-size:1rem;color:#244956}
+#overviewCards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.overviewCard{display:flex;align-items:flex-start;flex-direction:column;justify-content:center;gap:2px;padding:11px 12px;border:1px solid #d1e1e5;background:white;border-radius:9px;text-align:left;min-height:70px;color:#244956}
+.overviewCard strong{font-size:1.5rem;line-height:1.15}
+.overviewCard span{font-size:.9rem;font-weight:600}
+.overviewCard[data-focus=done]{background:#eaf5ee;color:#1d6550;border-color:#c9dfd0}
+.overviewCard[data-focus=working]{background:#fff4df;color:#805019;border-color:#e8d4b1}
+.overviewCard[data-focus=due]{background:#e7f1f7;color:#1e5573;border-color:#c5dce8}
+.overviewCard[data-focus=prior]{background:#fff8f3;color:#89472b;border-color:#ecd9ca}
+.overviewCard:hover,.overviewCard:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+#dueDetail{border:1px solid #ccdee5;border-radius:8px;background:white;padding:10px;margin-top:9px;max-height:190px;overflow:auto}
+#dueDetail ul{padding-left:1.2em;margin:4px 0;display:grid;gap:4px}
+#ledgerQuick{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+#ledgerQuick button{border:1px solid #cadae0;border-radius:8px;padding:8px 12px;min-height:38px;background:white;color:#234f60;font-size:.94rem;font-weight:600}
+#ledgerQuick button[aria-pressed=true]{background:#245d70;color:white;border-color:#245d70}
+#ledgerQuick label{display:flex;align-items:center;gap:6px;margin-left:auto;font-size:.9rem;font-weight:600}
+#ledgerQuick select{font:inherit;max-width:145px;padding:8px 6px;border:1px solid #cadae0;border-radius:8px;background:white;color:#243f4c}
+#areaStats{font-size:.92rem;border:1px solid #d3e1e5;border-radius:9px;padding:9px 11px;color:#224957}
+#areaStats summary{cursor:pointer;font-weight:600}
+#statsGrid{max-height:220px;overflow:auto;margin-top:8px}
+#statsGrid .statLine{display:grid;grid-template-columns:1.5fr .6fr 1fr;gap:6px;align-items:center;padding:7px 3px;border-bottom:1px solid #e1e9ea}
+#statsGrid .statLine:first-child{font-weight:700;position:sticky;top:0;background:#f1f6f8}
+#statsGrid .statLine span:nth-child(2){text-align:center}
+#statsGrid .statLine span:last-child{text-align:right}
+#managerAccess{padding:22px;width:min(92vw,520px)}
+#managerAccess input{width:100%;min-height:44px}
+#managerAccess .managerRow{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:9px 0;border-bottom:1px solid #dbe7ea}
+#managerAccess .managerRow span{flex:1;overflow-wrap:anywhere}
+#managerAccess .managerRow button,#managerOpen{border:1px solid #bfcfd5;border-radius:7px;padding:8px 12px;color:#25576a;background:white}
+#managerAccess .managerRow small{color:#527079}
+#managerAccess .sub{margin:9px 0}
+#managerList{max-height:220px;overflow:auto}
+#managerForm{display:grid;gap:8px;margin-top:12px}
+#managerForm label{font-weight:600}
+#managerForm .row{justify-content:flex-end}
+#managerError{margin:5px 0;color:#a43324}
+#ledger #tools input{min-width:0}
+#ledger #grid{min-height:130px}
+@media(max-width:680px){
+ #ledger{max-height:94dvh;overflow:auto}
+ #ledger[open]{display:block}
+ #ledger>*+*{margin-top:10px}
+ #overviewCards{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+ .overviewCard{min-height:66px;padding:8px 10px;gap:0}
+ .overviewCard strong{font-size:1.36rem}
+ #ledgerOverview{padding:9px}
+ #ledgerQuick button{flex:1 1 auto;min-height:42px;padding:7px 9px}
+ #ledgerQuick label{margin-left:0;width:100%;justify-content:space-between}
+ #ledger #grid{max-height:52dvh}
+ #managerAccess{padding:16px}
+ #managerAccess .managerRow button{min-height:44px}
+}
+/* A native dialog must remain hidden unless explicitly opened, at every viewport size. */
+
+/* 山與海 · 精舍日常
+   A quiet jade/ocean palette, consistent typography and deliberate role separation.
+   Functional colors are reinforced by explicit labels and familiar line icons. */
+:root{
+ --sans:"Noto Sans TC","Noto Sans CJK TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;
+ --serif:"Noto Serif TC","Noto Serif CJK TC","Songti TC","PMingLiU","Microsoft JhengHei",serif;
+ --ink:#203c3b;--green:#285f5d;--line:#dce5e1;--muted:#506764;--pale:#e9f2ee;
+ --paper:#f3f6f3;--surface:#ffffff;--shadow:0 3px 15px #233d3a09;
+ --arrival-ink:#276359;--arrival-wash:#eaf3ed;--arrival-line:#cddfd2;
+ --waiting-ink:#345c76;--waiting-wash:#e9f0f5;--waiting-line:#d0dee7;
+ --working-ink:#80541e;--working-wash:#fff3df;--working-line:#ead7b6;
+ --done-ink:#24634f;--done-wash:#e8f3ec;--done-line:#c9e0d1;
+ --admin-ink:#655a4c;--admin-wash:#f3f0e9;--admin-line:#e1d9ca;
+ font-family:var(--sans);font-size:100%;line-height:1.65;color:var(--ink);background:var(--paper);
+ font-synthesis:none;
+}
+body{background:var(--paper);font-family:var(--sans)}
+button,input,select{font-family:inherit}
+h1,h2,h3,strong,b{font-weight:650}
+header{background:#fcfdfa;border-bottom:1px solid #dfe8e4}
+header .wrap{min-height:70px}
+header h1{font-size:1.24rem;font-weight:700;letter-spacing:.045em;gap:11px;color:#234441}
+header .mark{width:38px;height:38px;margin:0}
+.wrap{width:min(92%,1080px)}
+:focus-visible{outline:3px solid #9b6d26;outline-offset:3px}
+.ico{stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.banner{background:#edf3f3;border:1px solid #dce8e8;box-shadow:var(--shadow);border-radius:19px}
+.banner .scene{max-width:none;opacity:.95}
+.banner #mist stop{stop-color:#edf3f2}
+.banner .intro{position:relative}
+#today{font-variant-numeric:tabular-nums;letter-spacing:.03em;font-weight:550;color:#486963}
+#today .ico{width:1em;height:1em}
+body[data-view=home] .banner{height:224px;margin:27px 0 25px;border-radius:22px;padding:0 4.3%;display:flex;align-items:center;justify-content:flex-end;background:#edf3f2}
+body[data-view=home] .banner .scene{width:78%;height:100%}
+body[data-view=home] .intro{width:43%;min-width:0;justify-items:center;gap:12px;text-align:center;padding:0}
+body[data-view=home] #headline{display:block;font-family:var(--serif);font-size:clamp(1.68rem,2.75vw,2.35rem);font-weight:600;letter-spacing:.035em;color:#254a4c;line-height:1.55;text-wrap:balance}
+body[data-view=home] #today{font-size:.98rem;font-weight:550;color:#41645e}
+body[data-view=home] main{padding-bottom:28px}
+.volunteerGuide{text-align:left;margin:0 0 13px;padding:0 1px;font-size:1rem;letter-spacing:.025em}
+.volunteerGuide b{color:#41655b;font-weight:600}
+#roles{grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;margin-bottom:18px;align-items:stretch}
+#roles .roleChoice{
+ --card-bg:#fff;--tint:#e9f3ee;--accent:#286257;--card-border:#d3e3db;
+ border:1px solid var(--card-border);border-radius:18px;box-shadow:var(--shadow);background:var(--card-bg);
+ padding:23px 24px;min-height:184px;gap:15px;justify-content:flex-start;align-items:flex-start;text-align:left;flex-direction:column;
+ transition:background .16s ease,border-color .16s ease,box-shadow .16s ease,transform .16s ease;
+}
+#roles #finish{--card-bg:#fff;--tint:#e9f0f5;--accent:#345c76;--card-border:#d5e1e9}
+#roles #offer{--card-bg:#fff;--tint:#edf2e5;--accent:#4c6538;--card-border:#dce4cf}
+#roles .roleIcon{width:55px;height:55px;border-radius:15px;background:var(--tint);border:1px solid var(--card-border);color:var(--accent)}
+.roleIcon svg{width:31px;height:31px;stroke-width:1.75}
+#roles .roleWords{gap:5px;min-width:0}
+#roles strong{font-size:1.36rem;line-height:1.4;letter-spacing:.055em;color:var(--accent);font-weight:700}
+#roles .roleWords>span{color:#526762;line-height:1.55;font-size:1rem;font-weight:450;letter-spacing:.012em}
+#roles #adminOpen{
+ --card-bg:#f9f8f4;--tint:#eeeae1;--accent:#655a4c;--card-border:#e3dcd0;
+ grid-column:1/-1;min-height:85px;flex-direction:row;align-items:center;justify-content:flex-start;gap:16px;
+ padding:15px 22px;margin-top:5px;background:var(--card-bg);box-shadow:none;border-radius:15px
+}
+#roles #adminOpen .roleIcon{width:47px;height:47px;border-radius:13px}
+#roles #adminOpen .roleIcon svg{width:27px;height:27px}
+#roles #adminOpen strong{font-size:1.15rem;letter-spacing:.04em}
+#roles #adminOpen .roleWords{gap:2px}
+#roles #adminOpen .roleWords>span{font-size:.98rem;color:#625e54}
+.adminBadge{margin-left:auto;color:#6d6251;background:#f0ece4;border:1px solid #ded6c8;border-radius:7px;padding:4px 9px;font-size:.88rem;font-weight:600;white-space:nowrap}
+@media(hover:hover){#roles .roleChoice:hover{border-color:var(--accent);box-shadow:0 5px 20px #23484415;transform:translateY(-2px)}#roles #adminOpen:hover{background:#f3efe7;box-shadow:none} }
+#roles .roleChoice:active{background:var(--tint);transform:none}
+#roles .roleChoice:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+#shareQR{border:1px solid #d6e4df;background:#fcfdfa;min-height:44px;padding:8px 16px;border-radius:9px;font-size:.96rem;font-weight:600;color:var(--green)}
+#shareQR:hover{background:#eaf2ee}
+.foot{padding:12px 0;gap:10px}
+body[data-view=home] .foot{padding-top:5px}
+body:not([data-view=home]) .banner{height:123px;margin:20px 0 18px;padding:0 4.5%;display:flex;align-items:center;justify-content:flex-end;background:#edf3f2}
+body:not([data-view=home]) .banner .scene{width:72%;opacity:.87}
+body:not([data-view=home]) .intro{width:35%;min-width:0;justify-items:center;gap:6px}
+body:not([data-view=home]) #headline{font-size:1.8rem;line-height:1.45;font-weight:650;letter-spacing:.055em;color:#254a4c;text-align:center}
+#switchRole{background:#fff;border-color:#d5e2dd;color:#315f59;min-height:44px;gap:6px;padding:9px 14px;font-size:.95rem}
+#switchRole .ico{width:17px;height:17px}
+.listing,#myWork{box-shadow:var(--shadow);border-radius:18px;background:white}
+.listing{padding-inline:24px}
+#workList .groupTitle{min-height:64px;border-bottom:1px solid var(--state-line);padding:12px 2px;gap:9px}
+#workList .groupTitle h2{font-size:1.23rem;font-weight:700;letter-spacing:.03em;color:var(--state-ink)}
+#workList .groupTitle h2 .ico{width:28px;height:28px;background:var(--state-wash);color:var(--state-ink);border-radius:8px;padding:5px;stroke-width:1.9}
+#workList .groupTitle b{font-size:1.03rem;font-weight:700;background:var(--state-wash);color:var(--state-ink);border-radius:8px}
+#workList .groupTitle>span{font-size:.95rem;color:var(--muted)}
+.floorToggle{font-size:1.12rem;min-height:62px;letter-spacing:.025em;color:#34534e}
+.floorToggle .floorCount{font-size:.94rem;color:#526c66}
+.floorToggle .ico{color:#5c776f}
+.floorToggle[aria-expanded=true]{background:#f0f5f2;color:#2c6459}
+.floorToggle[aria-expanded=true]>span:first-child{color:#2c6459}
+.floorToggle .floorChoice{background:#e5f0e9;color:#275d4c}
+.task{border-radius:10px;border-color:#dce6e1}
+.task button{font-size:1.02rem;color:#2b4944}
+.task:has(button[aria-pressed=true]){border-color:#398375;background:#e8f3ed}
+.task button[aria-pressed=true]{color:#255e53;background:#e8f3ed}
+#offerPanel{--state-ink:#4c6538;--state-wash:#edf3e6;--state-line:#d8e3cd}
+#offerRows{gap:12px;padding:17px 0 20px}
+.offerJob{background:#fafcf8;border-color:#dce5d4;border-radius:12px;color:#2b4842;padding:13px 15px;min-height:88px;gap:6px;box-shadow:0 1px 4px #32534006}
+.offerJob:hover,.offerJob:focus-visible{border-color:#668659;background:#eef4e9}
+.offerJob strong{font-size:1.08rem;font-weight:650;line-height:1.5;color:#2a4840}
+.offerJob b{color:#476936;font-size:.94rem;font-weight:600}
+.offerJob small{font-size:.94rem;color:#556c61;line-height:1.55;font-weight:450}
+.statusEmpty,.empty{color:#526963;font-size:1rem}
+#workList .aux button{color:var(--green);font-size:.95rem}
+#dock{border-color:#d9e6e0;box-shadow:0 -5px 18px #2347430e}
+.primary,.primary:hover{background:#285f5d;color:white;border-color:#285f5d}
+.primary:hover{background:#1d4d4a}
+input:not([type=checkbox]),#ledgerQuick select{border-color:#ceddd7;border-radius:9px}
+input:focus-visible,select:focus-visible{outline-color:#9b6d26}
+#basket{background:#f0f5f2}
+#chips button{background:#e1eee6;color:#285b51}
+dialog{border-radius:19px;border-color:#d8e4df;box-shadow:0 15px 48px #1c35322f;background:#fefefd}
+dialog::backdrop{background:#1e38377a}
+dialog h2{font-size:1.22rem;color:#234941;font-weight:650;letter-spacing:.035em}
+.close{min-width:40px;min-height:40px;justify-content:center;border-radius:8px}
+.close:hover{background:#ecf3ef}
+#ledger{border-radius:20px}
+#ledger h2{color:#294d46}
+#ledger .tag{background:#e8f0ec;color:#315e53;border:1px solid #d4e4da}
+#ledgerOverview{background:#f1f5f2;border-color:#dce6de;border-radius:14px}
+#ledgerOverview h3{background:transparent;color:#2e5148;font-size:1rem;font-weight:650;padding:0 0 3px}
+.overviewCard{min-height:80px;border-radius:11px;padding:10px 12px}
+.overviewCard[data-focus=done]{background:var(--done-wash);border-color:var(--done-line);color:var(--done-ink)}
+.overviewCard[data-focus=working]{background:var(--working-wash);border-color:var(--working-line);color:var(--working-ink)}
+.overviewCard[data-focus=due]{background:var(--waiting-wash);border-color:var(--waiting-line);color:var(--waiting-ink)}
+.overviewCard[data-focus=prior]{background:#f7eee5;border-color:#ead9c8;color:#885536}
+.overviewCard .metric{display:flex;align-items:center;justify-content:space-between;width:100%;gap:8px;line-height:1.2}
+.overviewCard .metric strong{font-size:1.65rem;font-weight:700;letter-spacing:0;font-variant-numeric:tabular-nums}
+.overviewCard .metric .ico{width:19px;height:19px}
+.overviewCard>span:last-child{font-size:.93rem;font-weight:600}
+#ledgerQuick button{font-size:.94rem;border-color:#d5e2db;color:#36594f;min-height:40px}
+#ledgerQuick button[aria-pressed=true]{background:var(--green);border-color:var(--green);color:white}
+#ledger #exportExcel{background:var(--green);border-color:var(--green);color:white}
+#ledger #exportExcel:hover{background:#1d4d4a}
+#grid{border-color:#dbe5df}
+th{background:#e9f0eb;color:#355c50;font-weight:650;font-size:.95rem}
+tbody tr:hover{background:#f4f8f5}
+#areaStats{border-color:#dce7e0;color:#3b6156}
+#statsGrid .statLine:first-child{background:#eef4f0}
+#ledger .editRow button{border-color:#d2e0d9;color:#285b51;min-height:40px}
+#ledger .editRow .remove{color:#9e3928;border-color:#e7cbc3}
+#toast{background:#2c5b55}
+@media(max-width:900px){
+ .wrap{width:93%}
+ body[data-view=home] .banner{height:186px;margin:22px 0}
+ body[data-view=home] .intro{width:44%}
+ #roles{gap:12px}
+ #roles .roleChoice{padding:19px;min-height:174px}
+}
+@media(max-width:760px){
+ header .wrap{min-height:61px}
+ header h1{font-size:1.13rem;gap:8px}
+ header .mark{width:33px;height:33px}
+ body[data-view=home] .banner{height:147px;margin:16px 0 18px;border-radius:17px;padding:0 4%}
+ body[data-view=home] .banner .scene{width:72%}
+ body[data-view=home] .intro{width:47%;gap:6px}
+ body[data-view=home] #headline{font-size:clamp(1.15rem,3.8vw,1.7rem);line-height:1.5}
+ #roles{grid-template-columns:1fr;gap:10px;margin-bottom:14px}
+ #roles .roleChoice{padding:14px 17px;min-height:100px;border-radius:14px;flex-direction:row;align-items:center;gap:14px}
+ #roles strong{font-size:1.24rem}
+ #roles .roleIcon{width:52px;height:52px;border-radius:13px}
+ .roleIcon svg{width:29px;height:29px}
+ #roles #adminOpen{padding:13px 16px;min-height:83px;gap:12px;margin-top:5px;border-radius:13px}
+ #roles #adminOpen .roleIcon{width:44px;height:44px;border-radius:11px}
+ #roles #adminOpen strong{font-size:1.1rem}
+ #roles #adminOpen .roleWords>span{font-size:.91rem}
+ .adminBadge{font-size:.8rem;padding:3px 6px}
+ .volunteerGuide{font-size:.96rem;margin-bottom:11px}
+ body:not([data-view=home]) .banner{height:104px;margin:14px 0;padding:0 3.5%;border-radius:15px}
+ body:not([data-view=home]) .banner .scene{width:68%}
+ body:not([data-view=home]) .intro{width:42%}
+ body:not([data-view=home]) #headline{font-size:1.4rem}
+ #switchRole{padding:7px 11px;font-size:.92rem}
+ #switchRole .ico{display:none}
+ .listing,#myWork{padding-inline:13px;border-radius:15px}
+ #workList .groupTitle{min-height:57px;padding:10px 0;gap:6px}
+ #workList .groupTitle h2{font-size:1.1rem;gap:6px}
+ #workList .groupTitle h2 .ico{width:23px;height:23px;padding:4px}
+ #workList .groupTitle b{font-size:1rem;padding:2px 8px}
+ #workList .groupTitle>span{font-size:.91rem}
+ .floorToggle{font-size:1.08rem;min-height:58px}
+ #offerRows{padding:12px 0;gap:9px}
+ .offerJob{min-height:80px;padding:12px 11px}
+ .offerJob strong{font-size:1.04rem}
+ #ledger .editRow button{min-height:44px}
+}
+@media(max-width:420px){
+ body[data-view=home] .banner{height:134px;margin:13px 0 15px}
+ body[data-view=home] .banner .scene{width:68%}
+ body[data-view=home] .intro{width:50%;gap:5px}
+ body[data-view=home] #headline{font-size:clamp(1.07rem,4.7vw,1.3rem)}
+ body[data-view=home] #today{font-size:.88rem}
+ #roles .roleChoice{padding:13px 12px;min-height:92px;gap:12px}
+ #roles .roleIcon{width:48px;height:48px;border-radius:12px}
+ .roleIcon svg{width:28px;height:28px}
+ #roles strong{font-size:1.19rem}
+ #roles .roleWords>span{font-size:.98rem}
+ #roles #adminOpen{gap:9px;padding:11px}
+ #roles #adminOpen .roleIcon{width:41px;height:41px}
+ #roles #adminOpen .roleIcon svg{width:24px;height:24px}
+ #roles #adminOpen .roleWords>span{font-size:.9rem}
+ #roles #adminOpen .adminBadge{font-size:.78rem}
+ body:not([data-view=home]) .banner{height:89px}
+ body:not([data-view=home]) #headline{font-size:1.2rem}
+ body:not([data-view=home]) #today{font-size:.9rem}
+ #ledgerOverview{padding:9px}
+ .overviewCard{min-height:69px;padding:8px}
+ .overviewCard .metric strong{font-size:1.45rem}
+ .overviewCard>span:last-child{font-size:.84rem}
+}
+@media(max-width:350px){
+ header h1{font-size:1rem}
+ header .mark{width:30px;height:30px}
+ #roles .roleChoice{gap:10px}
+ #roles .roleWords>span{font-size:.94rem}
+ #roles #adminOpen .adminBadge{display:none}
+ #roles #adminOpen .roleWords>span{font-size:.89rem}
+ .listing,#myWork{padding-inline:10px}
+ .groupTitle{gap:6px}
+}
+@media(prefers-reduced-motion:reduce){#roles .roleChoice{transition:none}#roles .roleChoice:hover{transform:none}}
+/* Never expose any management panel in the public homepage layout. */
+dialog:not([open]){display:none!important}
+
+ .legacyNotice{font-size:.95rem;color:var(--muted);padding:9px 4px 12px;line-height:1.65}.legacyNotice a{color:var(--green);font-weight:650;text-decoration:underline;text-underline-offset:3px}
+</style><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2044%2044%22%20class%3D%22mark%22%20aria-hidden%3D%22true%22%3E%3Cdefs%3E%3CclipPath%20id%3D%22cove%22%3E%3Crect%20width%3D%2244%22%20height%3D%2244%22%20rx%3D%2212%22%2F%3E%3C%2FclipPath%3E%3C%2Fdefs%3E%3Cg%20clip-path%3D%22url(%23cove)%22%3E%3Cpath%20fill%3D%22%23d3e8ef%22%20d%3D%22M0%200h44v44H0z%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2212%22%20r%3D%225%22%20fill%3D%22%23fffdf4%22%2F%3E%3Cpath%20fill%3D%22%23739db1%22%20d%3D%22M0%2024L20%2013%2039%2027H0Z%22%2F%3E%3Cpath%20fill%3D%22%23214d66%22%20d%3D%22M0%207L8%2010%2016%2018%2024%2021%2029%2026H0Z%22%2F%3E%3Cpath%20fill%3D%22%23227183%22%20d%3D%22M0%2026H44V44H0Z%22%2F%3E%3Cpath%20fill%3D%22%23f9faf7%22%20d%3D%22M0%2026H44V28H8Q9%2030%2044%2035Q12%2033%200%2029Z%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E"></head>
+<body data-view="home">
+<svg style="display:none" aria-hidden="true"><defs>
+<symbol id="cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18M8 15h2m4 0h2"/></symbol>
+<symbol id="update" viewBox="0 0 24 24"><path d="M21 4v6h-6M3 20v-6h6M20 10a8.2 8.2 0 00-15-3m-1 7a8.2 8.2 0 0015 3"/></symbol>
+<symbol id="list" viewBox="0 0 24 24"><path d="M3 6l2 2 4-5m-6 14 2 2 4-5M13 6h8m-8 11h8"/></symbol>
+<symbol id="pen" viewBox="0 0 24 24"><path d="M12 4H5a2 2 0 00-2 2v13a2 2 0 002 2h13a2 2 0 002-2v-6M9 15l1-4L19 2l3 3-9 9zM17 4l3 3"/></symbol>
+<symbol id="check" viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></symbol>
+<symbol id="cross" viewBox="0 0 24 24"><path d="M6 6l12 12M6 18L18 6"/></symbol>
+<symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></symbol>
+<symbol id="pin" viewBox="0 0 24 24"><path d="M19 10c0 5.3-7 11-7 11S5 15.3 5 10a7 7 0 0 1 14 0Z"/><circle cx="12" cy="10" r="2.2"/></symbol>
+<symbol id="home" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7M5 9v11h14V9M10 20v-6h4v6"/></symbol>
+<symbol id="stack" viewBox="0 0 24 24"><path d="M2 7l10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></symbol>
+</defs></svg>
+<header><div class="wrap row spread"><h1><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 44 44" class="mark" aria-hidden="true"><defs><clipPath id="cove"><rect width="44" height="44" rx="12"/></clipPath></defs><g clip-path="url(#cove)"><path fill="#d3e8ef" d="M0 0h44v44H0z"/><circle cx="32" cy="12" r="5" fill="#fffdf4"/><path fill="#739db1" d="M0 24L20 13 39 27H0Z"/><path fill="#214d66" d="M0 7L8 10 16 18 24 21 29 26H0Z"/><path fill="#227183" d="M0 26H44V44H0Z"/><path fill="#f9faf7" d="M0 26H44V28H8Q9 30 44 35Q12 33 0 29Z"/></g></svg>環保出坡義工登記</h1>
+<button type="button" id="switchRole" hidden><svg class="ico" aria-hidden="true"><use href="#home"/></svg>回首頁</button></div></header>
+<div class="wrap">
+<section class="banner"><svg class="scene" viewBox="0 0 920 230" preserveAspectRatio="none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<linearGradient id="sky" x2="0" y2="1"><stop stop-color="#afd0e6"/><stop offset=".64" stop-color="#f0f7f8"/></linearGradient>
+<linearGradient id="mist"><stop stop-color="#f1f7f9" stop-opacity="0"/><stop offset=".57" stop-color="#f1f7f9" stop-opacity=".04"/><stop offset=".82" stop-color="#f1f7f9" stop-opacity=".8"/><stop offset="1" stop-color="#f1f7f9"/></linearGradient>
+<linearGradient id="waves" x2=".35" y2="1"><stop stop-color="#6195b5"/><stop offset=".52" stop-color="#87bdca"/><stop offset="1" stop-color="#c2dcdd"/></linearGradient>
+<linearGradient id="ridge" x2=".8" y2=".4"><stop stop-color="#274d68"/><stop offset=".74" stop-color="#477794"/><stop offset="1" stop-color="#6795ad"/></linearGradient>
+<linearGradient id="near" x2=".85" y2=".25"><stop stop-color="#163d55"/><stop offset="1" stop-color="#376783"/></linearGradient>
+<filter id="soft" x="-25%" y="-85%" width="150%" height="270%"><feGaussianBlur stdDeviation="8 4"/></filter>
+<filter id="ink" x="-10%" y="-35%" width="120%" height="170%"><feTurbulence type="fractalNoise" baseFrequency=".055 .09" numOctaves="4" result="grain"/><feDisplacementMap in="SourceGraphic" in2="grain" scale="8" xChannelSelector="R" yChannelSelector="G"/></filter>
+<filter id="paper"><feTurbulence type="fractalNoise" baseFrequency=".73" numOctaves="3" stitchTiles="stitch"/></filter>
+<pattern id="glints" patternUnits="userSpaceOnUse" width="163" height="21"><path d="M1 1h23m12 1h6M59 7h47m19-1h12M9 14h6m6 0h52m9 4h17m38-5h25" stroke="#e4f4f4" opacity=".38" stroke-width=".9"/><path d="M6 5h19m60-4h30m-52 10h12m45 7h31" stroke="#4b8da3" opacity=".4" stroke-width=".6"/></pattern>
+<linearGradient id="sand" x1="0" y1="0" x2=".03" y2="1"><stop stop-color="#cdb894"/><stop offset=".5" stop-color="#e6d3b3"/><stop offset="1" stop-color="#f3e5c9"/></linearGradient>
+</defs>
+<path fill="url(#sky)" d="M0 0H920V230H0z"/>
+<g filter="url(#soft)" fill="#fff" opacity=".74">
+<path d="M-5 48Q20 34 55 33T116 17L187 23 128 27Q98 36 173 37T289 19L244 37 352 40 366 49 210 54 163 70H-5Z"/>
+<path d="M211 67L422 36 397 52Q491 68 574 43L715 28 852 43 638 52Q537 58 480 81L395 95Z"/>
+</g>
+<g filter="url(#ink)">
+<path fill="#86a8be" d="M0 150V61L230 85 321 71 357 79 378 68 423 91 461 101 483 100 511 112 536 104 550 108 620 147Z"/>
+<path fill="url(#ridge)" d="M-10 146V46L67 49 98 52 115 47 129 55 157 53 176 59 222 69 265 94 297 99 347 91 364 92 391 84 414 89 469 107 491 110 555 146Z"/>
+<path fill="#376383" opacity=".52" d="M183 60L219 72 274 99 321 106 372 135 303 122 212 105ZM386 86L402 90 438 106 476 142 451 134 414 101 405 100Z"/>
+<path fill="#cedee2" opacity=".2" d="M166 58L161 79 129 114 151 84ZM209 70L236 95 248 118 225 95ZM390 88L423 114 439 136 389 98Z"/>
+<path fill="url(#near)" d="M-7 69L38 79 95 104 129 109 154 116 191 120 252 139 348 145H-7Z"/>
+<path fill="#194256" opacity=".63" d="M-7 98L91 130 127 132 157 141 203 145H-7Z"/>
+</g>
+<g filter="url(#soft)" fill="#f4f8f9">
+<path d="M-4 42L63 36 108 45Q178 33 215 45Q267 26 312 57Q339 67 377 57Q424 41 443 66L474 76 523 76 452 81 427 70Q388 85 361 77L285 86Q273 69 229 73L178 56 137 61 93 46 53 50Z"/>
+<path opacity=".72" d="M21 55L152 51 123 67 118 59ZM217 65L314 70 349 87 319 84 290 99ZM354 74L399 70 465 93 486 116 419 85ZM1 81L79 88 173 113 88 98Z"/>
+</g>
+<g fill="#f3f7f8" opacity=".72" filter="url(#ink)"><path d="M22 44Q68 30 121 40T198 44Q211 17 232 49Q254 48 281 66Q329 38 349 66L391 77 329 67 301 80 269 72 214 56 190 52 122 50 98 43Z"/><path d="M265 71L363 64 404 75 456 108 401 82 339 73Z"/></g>
+<path fill="url(#waves)" d="M0 143H920V230H0Z"/>
+<path fill="url(#glints)" d="M0 144H920V230H0Z"/>
+<path fill="url(#sand)" d="M0 146Q48 161 154 172C309 188 427 207 723 230H0Z"/>
+<path fill="#b8ac95" opacity=".42" d="M0 146Q48 161 154 172C309 188 427 207 723 230H579C438 212 274 207 130 181Q39 166 0 153Z"/>
+<path fill="#f4ead5" opacity=".82" d="M0 163Q118 200 393 230H0Z"/>
+<path fill="#dcd0b7" opacity=".45" d="M0 193Q54 212 218 230H0Z"/>
+<path fill="#e0f4f5" opacity=".6" d="M0 145C91 168 169 161 259 179S568 210 760 230H677Q517 213 351 201T0 151Z"/>
+<path fill="none" stroke="#fffef6" opacity=".94" stroke-width="3" d="M0 147Q53 162 118 168T297 191Q348 200 407 202T612 222L704 230"/>
+<path fill="none" stroke="#fff" stroke-linecap="round" stroke-width="1.45" opacity=".68" d="M13 147Q41 153 70 155M93 159Q117 163 177 166T282 180M315 185Q355 193 413 194M486 203L550 209"/>
+<path filter="url(#paper)" opacity=".15" d="M0 0H920V230H0Z"/>
+<path fill="url(#mist)" d="M0 0H920V230H0Z"/>
+</svg><div class="intro"><span id="today"></span><h2 id="headline" tabindex="-1">一念心靜，一方地淨</h2></div></section>
+<div id="adminNotice" hidden role="status"></div>
+<div id="info" role="status" hidden></div>
+<main>
+<p class="volunteerGuide"><b>義工無須登入</b></p>
+<section id="roles" aria-labelledby="headline">
+<button id="checkin" type="button" class="roleChoice" aria-controls="arrivalPanel">
+ <span class="roleIcon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5H6a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-3"/><rect x="9" y="2" width="6" height="5" rx="1.5"/><path d="M8 12h8m-8 5h5"/></svg></span>
+ <span class="roleWords"><strong>出坡報到</strong><span id="arrivalNote">出坡前先勾選出坡區域</span></span>
+</button>
+<button id="finish" type="button" class="roleChoice" aria-controls="completionPanel">
+ <span class="roleIcon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.2"/><path d="m7.8 12.1 2.8 2.9 5.7-6"/></svg></span>
+ <span class="roleWords"><strong>出坡完成</strong><span id="finishNote">收坡時再勾選確認</span></span>
+</button>
+<button id="offer" type="button" class="roleChoice" aria-controls="offerPanel">
+ <span class="roleIcon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 10c0 5.3-7 11-7 11S5 15.3 5 10a7 7 0 0 1 14 0Z"/><path d="M12 13.5 8.8 10.3a1.9 1.9 0 0 1 2.7-2.7l.5.5.5-.5a1.9 1.9 0 0 1 2.7 2.7Z"/></svg></span>
+ <span class="roleWords"><strong>隨喜出坡</strong><span id="offerNote">哪裡還需要人</span></span>
+</button>
+<button id="adminOpen" type="button" class="roleChoice" aria-haspopup="dialog">
+ <span class="roleIcon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4.5" y="10" width="15" height="11" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5.5V18"/><circle cx="12" cy="15" r=".8" fill="currentColor" stroke="none"/></svg></span>
+ <span class="roleWords"><strong>出坡管理</strong><span>登入管理表，查詢或匯出紀錄</span></span><span class="adminBadge" aria-hidden="true">需登入</span>
+</button>
+</section>
+<div id="workList" hidden>
+ <section id="offerPanel" class="listing" hidden aria-labelledby="offerTitle">
+  <div class="groupTitle"><h2 id="offerTitle"><svg class="ico" aria-hidden="true"><use href="#pin"/></svg>今天可報到 <b id="offerCount">—</b></h2><span id="offerTip">點選區域報到</span></div>
+  <div id="offerRows"><p class="statusEmpty">正在讀取出坡紀錄…</p></div>
+ </section>
+ <section id="arrivalPanel" class="listing" hidden aria-labelledby="pendingTitle">
+  <div class="groupTitle"><h2 id="pendingTitle"><svg class="ico" aria-hidden="true"><use href="#list"/></svg>待整理 <b id="todo">—</b></h2><span id="guide">點樓層選區域，可複選</span></div>
+  <div id="rows"><p class="empty">正在讀取出坡紀錄…</p></div>
+ </section>
+ <div id="completionPanel" hidden><p class="legacyNotice">若曾使用舊網址報到，請回<a href="https://evddmhl.puzhi-life.chatgpt.site/">舊網址</a>完成收坡。</p>
+  <section id="myWork" class="listing" aria-labelledby="activeTitle">
+   <div class="groupTitle"><h2 id="activeTitle"><svg class="ico" aria-hidden="true"><use href="#clock"/></svg>整理中 <b id="busy">—</b></h2><span id="finishTip" hidden>做完請勾選「完成」</span></div>
+   <div id="myJobs"><p class="statusEmpty">正在讀取報到紀錄…</p></div>
+   <div id="otherJobs"></div>
+  </section>
+  <section id="finishedPanel" class="listing" aria-labelledby="doneTitle">
+   <div class="groupTitle"><h2 id="doneTitle"><svg class="ico" aria-hidden="true"><use href="#check"/></svg>已完成 <b id="done">—</b></h2><span>今日完成時間</span></div>
+   <div id="doneJobs"><p class="statusEmpty">正在讀取完成紀錄…</p></div>
+  </section>
+ </div>
+ <div class="aux" id="aux"><button id="recent" disabled aria-label="近兩週出坡紀錄" aria-haspopup="dialog"><svg class="ico" aria-hidden="true"><use href="#clock"/></svg>近兩週紀錄</button>
+ <button id="refresh" aria-label="更新紀錄" title="更新紀錄"><svg class="ico" aria-hidden="true"><use href="#update"/></svg><span>更新</span></button></div>
+</div>
+<div id="side" hidden>
+<form id="form" autocomplete="off"><div class="row spread"><h2><svg class="ico" aria-hidden="true"><use href="#pen"/></svg>出坡報到</h2><button class="close" type="button" aria-label="關閉" id="quit"><svg class="ico" aria-hidden="true"><use href="#cross"/></svg></button></div>
+<div id="basket"><div class="row spread"><b id="count">已選 0 區</b><button id="clear" type="button" hidden>清空</button></div><div id="chips"></div><p id="help">請先選擇要整理的區域。</p></div>
+<div class="field"><label for="person">出坡義工姓名 <em aria-hidden="true">*</em></label><span id="personNote">僅供內部檢視資料使用，不公開</span></div>
+<input type="text" autocomplete="off" id="person" aria-describedby="personNote" placeholder="多人請用頓號分隔" required maxlength="80" pattern=".*\S.*" title="請輸入姓名">
+
+<p id="arrivalHint">報到後，區域會顯示「整理中」。請用同一支手機和瀏覽器勾選完成。如遺失報到紀錄或忘記勾選，可請管理者協助補登。</p>
+<p role="alert" id="alert"></p>
+<button id="save" class="primary" type="submit"><svg class="ico" aria-hidden="true"><use href="#check"/></svg>確認報到</button>
+</form></div>
+<div class="foot"><button id="shareQR"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14v3h3v4m4 0v-4m0-3h-3M14 21v-1"/></svg>顯示 QR Code</button></div>
+<dialog id="qrDialog" aria-labelledby="qrTitle"><div class="row spread"><h2 id="qrTitle">環保出坡義工登記</h2><button class="close" id="qrExit" aria-label="關閉 QR Code"><svg class="ico" aria-hidden="true"><use href="#cross"/></svg></button></div>
+<img src="./duty-qr.svg" alt="掃描開啟環保出坡義工登記" width="450" height="450">
+<p>掃碼即可查詢及登記，無須登入。</p>
+<a class="qrDownload" href="./duty-qr.svg" download="環保出坡義工登記-QR.svg">下載 QR Code</a></dialog>
+</main></div>
+<div id="dock" hidden><div class="wrap bottomBar"><b id="chosen">已選 0 區</b><button class="primary" id="open"><svg class="ico" aria-hidden="true"><use href="#pen"/></svg>填寫姓名報到</button></div></div>
+<dialog id="sheet" aria-label="出坡報到"></dialog>
+<dialog id="history" aria-label="近兩週出坡紀錄"><div class="row spread"><h2>近兩週出坡紀錄</h2><button class="close" id="back" aria-label="關閉"><svg class="ico" aria-hidden="true"><use href="#cross"/></svg></button></div><div class="timeFilter"><span id="period"></span></div><div id="records"></div></dialog>
+<dialog id="confirmBox" aria-labelledby="ask">
+<h2 id="ask">刪除這筆出坡紀錄？</h2><p id="confirmText"></p>
+<p class="sub">只移除此區域這一次的紀錄，其他區域與時段不受影響。具編輯權限的管理者可從管理表復原。</p>
+<p role="alert" id="deleteError" class="warn"></p>
+<div class="actions row"><button id="cancelDelete" autofocus>取消</button><button class="danger" id="confirmDelete">確認刪除</button></div>
+</dialog>
+<dialog id="ownerSettings" aria-labelledby="passwordTitle">
+<div class="row spread"><h2 id="passwordTitle">修改管理表密碼</h2>
+<button id="exitChange" type="button" class="close" aria-label="關閉密碼設定"><svg class="ico" aria-hidden="true"><use href="#cross"/></svg></button></div>
+<section id="ownerAuth">
+<p id="ownerMessage" class="sub">正在確認站主身分…</p>
+<a href="https://evddmhl.puzhi-life.chatgpt.site/?password=1" id="verifyOwner" class="primary" target="_top" hidden>使用 ChatGPT 驗證站主身分</a>
+<a href="https://evddmhl.puzhi-life.chatgpt.site/?password=1" id="switchOwner" class="primary" target="_top" hidden>登出後切換站主帳號</a>
+<button id="retryOwner" type="button" class="primary" hidden>重新確認</button>
+</section>
+<form id="changeForm" hidden method="post" autocomplete="off">
+<p class="sub">共用帳號為「<b id="sharedID"></b>」。修改後，所有管理人員須用新密碼登入。</p>
+<label class="field" for="currentPass">目前的共用密碼</label>
+<input type="password" id="currentPass" required maxlength="128" autocomplete="current-password" autocapitalize="none" spellcheck="false">
+<label class="field" for="nextPass">新密碼 <small>（至少 12 個字元）</small></label>
+<div class="passWrap"><input type="password" id="nextPass" required maxlength="128" autocomplete="new-password" autocapitalize="none" spellcheck="false"><button id="showNext" type="button" aria-label="顯示新密碼">顯示</button></div>
+<label class="field" for="repeatPass">再次輸入新密碼</label>
+<input type="password" id="repeatPass" required maxlength="128" autocomplete="new-password" autocapitalize="none" spellcheck="false">
+<p role="alert" class="warn" id="changeError"></p>
+<button class="primary" id="savePassword" type="submit">確認修改密碼</button>
+<p class="sub">請勿使用您的 ChatGPT 密碼。新密碼請另行保管，原登入資料檔不會自動更新。</p>
+</form>
+<section id="passwordOK" hidden>
+<svg class="ico" aria-hidden="true"><use href="#check"/></svg>
+<p class="sub">舊密碼已失效。請私下通知管理人員使用新密碼。</p>
+<button type="button" id="backToLogin" class="primary">重新登入管理表</button>
+</section>
+</dialog>
+<dialog id="gate" aria-labelledby="gateTitle">
+<form id="accessForm" method="post" autocomplete="off">
+<div class="row spread"><h2 id="gateTitle"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="12" rx="3"/><path d="M7 10V7a5 5 0 0 1 10 0v3M12 15v2"/></svg>出坡管理</h2>
+<button id="exitGate" type="button" class="close" aria-label="取消登入"><svg class="ico" aria-hidden="true"><use href="#cross"/></svg></button></div>
+<p class="sub">登入後可查看姓名、查詢及匯出紀錄。具編輯權限的管理者可修正出坡紀錄。</p>
+<label for="account" class="field">帳號</label><input type="text" id="account" maxlength="64" autocomplete="off" autocapitalize="none" spellcheck="false" required autofocus>
+<label for="passcode" class="field">密碼</label><div class="passWrap"><input type="password" id="passcode" maxlength="128" autocapitalize="none" autocomplete="off" spellcheck="false" required><button type="button" id="peek" aria-label="顯示密碼">顯示</button></div>
+<p class="warn" role="alert" id="authError"></p>
+<button id="signIn" class="primary" type="submit">登入管理表</button>
+<a href="https://evddmhl.puzhi-life.chatgpt.site/?password=1" id="settingsLink">站主專用・修改密碼</a>
+<p class="sub">閒置 15 分鐘會自動登出。共用裝置使用完畢，請按「登出」。</p>
+</form></dialog>
+<dialog id="ledger" aria-labelledby="ledgerTitle">
+<div class="row spread"><h2 id="ledgerTitle">出坡紀錄彙整表 <span class="tag">管理者專用</span></h2><div class="row"><a id="ownerChange" href="https://evddmhl.puzhi-life.chatgpt.site/?password=1" hidden>修改密碼</a><button id="managerOpen" type="button" hidden>管理者帳號</button><button id="closeLedger">登出</button></div></div>
+<section id="ledgerOverview" aria-labelledby="overviewTitle"><h3 id="overviewTitle">今日工作總覽</h3><div id="overviewCards">
+<button type="button" class="overviewCard" data-focus="done"><span class="metric"><strong id="overviewDone">－</strong><svg class="ico" aria-hidden="true"><use href="#check"/></svg></span><span>今日已完成（區）</span></button>
+<button type="button" class="overviewCard" data-focus="working"><span class="metric"><strong id="overviewWorking">－</strong><svg class="ico" aria-hidden="true"><use href="#clock"/></svg></span><span>今日整理中（區）</span></button>
+<button type="button" class="overviewCard" data-focus="due" aria-controls="dueDetail" aria-expanded="false"><span class="metric"><strong id="overviewDue">－</strong><svg class="ico" aria-hidden="true"><use href="#pin"/></svg></span><span>到期未整理（區）</span></button>
+<button type="button" class="overviewCard" data-focus="prior"><span class="metric"><strong id="overviewPrior">－</strong><svg class="ico" aria-hidden="true"><use href="#list"/></svg></span><span>先前未完成（筆）</span></button></div>
+<div id="dueDetail" hidden><strong>到期未整理區域</strong><ul id="dueAreas"></ul></div></section>
+<div id="ledgerQuick" role="group" aria-label="快捷篩選"><button data-range="today" type="button" aria-pressed="true">今日</button><button data-range="week" type="button" aria-pressed="false">本週</button><button data-range="month" type="button" aria-pressed="false">本月</button><button data-range="all" type="button" aria-pressed="false">全部</button><button data-range="unfinished" type="button" aria-pressed="false">未完成</button><label for="ledgerStatus">狀態 <select id="ledgerStatus"><option value="all">全部狀態</option><option value="incomplete">全部未完成</option><option value="working">整理中</option><option value="unfinished">先前未完成</option><option value="done">已完成</option><option value="removed">已取消／刪除</option></select></label></div>
+<div id="tools" class="row"><label>開始日期<input type="date" id="since"></label><label>結束日期<input type="date" id="until"></label><label>搜尋姓名或區域<input type="search" id="query" placeholder="姓名、樓層或區域" autocomplete="off"></label><button id="resetLedger" class="secondary">重設</button></div>
+<div class="row spread report"><span id="ledgerCount" role="status"></span><div class="row"><button id="reloadLedger" class="secondary">更新資料</button><button type="button" id="exportExcel" class="secondary" disabled aria-describedby="reportNote"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M10 9v12"/></svg>匯出 Excel</button></div></div>
+<div class="ledgerOptions"><label><input type="checkbox" id="showRemoved">顯示已取消／刪除紀錄</label><a id="ledgerOwnerSignin" href="https://evddmhl.puzhi-life.chatgpt.site/?admin=1" target="_top" hidden>站主登入以編輯紀錄</a><a id="ledgerOwnerSwitch" href="https://evddmhl.puzhi-life.chatgpt.site/?admin=1" target="_top" hidden>切換站主帳號以編輯紀錄</a><span id="ledgerOwnerNote" hidden>具編輯權限，可補登、修正及復原。</span><span id="ledgerRole" role="status"></span></div>
+<p id="reportNote" class="reportNote">匯出目前篩選的紀錄，含起訖兩日。檔案含姓名，請妥善保管。已取消／刪除的紀錄預設不列入統計與匯出。</p>
+<details id="areaStats"><summary>各區域清潔統計（完成次數與最近完成日）</summary><p class="sub">完成次數依目前日期、搜尋及狀態篩選；最近完成日為全部歷史紀錄。已取消／刪除不計。</p><div id="statsGrid"></div></details>
+<div id="grid"><table aria-label="出坡紀錄"><thead><tr><th>日期</th><th>報到／完成</th><th>樓層</th><th>區域</th><th>出坡義工</th><th id="ops">操作</th></tr></thead><tbody id="recordsTable"></tbody></table></div>
+<small>資料含姓名，使用完畢請登出。閒置 15 分鐘將自動登出。</small>
+</dialog>
+<dialog id="managerAccess" aria-labelledby="managerTitle">
+<div class="row spread"><h2 id="managerTitle">管理者帳號</h2><button id="managerClose" type="button" class="close" aria-label="關閉"><svg class="ico"><use href="#cross"/></svg></button></div>
+<p class="sub">既有共用帳號保留查詢、匯出功能。新增獨立帳號即可授權修正；停用後立即失去管理權限。請將個別密碼私下交給管理者。</p>
+<div id="managerList" aria-live="polite"></div>
+<form id="managerForm" autocomplete="off"><label for="managerAccount">獨立帳號（3–32 字元，英文小寫、數字、._-）</label>
+<input id="managerAccount" pattern="[a-z0-9][a-z0-9_.\-]{2,31}" maxlength="32" required autocapitalize="none" spellcheck="false">
+<label for="managerPassword">密碼（至少 12 字元）</label><input id="managerPassword" type="password" minlength="12" maxlength="128" autocomplete="new-password" required>
+<label for="managerRepeat">再次輸入密碼</label><input id="managerRepeat" type="password" minlength="12" maxlength="128" autocomplete="new-password" required>
+<div id="managerError" role="alert"></div><div class="row"><button id="managerCancelReset" type="button" hidden>取消重設</button><button id="managerSave" class="primary" type="submit">新增管理者</button></div></form>
+</dialog>
+<dialog id="adminEdit" aria-labelledby="adminEditTitle">
+<form id="adminEditForm" autocomplete="off"><div class="row spread"><h2 id="adminEditTitle">修正出坡紀錄</h2><button type="button" id="adminEditClose" class="close" aria-label="關閉"><svg class="ico"><use href="#cross"/></svg></button></div>
+<p id="adminEditInfo" class="sub"></p><p id="adminEditHint" class="sub"></p>
+<div id="adminTimeField"><label for="adminTime" class="field">實際完成時間（臺灣時間）</label><input type="time" id="adminTime" step="60"></div>
+<p id="adminEditError" class="warn" role="alert"></p><button type="submit" id="adminEditSave" class="primary">確認</button></form></dialog>
+<dialog id="auditDialog" aria-labelledby="auditTitle"><div class="row spread"><h2 id="auditTitle">異動紀錄</h2><button type="button" class="close" id="auditClose" aria-label="關閉"><svg class="ico"><use href="#cross"/></svg></button></div><p id="auditInfo" class="sub"></p><ul id="auditHistory"></ul></dialog>
+<div id="toast" class="row" hidden role="status"><span id="message"></span><button id="undo" hidden>撤銷</button></div>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), icon=k=>'<svg class="ico" aria-hidden="true"><use href="#'+k+'"/></svg>';
+const labels=['一樓','二樓','三樓','四樓','其他'];
+const areas=[['戶外','輕食區玻璃','輕食區地板','廊道地板','廁所','齋堂'],['廊道','女廁','男廁','法堂'],['大殿','廊道','女廁'],['歡喜地','玻璃','廁所'],['東單樓梯','西單樓梯','電梯','1~4樓垃圾整理','地下室回收物整理']].flatMap((group,f)=>group.map(area=>({area,f,full:labels[f]+'・'+area})));
+const local=false, key='tw.green.duty.v1.', api='https://evddmhl.puzhi-life.chatgpt.site/api/duties', chosen=new Set();
+let day='',due=[],entries=[],ready=false,saving=false,latest=0,timer,lastId='';
+const now=(n=0)=>new Date(Date.now()+28800000+n*86400000).toISOString(),md=d=>d.slice(5,10).replace('-','/'),clock=()=>now().slice(11,16);
+function safe(str){const el=document.createElement('span');el.textContent=str;return el.innerHTML}
+function announce(message,id=''){
+ clearTimeout(timer);$('message').textContent=message;lastId=id;$('undo').hidden=!id;$('toast').hidden=false;
+ timer=setTimeout(()=>$('toast').hidden=true,id?15000:4300);
+}
+const historyFor=i=>entries.filter(r=>r.areas.includes(i));
+let ledgerReady=false;
+let ledgerRows=[],ledgerVersion=0,pending=null,ledgerRole="reader",overview=null,rangePreset="today";
+function statusOf(r,removed=false){return removed?(r.ongoing?'已取消報到':'已刪除'):!r.ongoing?'已完成':r.date===day?'整理中':'未完成'}
+function statusClass(r,removed=false){return removed?'state-removed':r.ongoing?'state-working':'state-done'}
+function statusTag(r,removed=false,text=statusOf(r,removed)){return '<b class="statusTag '+statusClass(r,removed)+'">'+text+'</b>'}
+function entryAction(r,i){
+ const action=r.ongoing?'取消報到':'刪除';
+ return r.id?'<button class="remove" data-delete="'+r.id+'" data-area="'+i+'" aria-label="'+action+' '+areas[i].full+' '+r.time+'">'+action+'</button>':'';
+}
+function record(r,i,full=false){
+ const stamp=full?md(r.date)+'　'+(r.ongoing?(r.arrived||r.time)+' 報到':r.time+' 完成'):r.time;
+ return '<div class="entry"><time>'+stamp+'</time>'+(full?statusTag(r):'')+entryAction(r,i)+'</div>';
+}
+// Create the workbook entirely on this device. Inline strings keep names literal, including leading "=".
+function dutyWorkbook(list){
+ const encoder=new TextEncoder(), parts=[],directory=[];
+ const crcTable=Uint32Array.from({length:256},(_,i)=>{
+  for(let n=0;n<8;n++)i=(i>>>1)^((i&1)?0xedb88320:0);
+  return i;
+ });
+ const word=x=>[x&255,x>>>8&255],int=x=>[...word(x),...word(x>>>16)];
+ let offset=0;
+ // Store the XML parts in a ZIP container, with a central directory.
+ function file(path,xml){
+  const name=encoder.encode(path),data=encoder.encode('<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'+xml);
+  let crc=0xffffffff;
+  for(const b of data)crc=(crc>>>8)^crcTable[(crc^b)&255];
+  const meta=[20,0,0,0,0,0,0,0,33,0,...int(~crc),...int(data.length),...int(data.length),...word(name.length),0,0];
+  const header=new Uint8Array([80,75,3,4,...meta,...name]);
+  parts.push(header,data);
+  directory.push(new Uint8Array([80,75,1,2,20,0,...meta,0,0,0,0,0,0,0,0,0,0,...int(offset),...name]));
+  offset+=header.length+data.length;
+ }
+ const ns='http://schemas.openxmlformats.org/spreadsheetml/2006/main',rel='http://schemas.openxmlformats.org/officeDocument/2006/relationships';
+ const relation=items=>'<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'+items.map(([type,path],i)=>'<Relationship Id="rId'+(i+1)+'" Type="'+rel+'/'+type+'" Target="'+path+'"/>').join('')+'</Relationships>';
+ file('[Content_Types].xml','<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/>'+[['workbook','sheet.main'],['styles','styles'],['worksheets/sheet1','worksheet']].map(([path,type])=>'<Override PartName="/xl/'+path+'.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.'+type+'+xml"/>').join('')+'</Types>');
+ file('_rels/.rels',relation([['officeDocument','xl/workbook.xml']]));
+ file('xl/workbook.xml','<workbook xmlns="'+ns+'" xmlns:r="'+rel+'"><sheets><sheet name="出坡紀錄" sheetId="1" r:id="rId1"/></sheets></workbook>');
+ file('xl/_rels/workbook.xml.rels',relation([['worksheet','worksheets/sheet1.xml'],['styles','styles.xml']]));
+ const xf=(fmt,fill,font=0)=>'<xf numFmtId="'+fmt+'" fontId="'+font+'" fillId="'+fill+'" borderId="0" xfId="0" applyFont="1" applyFill="1" applyNumberFormat="1" applyAlignment="1"><alignment vertical="center" wrapText="1" horizontal="'+(font||fmt?'center':'left')+'"/></xf>';
+ file('xl/styles.xml','<styleSheet xmlns="'+ns+'">'+
+ '<numFmts count="2"><numFmt numFmtId="164" formatCode="yyyy/mm/dd"/><numFmt numFmtId="165" formatCode="hh:mm"/></numFmts>'+
+ '<fonts count="2"><font><sz val="11"/><color rgb="FF1C3546"/><name val="Microsoft JhengHei"/></font><font><b/><sz val="11"/><color rgb="FFFFFFFF"/><name val="Microsoft JhengHei"/></font></fonts>'+
+ '<fills count="4"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill>'+['FF245C70','FFEDF5F7'].map(c=>'<fill><patternFill patternType="solid"><fgColor rgb="'+c+'"/><bgColor indexed="64"/></patternFill></fill>').join('')+'</fills>'+
+ '<borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs>'+
+ '<cellXfs count="8"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/>'+xf(0,2,1)+[0,3].map(fill=>[164,165,0].map(fmt=>xf(fmt,fill)).join('')).join('')+'</cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>');
+ function str(ref,s,t){
+  const v=t.replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\ufffe\uffff]/g,'').replace(/_x(?=[0-9a-f]{4}_)/gi,'_x005F_x').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+  return '<c r="'+ref+'" s="'+s+'" t="inlineStr"><is><t xml:space="preserve">'+v+'</t></is></c>';
+ }
+ const num=(ref,s,v)=>'<c r="'+ref+'" s="'+s+'"><v>'+v+'</v></c>';
+ const range='A1:G'+(list.length+1);
+ const excelTime=t=>{const [h,m]=t.split(':').map(Number);return (h*60+m)/1440};
+ const rows=list.map(({r,i,removed},k)=>{
+  const j=k+2,s=2+3*(k%2);
+  const day=Date.parse(r.date+'T00:00:00Z')/86400000+25569;
+  const height=24*Math.max(1,Math.ceil([...r.name].reduce((w,c)=>w+(c.charCodeAt(0)>127?2:1),0)/34));
+  return '<row r="'+j+'" ht="'+height+'" customHeight="1">'+num('A'+j,s,day)+(r.arrived?num('B'+j,s+1,excelTime(r.arrived)):'')+(r.ongoing?'':num('C'+j,s+1,excelTime(r.time)))+str('D'+j,s+2,statusOf(r,removed))+str('E'+j,s+2,labels[areas[i].f])+str('F'+j,s+2,areas[i].area)+str('G'+j,s+2,r.name)+'</row>';
+ }).join('');
+ file('xl/worksheets/sheet1.xml','<worksheet xmlns="'+ns+'"><dimension ref="'+range+'"/><sheetViews><sheetView workbookViewId="0" showGridLines="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><cols>'+
+ [18,16,16,14,14,30,40].map((w,i)=>'<col min="'+(i+1)+'" max="'+(i+1)+'" width="'+w+'" customWidth="1"/>').join('')+'</cols><sheetData><row r="1" ht="30" customHeight="1">'+
+ ['出坡日期','報到時間','完成時間','狀態','樓層','區域','出坡義工姓名'].map((t,i)=>str('ABCDEFG'[i]+'1',1,t)).join('')+'</row>'+rows+'</sheetData><autoFilter ref="'+range+'"/></worksheet>');
+ const n=directory.length;
+ const end=new Uint8Array([80,75,5,6,0,0,0,0,...word(n),...word(n),...int(directory.reduce((l,b)=>l+b.length,0)),...int(offset),0,0]);
+ return new Blob([...parts,...directory,end],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
+}
+$('exportExcel').onclick=async()=>{
+ if(!$('ledger').open||$('exportExcel').disabled)return;
+ const stamp=ledgerVersion+1;
+ await loadLedger();
+ if(ledgerVersion!==stamp||!$('ledger').open||$('exportExcel').disabled)return;
+ const list=matchedRows();
+ if(!list.length)return;
+ try{
+  const a=document.createElement('a'),from=$('since').value,to=$('until').value;
+  a.download='環保出坡紀錄_'+(from||to?(from||'最早')+'至'+(to||'今日'):'全部日期')+'.xlsx';
+  const url=URL.createObjectURL(dutyWorkbook(list));
+  a.href=url;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);
+ }catch{$('ledgerCount').textContent='匯出失敗，請重新整理或縮短日期區間後再試。'}
+};
+function ledgerDate(n=0){return now(n).slice(0,10)}
+function selectRange(preset){
+ rangePreset=preset;
+ const today=day||ledgerDate(),date=new Date(today+'T00:00:00Z');
+ $('since').value=preset==='today'?today:preset==='week'?new Date(+date-((date.getUTCDay()+6)%7)*86400000).toISOString().slice(0,10):preset==='month'?today.slice(0,7)+'-01':'';
+ $('until').value=preset==='prior'?new Date(+date-86400000).toISOString().slice(0,10):preset==='all'?'':today;
+ $('ledgerStatus').value=preset==='unfinished'?'incomplete':preset==='prior'?'unfinished':'all';
+ $('showRemoved').checked=false;setRangeButtons();
+}
+function setRangeButtons(){
+ for(const b of $('ledgerQuick').querySelectorAll('[data-range]'))b.setAttribute('aria-pressed',String(b.dataset.range===rangePreset));
+}
+function matchedRows(){
+ const q=$('query').value.trim().toLowerCase(),status=$('ledgerStatus').value;
+ return ledgerRows.filter(({r,i,removed})=>(!removed||$('showRemoved').checked)&&
+ (status==='all'||(status==='incomplete'&&!removed&&r.ongoing)||status===(removed?'removed':r.ongoing?r.date===(overview?.today||day)?'working':'unfinished':'done'))&&
+ (r.name+' '+areas[i].full+' '+areas[i].full.replace('・','')).toLowerCase().includes(q));
+}
+function renderOverview(){
+ const data=overview;
+ $('overviewDone').textContent=data?data.done.length:'－';
+ $('overviewWorking').textContent=data?data.working.length:'－';
+ $('overviewDue').textContent=data?data.due.length:'－';
+ $('overviewPrior').textContent=data?data.prior.reduce((n,r)=>n+r.count,0):'－';
+ $('dueAreas').replaceChildren();
+ if(data){
+   for(const item of data.due){
+     const li=document.createElement('li');li.textContent=areas[item.i].full+' · '+item.cycle+' · '+(item.last?'最近完成 '+item.last.replaceAll('-','/'):'尚無完成紀錄');$('dueAreas').append(li);
+   }
+   if(!data.due.length){const li=document.createElement('li');li.textContent='目前沒有到期且尚未報到的區域。';$('dueAreas').append(li)}
+ }
+}
+function renderStats(list){
+ const completed=list.filter(({r,removed})=>!removed&&!r.ongoing);
+ const count=new Map(),last=new Map((overview?.latest||[]).map(x=>[x.area,x.last]));
+ for(const {i} of completed)count.set(i,(count.get(i)||0)+1);
+ $('statsGrid').innerHTML='<div class="statLine"><span>區域</span><span>次數</span><span>最近完成</span></div>'+areas.map((a,i)=>'<div class="statLine"><span>'+a.full+'</span><span>'+(count.get(i)||0)+'</span><span>'+(last.get(i)?.replaceAll('-','/')||'—')+'</span></div>').join('');
+}
+function updateRole(role){
+ ledgerRole=role;
+ $('managerOpen').hidden=role!=='owner';
+ $('ledgerOwnerNote').hidden=role==='reader';
+ $('ledgerOwnerSignin').hidden=role!=='reader'||$('ledgerOwnerSignin').hidden;
+ $('ledgerOwnerSwitch').hidden=role!=='reader'||$('ledgerOwnerSwitch').hidden;
+ $('ledgerRole').textContent=role==='owner'?'站主 · 可管理帳號':role==='manager'?'獨立管理者 · 可修正':'共用帳號 · 僅查詢及匯出';
+}
+$('ledgerQuick').addEventListener('click',e=>{
+ const b=e.target.closest('[data-range]');if(!b)return;
+ selectRange(b.dataset.range);loadLedger();
+});
+$('ledgerStatus').onchange=()=>{
+ $('showRemoved').checked=$('ledgerStatus').value==='removed';fillLedger();
+};
+$('overviewCards').addEventListener('click',e=>{
+ const b=e.target.closest('[data-focus]');if(!b||!overview)return;
+ if(b.dataset.focus==='due'){
+   const open=$('dueDetail').hidden;$('dueDetail').hidden=!open;b.setAttribute('aria-expanded',String(open));return;
+ }
+ selectRange(b.dataset.focus==='prior'?'prior':'today');
+ $('ledgerStatus').value=b.dataset.focus==='prior'?'unfinished':b.dataset.focus;
+ loadLedger();
+});
+function ledgerActions(r,i,removed,index){
+ const btn=(action,label)=>'<button type="button" data-admin="'+action+'" data-row="'+index+'">'+label+'</button>';
+ let buttons='';
+ if(r.id){
+  if(removed)buttons+=btn('restore','復原');
+  else{
+   if(r.ongoing)buttons+=btn('admin-finish','補登完成');
+   else {buttons+=btn('admin-correct','更正時間');if(r.arrived)buttons+=btn('admin-reopen','改回未完成')}
+   buttons+=entryAction(r,i);
+  }
+ }
+ if((r.auditEvents||[]).length)buttons+=btn('audit','異動紀錄');
+ return '<div class="editRow">'+buttons+'</div>';
+}
+function fillLedger(){
+ if(!ledgerReady)return;
+ const q=$('query').value.trim(),list=matchedRows(),removedCount=list.filter(x=>x.removed).length;
+ $('exportExcel').disabled=!list.length;
+ $('ledgerCount').textContent=list.length+' 筆紀錄 · '+new Set(list.filter(x=>!x.removed).map(x=>x.i)).size+' 個有效區域'+(removedCount?'（含 '+removedCount+' 筆已移除）':'');
+ renderStats(list);
+ const showOps=ledgerRows.some(({r})=>r.id||(r.auditEvents||[]).length);
+ $('ops').hidden=!showOps;
+ $('recordsTable').innerHTML=list.map((item)=>{const {r,i,removed}=item;return '<tr'+(removed?' class="removedRow"':'')+'><td>'+r.date.replaceAll('-','/')+'</td><td class="timing"><small>'+(r.arrived?'報到 '+r.arrived:'')+'</small>'+statusTag(r,removed,removed?statusOf(r,true):r.ongoing?statusOf(r):'已完成 '+r.time)+'</td><td>'+labels[areas[i].f]+'</td><td>'+areas[i].area+'</td><td>'+safe(r.name)+'</td>'+(showOps?'<td>'+ledgerActions(r,i,removed,ledgerRows.indexOf(item))+'</td>':'')+'</tr>'}).join('')||'<tr><td colspan="'+(showOps?6:5)+'" class="empty">'+(q||$('since').value||$('until').value?'查無符合條件的紀錄。':'尚無符合條件的出坡紀錄。')+'</td></tr>';
+}
+async function loadLedger(){
+ if(!access||!$('ledger').open)return;
+ if(Date.now()>=expiryTime){logout('已自動登出管理表。');return}
+ const version=++ledgerVersion;
+ const from=$('since').value,to=$('until').value;
+ ledgerReady=false;$('exportExcel').disabled=true;
+ ledgerRows=[];$('recordsTable').textContent='';$('grid').scrollTop=0;
+ if(!$('since').validity.valid||!$('until').validity.valid){$('ledgerCount').textContent='請輸入完整日期。';return}
+ if(from&&to&&from>to){$('ledgerCount').textContent='開始日期須早於或等於結束日期。';return}
+ $('ledgerCount').textContent='正在讀取紀錄…';
+ try{
+ const all=[];
+ {
+ let more=true;
+ while(more){
+ const params=new URLSearchParams({scope:'ledger',from,to,offset:String(all.length)});
+ const response=await protectedRequest(params,access);
+ if(version!==ledgerVersion)return;
+ if([401,403,429].includes(response.status)){logout('登入已失效，請重新登入。');return}
+ if(!response.ok)throw Error();
+ const data=await response.json();
+ if(version!==ledgerVersion)return;
+ if(data.overview){overview=data.overview;renderOverview();}if(data.role)updateRole(data.role);
+ all.push(...data.entries);more=data.more;
+ }
+ }
+ if(version!==ledgerVersion||!$('ledger').open)return;
+ const seen=new Set();
+ ledgerRows=all.flatMap(r=>r.areas.map(i=>({r,i,removed:(r.removedAreas||[]).includes(i)}))).filter(({r,i})=>{if(!r.id)return true;const k=r.id+':'+i;if(seen.has(k))return false;seen.add(k);return true});
+ ledgerReady=true;fillLedger();
+ }catch(e){if(version===ledgerVersion)$('ledgerCount').textContent='資料讀取失敗，請確認管理員權限及網路連線。'}
+}
+let idleTimer,expiryTime=0,access=null,loginVersion=0;
+function hidePass(){
+ $('passcode').type='password';$('peek').textContent='顯示';$('peek').setAttribute('aria-label','顯示密碼');
+}
+function wipeLogin(){
+ ++loginVersion;$('accessForm').reset();hidePass();$('authError').textContent='';$('signIn').disabled=false;
+}
+function closeGate(){
+ wipeLogin();$('gate').close();
+ if(wantsAdmin())history.replaceState(null,'',location.pathname);
+}
+function adminState(){
+ if($('ledger').open||$('gate').open)return;
+ wipeLogin();$('gate').showModal();
+}
+function logout(reason=''){
+ for(const id of ['confirmBox','adminEdit','auditDialog','managerAccess'])if($(id).open)$(id).close();
+ if($('ledger').open)$('ledger').close();
+ clearLedger();
+ if(reason)announce(reason);
+}
+function noteActivity(){
+ if(!$('ledger').open||!access)return;
+ if(expiryTime&&Date.now()>=expiryTime){logout('已自動登出管理表。');return}
+ expiryTime=Date.now()+900000;
+ clearTimeout(idleTimer);
+ idleTimer=setTimeout(()=>logout('已閒置 15 分鐘，管理表已登出。'),900000);
+}
+async function protectedRequest(params,credentials){
+ const ctrl=new AbortController(),timeout=setTimeout(()=>ctrl.abort(),20000);
+ try{
+ return await fetch(api+'?'+params,{method:'POST',cache:'no-store',redirect:'error',
+   headers:{'Content-Type':'application/json'},body:JSON.stringify(credentials),signal:ctrl.signal});
+ }finally{clearTimeout(timeout)}
+}
+$('peek').onclick=()=>{
+ if($('passcode').type==='text'){hidePass();return}
+ $('passcode').type='text';$('peek').textContent='隱藏';$('peek').setAttribute('aria-label','隱藏密碼');
+};
+$('exitGate').onclick=closeGate;
+$('gate').oncancel=e=>{e.preventDefault();closeGate()};
+$('accessForm').onsubmit=async e=>{
+ e.preventDefault();
+ if($('signIn').disabled)return;
+ const current=++loginVersion;
+ const credentials={account:$('account').value.trim(),passcode:$('passcode').value};
+ $('signIn').disabled=true;$('authError').textContent='';
+ try{
+ const res=await protectedRequest('scope=ledger&check=1',credentials);
+ const result=res.ok?await res.json():null;
+ const valid=result?.ok===true;
+ if(current!==loginVersion||!$('gate').open)return;
+ if(!valid){
+ $('authError').textContent=res.status===429?'嘗試次數過多，請稍後一分鐘再試。':res.status===403?'帳號或密碼不正確，請重新輸入。':'暫時無法登入，請稍後再試。';
+ $('passcode').value='';hidePass();$('passcode').focus();return;
+ }
+ access=credentials;wipeLogin();$('gate').close();
+ $('ledger').showModal();updateRole(result.role||'reader');selectRange('today');noteActivity();loadLedger();
+ }catch{if(current===loginVersion)$('authError').textContent='無法連線，請稍後再試。'}
+ finally{if(current===loginVersion)$('signIn').disabled=false}
+};
+for(const action of ['pointerdown','keydown','wheel','touchmove'])for(const id of ['ledger','managerAccess','adminEdit','confirmBox','auditDialog'])$(id).addEventListener(action,noteActivity,{passive:true});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&access&&Date.now()>=expiryTime)logout('已自動登出管理表。')});
+function clearLedger(){
+ ledgerReady=false;$('exportExcel').disabled=true;
+ ++ledgerVersion;clearTimeout(idleTimer);expiryTime=0;access=null;ledgerRows=[];$('recordsTable').textContent='';$('ledgerCount').textContent='';
+ $('query').value='';$('since').value='';$('until').value='';$('showRemoved').checked=false;overview=null;renderOverview();$('statsGrid').replaceChildren();$('dueDetail').hidden=true;$('areaStats').open=false;updateRole('reader');
+ if(wantsAdmin())history.replaceState(null,'',location.pathname);
+}
+$('adminOpen').onclick=()=>location.assign('https://evddmhl.puzhi-life.chatgpt.site/?admin=1');
+$('closeLedger').onclick=()=>logout('管理表已登出。');
+$('ledger').oncancel=e=>{e.preventDefault();logout('管理表已登出。')};
+$('ledger').onclose=()=>{if(!$('ledger').open)clearLedger()};
+$('query').oninput=fillLedger;$('showRemoved').onchange=()=>{if(!$('showRemoved').checked&&$('ledgerStatus').value==='removed')$('ledgerStatus').value='all';fillLedger()};
+$('since').oninput=$('until').oninput=()=>{ledgerReady=false;$('exportExcel').disabled=true;rangePreset='custom';setRangeButtons()};
+$('since').onchange=$('until').onchange=$('reloadLedger').onclick=loadLedger;
+$('resetLedger').onclick=()=>{$('query').value='';selectRange('today');loadLedger()};
+window.addEventListener('pagehide',()=>{if($('ledger').open)logout();if($('gate').open)closeGate()});
+window.addEventListener('hashchange',()=>{if(wantsAdmin())adminState()});
+document.addEventListener('click',e=>{
+ const b=e.target.closest('[data-delete]');if(!b||saving)return;
+ const id=b.dataset.delete,area=Number(b.dataset.area);
+ const r=$('ledger').open?ledgerRows.find(x=>x.r.id===id&&x.i===area)?.r:entries.find(x=>x.id===id&&x.areas.includes(area));
+ if(!r)return;
+ pending={id,area,remove:true,ongoing:!!r.ongoing};
+ $('ask').textContent=r.ongoing?'取消這一區的報到？':'刪除這筆出坡紀錄？';
+ $('confirmDelete').textContent=r.ongoing?'確認取消報到':'確認刪除';
+ $('cancelDelete').textContent=r.ongoing?'保留報到':'取消';
+ $('confirmBox').querySelector('.sub').textContent=r.ongoing?'取消後，此區域會重新開放報到；具編輯權限的管理者可從管理表復原。':'只移除此區域這一次的紀錄；具編輯權限的管理者可從管理表復原。';
+ $('confirmText').textContent=areas[area].full+'　'+r.date.replaceAll('-','/')+' '+r.time;
+ $('deleteError').textContent='';$('confirmBox').showModal();
+});
+$('cancelDelete').onclick=()=>$('confirmBox').close();
+$('confirmBox').onclose=()=>{pending=null;$('confirmText').textContent=''};
+$('confirmDelete').onclick=async()=>{
+ if(!pending||saving)return;
+ const item=pending;saving=true;$('confirmDelete').disabled=true;
+ try{
+ if($('ledger').open)await ledgerMutation(item);else await request(item);
+ $('confirmBox').close();$('toast').hidden=true;lastId='';
+ if($('history').open)$('history').close();
+ await refresh();
+ if($('ledger').open)await loadLedger();else announce(item.ongoing?'已取消報到。':'已刪除這筆出坡紀錄。');
+ }catch(e){$('deleteError').textContent='未能確認移除，請更新紀錄後再試。'}
+ finally{saving=false;$('confirmDelete').disabled=false;basket()}
+};
+
+let adminPending=null;
+const adminLabels={'admin-finish':'補登完成','admin-correct':'更正完成時間','admin-reopen':'改回未完成',restore:'復原紀錄'};
+const auditLabels={finish:'勾選完成',reopen:'撤銷完成',remove:'取消／移除',restore:'復原','admin-finish':'補登完成','admin-correct':'更正完成時間','admin-reopen':'改回未完成'};
+const auditClock=new Intl.DateTimeFormat('zh-TW',{timeZone:'Asia/Taipei',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'});
+function auditView(r,i){
+ $('auditInfo').textContent=r.date.replaceAll('-','/')+'　'+areas[i].full+'　'+r.name;
+ const list=(r.auditEvents||[]).filter(x=>x.area===undefined||x.area===i).slice().reverse();
+ $('auditHistory').replaceChildren(...list.map(event=>{const li=document.createElement('li');const action=auditLabels[event.action]||'異動';li.textContent=auditClock.format(new Date(event.at))+'　'+(event.by==='owner'?'站主':event.by==='manager'?'管理者 '+(event.actor||''):'義工')+'：'+action+(event.from?'（原 '+event.from+(event.to?' → '+event.to:'')+'）':event.to?'（'+event.to+'）':'');return li}));
+ if(!list.length){const li=document.createElement('li');li.textContent='此區域尚無修正紀錄。';$('auditHistory').append(li)}
+ $('auditDialog').showModal();
+}
+$('auditClose').onclick=()=>$('auditDialog').close();
+$('recordsTable').addEventListener('click',e=>{
+ const b=e.target.closest('[data-admin]');if(!b||saving||!access||!$('ledger').open)return;
+ const item=ledgerRows[Number(b.dataset.row)];if(!item)return;
+ const {r,i,removed}=item,action=b.dataset.admin;
+ if(action==='audit'){auditView(r,i);return}
+ if(!r.id||!adminLabels[action]||(action==='restore')!==removed)return;
+ adminPending={id:r.id,area:i,action,ongoing:r.ongoing,previousTime:r.time};
+ const needsTime=action==='admin-finish'||action==='admin-correct';
+ $('adminEditTitle').textContent=adminLabels[action];
+ $('adminEditInfo').textContent=r.date.replaceAll('-','/')+'　'+areas[i].full+'　'+r.name;
+ $('adminEditHint').textContent=action==='restore'?'如同日同區域已有人另行報到，為避免重複紀錄將無法復原。':action==='admin-reopen'?'保留原報到時間，將狀態改回未完成。':(r.arrived?'原報到時間：'+r.arrived+'。':'舊紀錄沒有報到時間。')+' 請填寫實際完成時間。'+(r.areas.length>1?'（舊版同筆多區域紀錄會一併修正。）':'');
+ $('adminTimeField').hidden=!needsTime;$('adminTime').disabled=!needsTime;$('adminTime').required=needsTime;
+ $('adminTime').value=action==='admin-correct'?r.time:'';
+ $('adminTime').min=r.arrived||'00:00';$('adminTime').max=r.date===day?clock():'23:59';
+ $('adminEditSave').textContent='確認'+adminLabels[action];$('adminEditError').textContent='';$('adminEdit').showModal();
+});
+$('adminEditClose').onclick=()=>{if(!saving)$('adminEdit').close()};
+$('adminEdit').oncancel=e=>{if(saving)e.preventDefault()};
+$('adminEdit').onclose=()=>{adminPending=null;$('adminEditError').textContent='';$('adminEditForm').reset()};
+$('adminEditForm').onsubmit=async e=>{
+ e.preventDefault();if(!adminPending||saving||!access)return;
+ const item={...adminPending};if(!$('adminTimeField').hidden)item.completionTime=$('adminTime').value;
+ saving=true;$('adminEditSave').disabled=true;$('adminEditClose').disabled=true;$('adminEditError').textContent='';
+ try{await ledgerMutation(item);$('adminEdit').close();await refresh();if($('ledger').open)await loadLedger();announce(adminLabels[item.action]+'已儲存。')}
+ catch(e){$('adminEditError').textContent=e.status===409?'資料有異動或同日同區已有其他紀錄，請關閉後更新再試。':e.status===403?'此帳號沒有修正權限，請確認管理者帳號仍有效。':e.status===400?'時間或資料不正確，請確認後再試。':'未能確認變更，請更新紀錄後再試。'}
+ finally{saving=false;$('adminEditSave').disabled=false;$('adminEditClose').disabled=false;basket()}
+};
+
+const openFloor={rows:-1,records:-1};
+const pageTitles={checkin:'出坡報到',offer:'隨喜出坡',finish:'出坡完成'};
+let currentPage='';
+// A fresh load always starts at the home screen, even after reloading a checklist.
+if(history.state?.currentPage)history.replaceState(null,'');
+function showPage(role){
+ const home=!role;
+ currentPage=role;
+ document.body.dataset.view=home?'home':role;
+ $('roles').hidden=!home;
+ $('workList').hidden=home;
+ $('offerPanel').hidden=role!=='offer';
+ $('arrivalPanel').hidden=role!=='checkin';
+ $('completionPanel').hidden=role!=='finish';
+ if(!ready){$('myJobs').textContent='正在讀取報到紀錄…';$('doneJobs').textContent='正在讀取完成紀錄…'}
+ $('switchRole').hidden=home;
+ $('headline').textContent=home?'一念心靜，一方地淨':pageTitles[role];
+ openFloor.rows=-1;
+ chosen.clear();$('form').reset();$('alert').textContent='';
+ if(ready)render();else basket();
+ window.scrollTo(0,0);
+ $('headline').focus({preventScroll:true});
+}
+for(const role of Object.keys(pageTitles)){
+ $(role).onclick=()=>{
+  if(saving)return;
+  try{history.pushState({currentPage:role},'')}catch{}
+  showPage(role);
+  refresh();
+ };
+}
+$('switchRole').onclick=()=>{
+ if(saving)return;
+ const goBack=history.state?.currentPage===currentPage;
+ showPage('');
+ if(goBack)history.back();
+};
+window.addEventListener('popstate',e=>{
+ if(!$('ledger').open&&!$('gate')?.open&&!$('ownerSettings')?.open&&!$('keyBox')?.open){
+  for(const id of ['confirmBox','sheet','history','qrDialog'])if($(id)?.open)$(id).close();
+  const role=e.state?.currentPage;
+  showPage(Object.hasOwn(pageTitles,role)?role:'');
+ }
+});
+
+function floorBlock(group,f,body,count){
+ const id=group+'Floor'+f,open=openFloor[group]===f;
+ return '<section class="floorGroup"><h3><button class="floorToggle" type="button" data-floor="'+f+'" id="'+id+'Label" aria-expanded="'+open+'" aria-controls="'+id+'">'+
+  '<span>'+labels[f]+'</span><small class="floorChoice" hidden></small>'+
+  '<span class="floorCount">'+count+(group==='records'?' 筆':' 區')+'</span>'+
+  '<svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button></h3>'+
+  '<div class="'+(group==='records'?'pastList':'tasks')+'" id="'+id+'" role="region" aria-labelledby="'+id+'Label"'+(open?'':' hidden')+'>'+body+'</div></section>';
+}
+for(const group of ['rows','records']){
+ $(group).addEventListener('click',event=>{
+  const button=event.target.closest('[data-floor]');
+  if(!button)return;
+  const f=Number(button.dataset.floor);
+  openFloor[group]=openFloor[group]===f?-1:f;
+  for(const header of $(group).querySelectorAll('.floorToggle')){
+   const show=Number(header.dataset.floor)===openFloor[group];
+   header.setAttribute('aria-expanded',String(show));
+   $(header.getAttribute('aria-controls')).hidden=!show;
+  }
+  if(openFloor[group]===f){
+   const pane=$(button.getAttribute('aria-controls'));
+   const top=group==='rows'?0:$('records').getBoundingClientRect().top;
+   const bottom=group==='rows'?($('dock').hidden?innerHeight:$('dock').getBoundingClientRect().top):$('records').getBoundingClientRect().bottom;
+   const rect=button.getBoundingClientRect();
+   const shift=Math.min(rect.top-top-8,pane.getBoundingClientRect().bottom-bottom+10);
+   if(rect.top<top||shift>0)(group==='rows'?window:$('records')).scrollBy({top:shift});
+  }
+ });
+}
+function historyView(){
+ if(!$('history').open)openFloor.records=-1;
+ $('records').innerHTML=labels.map((_,f)=>{
+  let count=0;
+  const body=areas.map(({f:floor,area},i)=>{
+   if(floor!==f)return '';
+   const past=historyFor(i);count+=past.length;
+   return '<section class="past"><h4>'+area+'</h4>'+(past.map(r=>record(r,i,true)).join('')||'<p>近兩週尚無紀錄</p>')+'</section>';
+  }).join('');
+  return floorBlock('records',f,body,count);
+ }).join('');
+ if(!$('history').open){$('history').showModal();$('records').scrollTop=0}
+}
+$('recent').onclick=historyView;
+function basket(){
+ const totals=labels.map(()=>0);
+ for(const i of chosen)totals[areas[i].f]++;
+ for(const header of $('rows').querySelectorAll('.floorToggle')){
+  const badge=header.querySelector('.floorChoice'),count=totals[header.dataset.floor];
+  badge.hidden=!count;badge.textContent='已選 '+count+' 區';
+ }
+ const n=chosen.size;
+ $('chosen').textContent=$('count').textContent='已選 '+n+' 區';
+ $('clear').hidden=!n;$('help').hidden=!!n;
+ $('chips').innerHTML=Array.from(chosen).map(i=>'<button type="button" data-x="'+i+'" aria-label="移除'+areas[i].full+'">'+areas[i].full+icon('cross')+'</button>').join('');
+ $('save').disabled=$('open').disabled=saving||!ready||!n;
+ $('dock').hidden=currentPage!=='checkin'||!n;
+ if(!n&&$('sheet').open)$('sheet').close();
+}
+function renderOffers(){
+ $('offerCount').textContent=due.length+' 區';
+ $('offerTip').hidden=!due.length;
+ if(currentPage!=='offer'){$('offerRows').replaceChildren();return}
+ $('offerRows').innerHTML=due.map(({i,last})=>{
+  const recent=last?'最近完成 '+last.replaceAll('-','/'):'尚無完成紀錄';
+  return '<button type="button" class="offerJob" data-offer="'+i+'"><span><strong>'+areas[i].full+'</strong><b>報到<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 4l6 6-6 6"/></svg></b></span><small>'+safe(recent)+'</small></button>';
+ }).join('')||'<p class="statusEmpty">目前沒有到期且尚未報到的區域，感謝您的隨喜！</p>';
+}
+$('offerRows').onclick=e=>{
+ const btn=e.target.closest('[data-offer]');
+ if(!btn||currentPage!=='offer'||!ready||saving)return;
+ const i=Number(btn.dataset.offer);
+ if(!due.some(item=>item.i===i))return;
+ chosen.clear();chosen.add(i);basket();openSignup();
+};
+function render(){
+ renderOffers();
+ const active=new Map(),done=new Set();
+ for(const r of entries)if(r.date===day)for(const i of r.areas){
+  if(r.ongoing)active.set(i,r);else done.add(i);
+ }
+ const available=areas.map((_,i)=>i).filter(i=>!active.has(i)&&!done.has(i));
+ const mine=[...active].filter(([,r])=>r.mine&&r.id);
+ const lost=[...chosen].filter(i=>active.has(i)||done.has(i)||(currentPage==='offer'&&!due.some(item=>item.i===i)));
+ if(lost.length){
+  lost.forEach(i=>chosen.delete(i));
+  const msg='可報到的區域已變動，請重新確認。';
+  if(chosen.size&&$('sheet').open)$('alert').textContent=msg;else announce(msg);
+ }
+ $('recent').disabled=!ready;
+ $('todo').textContent=available.length+' 區';
+ $('done').textContent=done.size+' 區';
+ $('busy').textContent=active.size+' 區';
+ $('guide').hidden=!available.length;
+ if(currentPage==='checkin'){
+  $('rows').innerHTML=labels.map((_,f)=>{
+   const indices=available.filter(i=>areas[i].f===f);
+   if(!indices.length){
+    if(openFloor.rows===f)openFloor.rows=-1;
+    return '';
+   }
+   const body=indices.map(i=>'<div class="task"><button type="button" data-id="'+i+'" aria-label="'+areas[i].full+'" aria-pressed="'+chosen.has(i)+'"><span>'+areas[i].area+'</span>'+icon('check')+'</button></div>').join('');
+   return floorBlock('rows',f,body,indices.length);
+  }).join('')||'<p class="empty">'+(active.size?'今天的區域都已有人報到或完成。':'所有區域都已完成，感謝大家的出坡！')+'</p>';
+ }else $('rows').replaceChildren();
+ $('finishTip').hidden=!mine.length;
+ if(currentPage==='finish'){
+  $('myJobs').innerHTML=mine.map(([i,r])=>'<div class="myJob"><div><strong>'+areas[i].full+'</strong><small>我已報到 · '+r.arrived+'</small></div><label><input type="checkbox" data-finish="'+r.id+'" aria-label="'+areas[i].full+' 勾選完成">完成</label>'+entryAction(r,i)+'</div>').join('');
+  $('otherJobs').innerHTML=areas.map(({full},i)=>{
+   const r=active.get(i);
+   if(!r||(r.mine&&r.id))return '';
+   return '<div class="statusLine occupied"><strong>'+full+'</strong><div class="times"><div class="entry"><time>'+r.arrived+' 報到</time>'+entryAction(r,i)+'</div></div></div>';
+  }).join('')||(!active.size?'<p class="statusEmpty">目前沒有人在整理。</p>':'');
+  $('doneJobs').innerHTML=areas.map(({full},i)=>{
+   if(!done.has(i))return '';
+   const times=historyFor(i).filter(r=>r.date===day&&!r.ongoing).map(r=>record(r,i)).join('');
+   return '<div class="statusLine finished"><strong>'+full+'</strong><div class="times">'+times+'</div></div>';
+  }).join('')||'<p class="statusEmpty">今天還沒有完成紀錄。</p>';
+ }else{
+  $('myJobs').replaceChildren();$('otherJobs').replaceChildren();$('doneJobs').replaceChildren();
+ }
+ basket();if($('history').open)historyView();
+}
+
+function makeDeviceKey(){
+ const slot='evddmhl.duty.device.v1';
+ try{const current=localStorage.getItem(slot);if(current&&/^[a-f0-9]{64}$/.test(current))return current}catch{}
+ const value=Array.from(crypto.getRandomValues(new Uint8Array(32)),n=>n.toString(16).padStart(2,'0')).join('');
+ try{localStorage.setItem(slot,value)}catch{}
+ return value;
+}
+const device=makeDeviceKey();
+$('shareQR').onclick=()=>$('qrDialog').showModal();
+$('qrExit').onclick=()=>$('qrDialog').close();
+const wantsAdmin=()=>false;
+
+async function request(data){
+ const ctrl=new AbortController();
+ const timeout=setTimeout(()=>ctrl.abort(),18000);
+ try{
+ const res=await fetch(api,{method:data?'POST':'GET',cache:'no-store',credentials:'omit',signal:ctrl.signal,
+ headers:{'X-Duty-Key':device,...(data?{'Content-Type':'application/json'}:{})},
+ ...(data?{body:JSON.stringify(data)}:{})});
+ if(!res.ok)throw Object.assign(Error('request '+res.status),{status:res.status});
+ return await res.json();
+ }finally{clearTimeout(timeout)}
+}
+const passwordMode=false;
+let changing=false,ownerAccount='';
+function maskNew(){
+ $('nextPass').type='password';$('showNext').textContent='顯示';$('showNext').setAttribute('aria-label','顯示新密碼');
+}
+function resetPasswordForm(){
+ $('changeForm').reset();maskNew();$('changeError').textContent='';$('sharedID').textContent='';
+}
+function ownerScreen(data){
+ const owner=data?.owner===true&&!!data.account;
+ $('ownerChange').hidden=!owner;
+ $('ledgerOwnerSignin').hidden=ledgerRole==='manager'||!data||owner||data.signedIn;
+ $('ledgerOwnerSwitch').hidden=ledgerRole==='manager'||!data||owner||!data.signedIn;
+ $('ledgerOwnerNote').hidden=!owner&&ledgerRole!=='manager';
+ if(!$('ownerSettings').open||!$('passwordOK').hidden||changing)return;
+ if(!owner){
+  ownerAccount='';resetPasswordForm();$('changeForm').hidden=true;$('ownerAuth').hidden=false;
+  $('verifyOwner').hidden=!data||data.signedIn;
+  $('switchOwner').hidden=!data||!data.signedIn;
+  $('retryOwner').hidden=!!data;
+  $('ownerMessage').textContent=!data?'無法確認身分，請檢查網路後重試。':data.signedIn?'目前登入的帳號不是網站擁有者，無法修改密碼。':'只有網站擁有者可以修改密碼。請先用建立此網站的 ChatGPT 帳號登入，再輸入目前的共用密碼。';
+  return;
+ }
+ const initial=$('changeForm').hidden;
+ ownerAccount=data.account;$('sharedID').textContent=ownerAccount;
+ $('ownerAuth').hidden=true;$('changeForm').hidden=false;
+ if(initial)$('currentPass').focus();
+}
+function endChange(){
+ if(changing)return;
+ $('ownerSettings').close();resetPasswordForm();ownerAccount='';
+ history.replaceState(null,'',location.pathname);
+}
+$('exitChange').onclick=endChange;
+$('ownerSettings').oncancel=e=>{e.preventDefault();endChange()};
+$('backToLogin').onclick=()=>{endChange();adminState()};
+$('retryOwner').onclick=()=>refresh();
+$('showNext').onclick=()=>{
+ if($('nextPass').type==='text'){maskNew();return}
+ $('nextPass').type='text';$('showNext').textContent='隱藏';$('showNext').setAttribute('aria-label','隱藏新密碼');
+};
+$('changeForm').onsubmit=async e=>{
+ e.preventDefault();
+ if(changing||!ownerAccount)return;
+ const passcode=$('currentPass').value,nextPassword=$('nextPass').value,confirmation=$('repeatPass').value;
+ const msg=$('changeError');msg.textContent='';
+ if(Array.from(nextPassword).length<12||!nextPassword.trim()){msg.textContent='新密碼至少需有 12 個字元，且不能全部是空白。';return}
+ if(nextPassword===passcode){msg.textContent='請使用與目前密碼不同的新密碼。';return}
+ if(nextPassword!==confirmation){msg.textContent='兩次輸入的新密碼不一致。';$('repeatPass').focus();return}
+ changing=true;$('exitChange').disabled=true;$('changeForm').inert=true;
+ $('savePassword').textContent='儲存中…';
+ try{
+ const ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),20000);
+ let response;
+ try{
+  response=await fetch(api+'?scope=change-password',{method:'POST',cache:'no-store',redirect:'error',
+   headers:{'Content-Type':'application/json','X-Ledger-Action':'update'},
+   body:JSON.stringify({account:ownerAccount,passcode,nextPassword,confirmation}),signal:ctrl.signal});
+ }finally{clearTimeout(timer)}
+ const result=await response.json();
+ if(response.ok&&result.ok===true){
+  resetPasswordForm();$('changeForm').hidden=true;$('passwordTitle').textContent='共用密碼已更新';
+  $('passwordOK').hidden=false;$('backToLogin').focus();
+  clearLedger();ownerAccount='';return;
+ }
+ if(result.error==='owner'){resetPasswordForm();$('changeForm').hidden=true;$('ownerAuth').hidden=false;ownerAccount='';$('ownerMessage').textContent='請再次登入站主帳號。';$('verifyOwner').hidden=false;return}
+ msg.textContent=response.status===429?'嘗試次數過多，請稍後再試。':response.status===403?'目前的共用密碼不正確。':response.status===409?'密碼已在別處修改，請重新確認。':'未能修改密碼，請確認輸入內容。';
+ $('currentPass').value='';
+ }catch{msg.textContent='無法確認是否儲存成功，請先用新密碼登入管理表確認。'}
+ finally{changing=false;$('changeForm').inert=false;$('exitChange').disabled=false;$('savePassword').textContent='確認修改密碼'}
+};
+window.addEventListener('pagehide',()=>{resetPasswordForm();ownerAccount=''});
+async function recheck(){
+ if(!access||!$('ledger').open)return;
+ if(Date.now()>=expiryTime){logout('已自動登出管理表。');return}
+ const token=access;
+ try{
+  const r=await protectedRequest('scope=ledger&check=1',token);
+  if(access===token&&[401,403,429].includes(r.status))logout('登入已失效，請重新登入。');
+ }catch{}
+}
+async function refresh(user=false){
+ const seq=++latest;
+ $('refresh').disabled=true;
+ try{
+ const data=await request();if(seq!==latest)return;
+ ownerScreen(data);
+ const today=data.today;
+ const d=new Date(today+'T00:00:00Z'),wk='週'+'日一二三四五六'[d.getUTCDay()];
+ if(day&&day!==today){showPage('');openFloor.rows=-1;chosen.clear();$('form').reset();$('sheet').close();$('history').close();announce('已換日，請重新選擇今天的區域報到。')}
+ if(!Array.isArray(data.due))throw Error("Missing schedule");
+ const changed=day!==today||!ready||JSON.stringify(due)!==JSON.stringify(data.due)||JSON.stringify(data.entries)!==JSON.stringify(entries);
+ day=today;entries=data.entries;due=data.due;ready=true;
+ $('today').innerHTML=icon('cal')+md(day)+'　'+wk;
+ $('period').textContent=md(new Date(+d-13*86400000).toISOString())+' – '+md(day);
+ $('info').hidden=!local;$('info').textContent=local?'單機版｜紀錄只保存在此裝置的這個瀏覽器。請固定用同一檔案及瀏覽器開啟，避免使用無痕模式或清除資料。':'';
+ if(changed||user)render();if(user)announce('已更新出坡紀錄');
+ }catch(e){if(seq!==latest)return;
+ if(!ready)ownerScreen(null);
+ $('info').hidden=false;$('info').textContent=local?'無法讀取此瀏覽器的紀錄，請確認已允許儲存資料。':'無法更新紀錄，請檢查網路後按「更新紀錄」。目前畫面可能尚未同步。';
+ if(!ready){$('offerRows').innerHTML='<p class="statusEmpty">暫時無法讀取紀錄，請按更新。</p>';$('rows').innerHTML='<p class="empty">暫時無法讀取出坡紀錄</p>';$('myJobs').textContent=$('doneJobs').textContent='暫時無法讀取紀錄'}
+ }finally{if(seq===latest)$('refresh').disabled=false}
+}
+$('rows').onclick=e=>{
+ const b=e.target.closest('[data-id]');if(currentPage!=='checkin'||!b||saving)return;
+ const i=Number(b.dataset.id);
+ if(chosen.has(i))chosen.delete(i);else chosen.add(i);
+ b.setAttribute('aria-pressed',String(chosen.has(i)));
+ $('alert').textContent='';basket();
+};
+$('chips').onclick=e=>{const b=e.target.closest('[data-x]');if(b){chosen.delete(Number(b.dataset.x));render()}};
+$('clear').onclick=()=>{chosen.clear();render()};
+$('person').oninput=()=>$('alert').textContent='';
+$('refresh').onclick=()=>refresh(true);
+$('open').onclick=openSignup;
+function openSignup(){
+ if(!['checkin','offer'].includes(currentPage)||!chosen.size||saving)return;
+ $('sheet').append($('form'));$('sheet').showModal();$('person').focus();
+};
+$('sheet').onclose=()=>{if(currentPage==='offer'&&chosen.size){chosen.clear();basket()}$('side').append($('form'));$('person').value='';$('alert').textContent=''};
+$('quit').onclick=()=>$('sheet').close();
+$('back').onclick=()=>$('history').close();
+$('form').onsubmit=async e=>{
+ e.preventDefault();if(!['checkin','offer'].includes(currentPage)||!chosen.size||!ready||saving)return;
+ const name=$('person').value.trim();
+ if(!name){$('alert').textContent='請填寫出坡義工姓名。';return}
+ const data={action:'arrive',date:day,name,areas:[...chosen],id:crypto.randomUUID()};
+ saving=true;$('alert').textContent='';basket();$('save').textContent='報到中…';
+ $('form').inert=true;$('rows').inert=true;
+ try{
+  await request(data);
+  chosen.clear();$('form').reset();$('sheet').close();
+  if(currentPage==='checkin'||currentPage==='offer'){
+   try{history.replaceState({currentPage:'finish'},'')}catch{}
+   showPage('finish');
+  }
+  await refresh();render();
+  announce('已報到 '+data.areas.length+' 區。做完請勾選「完成」。');
+  window.scrollTo({top:0,behavior:'smooth'});
+ }catch(e){
+  await refresh();
+  const msg=e.status===409?'有區域已有人報到或完成，請重新確認。':'無法確認報到，請先更新紀錄。';
+  if($('sheet').open)$('alert').textContent=msg;else announce(msg);
+ }finally{saving=false;$('form').inert=false;$('rows').inert=false;$('save').innerHTML=icon('check')+'確認報到';basket()}
+};
+async function changeProgress(id,action){
+ if(!id||saving||(action==='finish'&&currentPage!=='finish'))return;
+ saving=true;$('myWork').inert=true;$('undo').disabled=true;basket();
+ try{
+  await request({id,action});
+  await refresh();
+  if(action==='finish')announce('已完成，感謝您的出坡！',id);
+  else announce('已撤銷完成，區域回到整理中。');
+ }catch{
+  await refresh();announce('未能確認變更，請查看最新紀錄。');
+ }finally{saving=false;$('myWork').inert=false;$('undo').disabled=false;render()}
+}
+$('myJobs').onchange=e=>{if(e.target.checked)changeProgress(e.target.dataset.finish,'finish')};
+$('undo').onclick=()=>changeProgress(lastId,'reopen');
+setInterval(()=>{if(!document.hidden&&!saving&&!$('ledger').open)refresh()},8000);
+setInterval(()=>{if(!document.hidden&&!saving){if($('ledger').open){if(!$('confirmBox').open&&!$('adminEdit').open&&!$('auditDialog').open&&!$('managerAccess').open&&!$('grid').scrollTop)loadLedger();else recheck()}}},30000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!saving){refresh();recheck()}});
+window.addEventListener('storage',()=>{if(local)refresh()});
+async function ledgerMutation(mutation){
+ if(!access||ledgerRole==='reader')throw Object.assign(Error('permission'),{status:403});
+ const response=await protectedRequest('scope=ledger',{...access,mutation});
+ if(!response.ok)throw Object.assign(Error('request '+response.status),{status:response.status});
+ return response.json();
+}
+let managerMode='create',managerBusy=false;
+function resetManagerForm(){
+ $('managerForm').reset();$('managerAccount').readOnly=false;managerMode='create';
+ $('managerSave').textContent='新增管理者';$('managerCancelReset').hidden=true;$('managerError').textContent='';
+}
+function renderManagerList(accounts){
+ $('managerList').replaceChildren();
+ for(const item of accounts){
+   const row=document.createElement('div');row.className='managerRow';
+   const label=document.createElement('span');label.textContent=item.account+' · '+(item.enabled?'啟用':'停用');row.append(label);
+   const btn=(title,action)=>{const b=document.createElement('button');b.type='button';b.textContent=title;b.dataset.account=item.account;b.dataset.action=action;return b};
+   row.append(btn('重設密碼','reset'),btn(item.enabled?'停用':'啟用',item.enabled?'disable':'enable'));$('managerList').append(row);
+ }
+ if(!accounts.length)$('managerList').textContent='尚未新增獨立管理者帳號。';
+}
+async function managerRequest(payload={}){
+ if(!access||ledgerRole!=='owner')return;
+ managerBusy=true;$('managerForm').inert=true;$('managerList').inert=true;
+ try{
+   const response=await protectedRequest('scope=ledger&managers=1',{...access,...payload});
+   const result=await response.json();
+   if(!response.ok){$('managerError').textContent=response.status===403?'僅站主可管理帳號。':response.status===409?'帳號已存在或已不存在，請重新確認。':'無法儲存，請確認帳號及密碼格式。';return}
+   renderManagerList(result.accounts);resetManagerForm();
+   if(payload.managerAction)$('managerError').textContent='已儲存管理者帳號設定。';
+ }catch{$('managerError').textContent='無法連線，請稍後重試。'}
+ finally{managerBusy=false;$('managerForm').inert=false;$('managerList').inert=false}
+}
+$('managerOpen').onclick=()=>{
+ if(ledgerRole!=='owner'||!access)return;
+ resetManagerForm();$('managerList').textContent='正在讀取…';$('managerAccess').showModal();managerRequest();
+};
+$('managerClose').onclick=()=>{if(!managerBusy)$('managerAccess').close()};
+$('managerAccess').oncancel=e=>{if(managerBusy)e.preventDefault()};
+$('managerAccess').onclose=resetManagerForm;
+$('managerCancelReset').onclick=resetManagerForm;
+$('managerList').onclick=e=>{
+ const b=e.target.closest('[data-action]');if(!b||managerBusy)return;
+ const target=b.dataset.account,action=b.dataset.action;
+ if(action==='reset'){
+   managerMode='reset';$('managerAccount').value=target;$('managerAccount').readOnly=true;
+   $('managerPassword').value=$('managerRepeat').value='';$('managerSave').textContent='儲存新密碼';$('managerCancelReset').hidden=false;$('managerPassword').focus();return;
+ }
+ if(confirm((action==='disable'?'停用':'啟用')+'「'+target+'」管理者帳號？'))managerRequest({managerAction:action,target});
+};
+$('managerForm').onsubmit=e=>{
+ e.preventDefault();if(managerBusy)return;
+ const target=$('managerAccount').value.trim(),nextPassword=$('managerPassword').value;
+ if(target==='duty'){$('managerError').textContent='此帳號為既有共用帳號，請使用其他名稱。';return}
+ if(nextPassword!==$('managerRepeat').value){$('managerError').textContent='兩次密碼不一致。';return}
+ managerRequest({managerAction:managerMode,target,nextPassword});
+};
+basket();if(new URLSearchParams(location.search).get('password')==='1')location.replace('https://evddmhl.puzhi-life.chatgpt.site/?password=1');else if(location.hash==='#admin'||new URLSearchParams(location.search).get('admin')==='1')location.replace('https://evddmhl.puzhi-life.chatgpt.site/?admin=1');else refresh();
+</script></body></html>

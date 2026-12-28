@@ -933,7 +933,6 @@ tbody tr:hover{background:#f4f8f5}
 /* Never expose any management panel in the public homepage layout. */
 dialog:not([open]){display:none!important}
 
- .legacyNotice{font-size:.95rem;color:var(--muted);padding:9px 4px 12px;line-height:1.65}.legacyNotice a{color:var(--green);font-weight:650;text-decoration:underline;text-underline-offset:3px}
 </style><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2044%2044%22%20class%3D%22mark%22%20aria-hidden%3D%22true%22%3E%3Cdefs%3E%3CclipPath%20id%3D%22cove%22%3E%3Crect%20width%3D%2244%22%20height%3D%2244%22%20rx%3D%2212%22%2F%3E%3C%2FclipPath%3E%3C%2Fdefs%3E%3Cg%20clip-path%3D%22url(%23cove)%22%3E%3Cpath%20fill%3D%22%23d3e8ef%22%20d%3D%22M0%200h44v44H0z%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2212%22%20r%3D%225%22%20fill%3D%22%23fffdf4%22%2F%3E%3Cpath%20fill%3D%22%23739db1%22%20d%3D%22M0%2024L20%2013%2039%2027H0Z%22%2F%3E%3Cpath%20fill%3D%22%23214d66%22%20d%3D%22M0%207L8%2010%2016%2018%2024%2021%2029%2026H0Z%22%2F%3E%3Cpath%20fill%3D%22%23227183%22%20d%3D%22M0%2026H44V44H0Z%22%2F%3E%3Cpath%20fill%3D%22%23f9faf7%22%20d%3D%22M0%2026H44V28H8Q9%2030%2044%2035Q12%2033%200%2029Z%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E"></head>
 <body data-view="home">
 <svg style="display:none" aria-hidden="true"><defs>
@@ -1025,7 +1024,7 @@ dialog:not([open]){display:none!important}
   <div class="groupTitle"><h2 id="pendingTitle"><svg class="ico" aria-hidden="true"><use href="#list"/></svg>待整理 <b id="todo">—</b></h2><span id="guide">點樓層選區域，可複選</span></div>
   <div id="rows"><p class="empty">正在讀取出坡紀錄…</p></div>
  </section>
- <div id="completionPanel" hidden><p class="legacyNotice">若曾使用舊網址報到，請回<a href="https://evddmhl.puzhi-life.chatgpt.site/">舊網址</a>完成收坡。</p>
+ <div id="completionPanel" hidden>
   <section id="myWork" class="listing" aria-labelledby="activeTitle">
    <div class="groupTitle"><h2 id="activeTitle"><svg class="ico" aria-hidden="true"><use href="#clock"/></svg>整理中 <b id="busy">—</b></h2><span id="finishTip" hidden>做完請勾選「完成」</span></div>
    <div id="myJobs"><p class="statusEmpty">正在讀取報到紀錄…</p></div>

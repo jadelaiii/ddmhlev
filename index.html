@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-Hant-TW">
 <head>
-<meta charset="utf-8"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-M0XwCni4o/lxDllGbVtpYzZ52yFPWaXGL3ISqYeznBk='; style-src 'unsafe-inline'; img-src 'self' data: blob:; connect-src https://evddmhl.puzhi-life.chatgpt.site; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#285c5b"><meta name="application-name" content="環保出坡"><meta name="apple-mobile-web-app-title" content="環保"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><link rel="manifest" href="./manifest.webmanifest?v=3"><link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=3"><title>環保出坡義工登記</title>
 <style>*{box-sizing:border-box}
 :root{--ink:#1b3544;--green:#216177;--line:#dce7eb;--muted:#506977;--pale:#e4f1f4;font:100%/1.55 "Microsoft JhengHei","PingFang TC",system-ui,sans-serif;color:var(--ink);background:#f6f9fa}
@@ -1073,10 +1073,10 @@ dialog:not([open]){display:none!important}
 <button id="retryOwner" type="button" class="primary" hidden>重新確認</button>
 </section>
 <form id="changeForm" hidden method="post" autocomplete="off">
-<p class="sub">共用帳號為「<b id="sharedID"></b>」。修改後，所有管理人員須用新密碼登入。</p>
+<p class="sub" id="sharedHelp">共用帳號為「<b id="sharedID"></b>」。修改後，共用帳號須用新密碼登入。</p>
 <label class="field" for="currentPass">目前的共用密碼</label>
 <input type="password" id="currentPass" required maxlength="128" autocomplete="current-password" autocapitalize="none" spellcheck="false">
-<label class="field" for="nextPass">新密碼 <small>（至少 12 個字元）</small></label>
+<label class="field" for="nextPass" id="nextPassLabel">新密碼 <small>（至少 12 個字元）</small></label>
 <div class="passWrap"><input type="password" id="nextPass" required maxlength="128" autocomplete="new-password" autocapitalize="none" spellcheck="false"><button id="showNext" type="button" aria-label="顯示新密碼">顯示</button></div>
 <label class="field" for="repeatPass">再次輸入新密碼</label>
 <input type="password" id="repeatPass" required maxlength="128" autocomplete="new-password" autocapitalize="none" spellcheck="false">
@@ -1086,7 +1086,7 @@ dialog:not([open]){display:none!important}
 </form>
 <section id="passwordOK" hidden>
 <svg class="ico" aria-hidden="true"><use href="#check"/></svg>
-<p class="sub">舊密碼已失效。請私下通知管理人員使用新密碼。</p>
+<p class="sub" id="passwordSuccess">舊密碼已失效。請私下通知使用共用帳號的管理人員使用新密碼。</p>
 <button type="button" id="backToLogin" class="primary">重新登入管理表</button>
 </section>
 </dialog>
@@ -1099,11 +1099,11 @@ dialog:not([open]){display:none!important}
 <label for="passcode" class="field">密碼</label><div class="passWrap"><input type="password" id="passcode" maxlength="128" autocapitalize="none" autocomplete="off" spellcheck="false" required><button type="button" id="peek" aria-label="顯示密碼">顯示</button></div>
 <p class="warn" role="alert" id="authError"></p>
 <button id="signIn" class="primary" type="submit">登入管理表</button>
-<a href="https://evddmhl.puzhi-life.chatgpt.site/?password=1" id="settingsLink">站主專用・修改密碼</a>
+<a href="./?password=1" id="settingsLink">站主專用・修改密碼</a>
 <p class="sub">閒置 15 分鐘會自動登出。共用裝置使用完畢，請按「登出」。</p>
 </form></dialog>
 <dialog id="ledger" aria-labelledby="ledgerTitle">
-<div class="row spread"><h2 id="ledgerTitle">出坡紀錄彙整表 <span class="tag">管理者專用</span></h2><div class="row"><a id="ownerChange" href="https://evddmhl.puzhi-life.chatgpt.site/?password=1" hidden>修改密碼</a><button id="managerOpen" type="button" hidden>管理者帳號</button><button id="closeLedger">登出</button></div></div>
+<div class="row spread"><h2 id="ledgerTitle">出坡紀錄彙整表 <span class="tag">管理者專用</span></h2><div class="row"><a id="ownerChange" href="./?password=1" hidden>修改密碼</a><button id="managerOpen" type="button" hidden>管理者帳號</button><button id="closeLedger">登出</button></div></div>
 <section id="ledgerOverview" aria-labelledby="overviewTitle"><h3 id="overviewTitle">今日工作總覽</h3><div id="overviewCards">
 <button type="button" class="overviewCard" data-focus="done"><span class="metric"><strong id="overviewDone">－</strong><svg class="ico" aria-hidden="true"><use href="#check"/></svg></span><span>今日已完成（區）</span></button>
 <button type="button" class="overviewCard" data-focus="working"><span class="metric"><strong id="overviewWorking">－</strong><svg class="ico" aria-hidden="true"><use href="#clock"/></svg></span><span>今日整理中（區）</span></button>
@@ -1141,7 +1141,7 @@ dialog:not([open]){display:none!important}
 const $=id=>document.getElementById(id), icon=k=>'<svg class="ico" aria-hidden="true"><use href="#'+k+'"/></svg>';
 const labels=['一樓','二樓','三樓','四樓','其他'];
 const areas=[['戶外','輕食區玻璃','輕食區地板','廊道地板','廁所','齋堂'],['廊道','女廁','男廁','法堂'],['大殿','廊道','女廁'],['歡喜地','玻璃','廁所'],['東單樓梯','西單樓梯','電梯','1~4樓垃圾整理','地下室回收物整理']].flatMap((group,f)=>group.map(area=>({area,f,full:labels[f]+'・'+area})));
-const local=false, key='tw.green.duty.v1.', api='https://evddmhl.puzhi-life.chatgpt.site/api/duties', chosen=new Set();
+const pagesMode=true, local=false, key='tw.green.duty.v1.', api='https://evddmhl.puzhi-life.chatgpt.site/api/duties', chosen=new Set();
 let day='',due=[],entries=[],ready=false,saving=false,latest=0,timer,lastId='';
 const now=(n=0)=>new Date(Date.now()+28800000+n*86400000).toISOString(),md=d=>d.slice(5,10).replace('-','/'),clock=()=>now().slice(11,16);
 function safe(str){const el=document.createElement('span');el.textContent=str;return el.innerHTML}
@@ -1271,6 +1271,7 @@ function renderStats(list){
 function updateRole(role){
  ledgerRole=role;
  $('managerOpen').hidden=role!=='owner';
+ if(pagesMode)$('ownerChange').hidden=role!=='owner';
  $('ledgerOwnerNote').hidden=role==='reader';
  $('ledgerOwnerSignin').hidden=role!=='reader'||$('ledgerOwnerSignin').hidden;
  $('ledgerOwnerSwitch').hidden=role!=='reader'||$('ledgerOwnerSwitch').hidden;
@@ -1365,6 +1366,7 @@ function adminState(){
 }
 function logout(reason=''){
  for(const id of ['confirmBox','adminEdit','auditDialog','managerAccess'])if($(id).open)$(id).close();
+ if(pagesMode&&$('ownerSettings').open){$('ownerSettings').close();resetPasswordForm();ownerAccount='';}
  if($('ledger').open)$('ledger').close();
  clearLedger();
  if(reason)announce(reason);
@@ -1379,7 +1381,7 @@ function noteActivity(){
 async function protectedRequest(params,credentials){
  const ctrl=new AbortController(),timeout=setTimeout(()=>ctrl.abort(),20000);
  try{
- return await fetch(api+'?'+params,{method:'POST',cache:'no-store',redirect:'error',
+ return await fetch(api+'?'+params,{method:'POST',cache:'no-store',credentials:'omit',redirect:'error',
    headers:{'Content-Type':'application/json'},body:JSON.stringify(credentials),signal:ctrl.signal});
  }finally{clearTimeout(timeout)}
 }
@@ -1409,7 +1411,7 @@ $('accessForm').onsubmit=async e=>{
  }catch{if(current===loginVersion)$('authError').textContent='無法連線，請稍後再試。'}
  finally{if(current===loginVersion)$('signIn').disabled=false}
 };
-for(const action of ['pointerdown','keydown','wheel','touchmove'])for(const id of ['ledger','managerAccess','adminEdit','confirmBox','auditDialog'])$(id).addEventListener(action,noteActivity,{passive:true});
+for(const action of ['pointerdown','keydown','wheel','touchmove'])for(const id of ['ledger','managerAccess','adminEdit','confirmBox','auditDialog','ownerSettings'])$(id).addEventListener(action,noteActivity,{passive:true});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&access&&Date.now()>=expiryTime)logout('已自動登出管理表。')});
 function clearLedger(){
  ledgerReady=false;$('exportExcel').disabled=true;
@@ -1417,7 +1419,7 @@ function clearLedger(){
  $('query').value='';$('since').value='';$('until').value='';$('showRemoved').checked=false;overview=null;renderOverview();$('statsGrid').replaceChildren();$('dueDetail').hidden=true;$('areaStats').open=false;updateRole('reader');
  if(wantsAdmin())history.replaceState(null,'',location.pathname);
 }
-$('adminOpen').onclick=()=>location.assign('https://evddmhl.puzhi-life.chatgpt.site/?admin=1');
+$('adminOpen').onclick=adminState;
 $('closeLedger').onclick=()=>logout('管理表已登出。');
 $('ledger').oncancel=e=>{e.preventDefault();logout('管理表已登出。')};
 $('ledger').onclose=()=>{if(!$('ledger').open)clearLedger()};
@@ -1673,7 +1675,7 @@ function makeDeviceKey(){
 const device=makeDeviceKey();
 $('shareQR').onclick=()=>$('qrDialog').showModal();
 $('qrExit').onclick=()=>$('qrDialog').close();
-const wantsAdmin=()=>false;
+const wantsAdmin=()=>location.hash==='#admin'||new URLSearchParams(location.search).get('admin')==='1';
 
 async function request(data){
  const ctrl=new AbortController();
@@ -1686,7 +1688,8 @@ async function request(data){
  return await res.json();
  }finally{clearTimeout(timeout)}
 }
-const passwordMode=false;
+const passwordMode=new URLSearchParams(location.search).get('password')==='1';
+const ownerSetup=!pagesMode&&new URLSearchParams(location.search).get('owner-setup')==='1';
 let changing=false,ownerAccount='';
 function maskNew(){
  $('nextPass').type='password';$('showNext').textContent='顯示';$('showNext').setAttribute('aria-label','顯示新密碼');
@@ -1695,6 +1698,16 @@ function resetPasswordForm(){
  $('changeForm').reset();maskNew();$('changeError').textContent='';$('sharedID').textContent='';
 }
 function ownerScreen(data){
+ if(pagesMode){
+   const owner=ledgerRole==='owner'&&access?.account==='@owner';
+   $('ownerChange').hidden=!owner;
+   $('ledgerOwnerSignin').hidden=true;$('ledgerOwnerSwitch').hidden=true;
+   $('ledgerOwnerNote').hidden=ledgerRole==='reader';
+   if($('ownerSettings').open&&owner&&$('passwordOK').hidden&&!changing){
+     ownerAccount='duty';$('sharedID').textContent=ownerAccount;$('ownerAuth').hidden=true;$('changeForm').hidden=false;
+   }
+   return;
+ }
  const owner=data?.owner===true&&!!data.account;
  $('ownerChange').hidden=!owner;
  $('ledgerOwnerSignin').hidden=ledgerRole==='manager'||!data||owner||data.signedIn;
@@ -1717,11 +1730,28 @@ function ownerScreen(data){
 function endChange(){
  if(changing)return;
  $('ownerSettings').close();resetPasswordForm();ownerAccount='';
+ if(pagesMode){$('passwordOK').hidden=true;$('passwordTitle').textContent='修改管理表密碼';$('changeForm').hidden=true;return;}
  history.replaceState(null,'',location.pathname);
 }
 $('exitChange').onclick=endChange;
 $('ownerSettings').oncancel=e=>{e.preventDefault();endChange()};
-$('backToLogin').onclick=()=>{endChange();adminState()};
+$('backToLogin').onclick=()=>{
+ if(ownerSetup){location.replace('https://jadelaiii.github.io/ddmhlev/?admin=1');return;}
+ endChange();if(!pagesMode)adminState();
+};
+if(pagesMode){
+ $('settingsLink').textContent='站主首次設定／重設專用密碼';$('settingsLink').href='https://evddmhl.puzhi-life.chatgpt.site/?owner-setup=1';$('settingsLink').target='_blank';$('settingsLink').rel='noopener noreferrer';
+ $('ownerChange').onclick=e=>{e.preventDefault();if(ledgerRole!=='owner'||access?.account!=='@owner')return;resetPasswordForm();$('passwordOK').hidden=true;$('passwordTitle').textContent='修改管理表密碼';$('ownerSettings').showModal();ownerScreen(null);$('currentPass').focus();};
+}
+if(ownerSetup){
+ $('passwordTitle').textContent='設定站主專用密碼';
+ $('verifyOwner').href='https://evddmhl.puzhi-life.chatgpt.site/?owner-setup=1';$('switchOwner').href='https://evddmhl.puzhi-life.chatgpt.site/?owner-setup=1';
+ $('nextPassLabel').textContent='站主專用密碼（至少 16 個字元）';
+ $('savePassword').textContent='設定站主密碼';
+ $('sharedHelp').replaceChildren(document.createTextNode('站主登入新網址的帳號為 @owner。請先輸入目前共用密碼，設定與共用密碼不同的站主專用密碼。'),Object.assign(document.createElement('b'),{id:'sharedID',hidden:true}));
+ $('passwordSuccess').textContent='設定完成。請回到新網址，以 @owner 及剛設定的密碼登入，之後不需再使用原網址。';
+ $('backToLogin').textContent='返回新網址登入';
+}
 $('retryOwner').onclick=()=>refresh();
 $('showNext').onclick=()=>{
  if($('nextPass').type==='text'){maskNew();return}
@@ -1732,7 +1762,8 @@ $('changeForm').onsubmit=async e=>{
  if(changing||!ownerAccount)return;
  const passcode=$('currentPass').value,nextPassword=$('nextPass').value,confirmation=$('repeatPass').value;
  const msg=$('changeError');msg.textContent='';
- if(Array.from(nextPassword).length<12||!nextPassword.trim()){msg.textContent='新密碼至少需有 12 個字元，且不能全部是空白。';return}
+ const minimum=ownerSetup?16:12;
+ if(Array.from(nextPassword).length<minimum||!nextPassword.trim()){msg.textContent='新密碼至少需有 '+minimum+' 個字元，且不能全部是空白。';return}
  if(nextPassword===passcode){msg.textContent='請使用與目前密碼不同的新密碼。';return}
  if(nextPassword!==confirmation){msg.textContent='兩次輸入的新密碼不一致。';$('repeatPass').focus();return}
  changing=true;$('exitChange').disabled=true;$('changeForm').inert=true;
@@ -1741,21 +1772,24 @@ $('changeForm').onsubmit=async e=>{
  const ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),20000);
  let response;
  try{
-  response=await fetch(api+'?scope=change-password',{method:'POST',cache:'no-store',redirect:'error',
+  if(pagesMode){
+    if(ledgerRole!=='owner'||access?.account!=='@owner')throw Error('permission');
+    response=await protectedRequest('scope=ledger',{...access,sharedPassword:{current:passcode,nextPassword,confirmation}});
+  }else response=await fetch(api+'?scope='+(ownerSetup?'owner-setup':'change-password'),{method:'POST',cache:'no-store',redirect:'error',
    headers:{'Content-Type':'application/json','X-Ledger-Action':'update'},
    body:JSON.stringify({account:ownerAccount,passcode,nextPassword,confirmation}),signal:ctrl.signal});
  }finally{clearTimeout(timer)}
  const result=await response.json();
  if(response.ok&&result.ok===true){
-  resetPasswordForm();$('changeForm').hidden=true;$('passwordTitle').textContent='共用密碼已更新';
+  resetPasswordForm();$('changeForm').hidden=true;$('passwordTitle').textContent=ownerSetup?'站主專用密碼已設定':'共用密碼已更新';
   $('passwordOK').hidden=false;$('backToLogin').focus();
-  clearLedger();ownerAccount='';return;
+  if(!pagesMode)clearLedger();ownerAccount='';return;
  }
  if(result.error==='owner'){resetPasswordForm();$('changeForm').hidden=true;$('ownerAuth').hidden=false;ownerAccount='';$('ownerMessage').textContent='請再次登入站主帳號。';$('verifyOwner').hidden=false;return}
  msg.textContent=response.status===429?'嘗試次數過多，請稍後再試。':response.status===403?'目前的共用密碼不正確。':response.status===409?'密碼已在別處修改，請重新確認。':'未能修改密碼，請確認輸入內容。';
  $('currentPass').value='';
  }catch{msg.textContent='無法確認是否儲存成功，請先用新密碼登入管理表確認。'}
- finally{changing=false;$('changeForm').inert=false;$('exitChange').disabled=false;$('savePassword').textContent='確認修改密碼'}
+ finally{changing=false;$('changeForm').inert=false;$('exitChange').disabled=false;$('savePassword').textContent=ownerSetup?'設定站主密碼':'確認修改密碼'}
 };
 window.addEventListener('pagehide',()=>{resetPasswordForm();ownerAccount=''});
 async function recheck(){
@@ -1906,5 +1940,5 @@ $('managerForm').onsubmit=e=>{
  if(nextPassword!==$('managerRepeat').value){$('managerError').textContent='兩次密碼不一致。';return}
  managerRequest({managerAction:managerMode,target,nextPassword});
 };
-basket();if(new URLSearchParams(location.search).get('password')==='1')location.replace('https://evddmhl.puzhi-life.chatgpt.site/?password=1');else if(location.hash==='#admin'||new URLSearchParams(location.search).get('admin')==='1')location.replace('https://evddmhl.puzhi-life.chatgpt.site/?admin=1');else refresh();
+basket();if(ownerSetup||(!pagesMode&&passwordMode))$('ownerSettings').showModal();else if(wantsAdmin()||(pagesMode&&passwordMode))adminState();refresh();
 </script></body></html>

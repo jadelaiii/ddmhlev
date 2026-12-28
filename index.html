@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-Hant-TW">
 <head>
-<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-M0XwCni4o/lxDllGbVtpYzZ52yFPWaXGL3ISqYeznBk='; style-src 'unsafe-inline'; img-src 'self' data: blob:; connect-src https://evddmhl.puzhi-life.chatgpt.site; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-NJrLVr8I2bKQcnOKUrgvvJG6fLzNly/K/NBNRzsyyhU='; style-src 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://evddmhl.puzhi-life.chatgpt.site; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#285c5b"><meta name="application-name" content="環保出坡"><meta name="apple-mobile-web-app-title" content="環保"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><link rel="manifest" href="./manifest.webmanifest?v=4"><link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=4"><title>環保出坡義工登記</title>
 <style>*{box-sizing:border-box}
 :root{--ink:#1b3544;--green:#216177;--line:#dce7eb;--muted:#506977;--pale:#e4f1f4;font:100%/1.55 "Microsoft JhengHei","PingFang TC",system-ui,sans-serif;color:var(--ink);background:#f6f9fa}
@@ -930,6 +930,75 @@ tbody tr:hover{background:#f4f8f5}
  .groupTitle{gap:6px}
 }
 @media(prefers-reduced-motion:reduce){#roles .roleChoice{transition:none}#roles .roleChoice:hover{transform:none}}
+
+/* Reading preferences, how-to guides and non-disruptive release checks. */
+:root[data-reading-size="large"]{font-size:112.5%}
+:root[data-reading-size="xl"]{font-size:125%}
+#learningTools{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin:0 0 16px;padding:8px 11px;background:#fcfdfa;border:1px solid #dce5e1;border-radius:12px}
+.helpActions{display:flex;flex-wrap:wrap;gap:4px;align-items:center}
+.helpActions button,.sizeOptions button{min-height:44px;padding:6px 10px;border-radius:8px;color:#285f5d;justify-content:center;font-size:.94rem;font-weight:600}
+.helpActions button:hover{background:#e9f2ee}
+.sizeOptions{display:flex;align-items:center;flex-wrap:wrap;gap:4px;font-size:.94rem;color:#45645e}
+.sizeOptions>span{margin-right:4px;font-weight:600}
+.sizeOptions button{border:1px solid #d5e2dd;background:white;min-width:52px}
+.sizeOptions button[aria-pressed=true]{background:#285f5d;border-color:#285f5d;color:#fff}
+#appUpdateNotice{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;background:#e8f2eb;color:#234f43;padding:12px 14px;border:1px solid #ccddd2;border-radius:12px;margin:0 0 13px;line-height:1.5}
+#appUpdateNotice>div{flex:1 1 180px;min-width:0}
+#appUpdateNotice b{display:block}
+#appUpdateNotice p{font-size:.92rem}
+#applyAppUpdate{background:#285f5d;color:white;min-height:44px;padding:9px 14px;border-radius:9px}
+#appUpdateNotice button:disabled{opacity:.65}
+#versionTools{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:space-between;color:#506764;padding:10px 2px 4px;font-size:.88rem;line-height:1.55}
+#checkAppUpdate{color:#285f5d;border:1px solid #d6e4df;border-radius:8px;min-height:44px;padding:7px 12px;background:#fcfdfa;font-weight:600}
+#versionState{flex:1 1 170px}
+.helpDialog{width:min(94vw,610px);padding:20px;max-height:90dvh;overflow:auto}
+.helpDialog h2{gap:8px}
+.helpDialog .helpLead{margin:12px 0;color:#45645e;line-height:1.7}
+.helpDialog .guideSection{padding:13px 0;border-top:1px solid #dce5e1}
+.helpDialog .guideSection h3{display:flex;align-items:center;gap:9px;color:#285f5d;background:transparent;padding:0;margin:0 0 7px;font-size:1.07rem}
+.helpDialog .guideSection p,.helpDialog li{line-height:1.75}
+.helpDialog ol{margin:6px 0 0;padding-left:1.55em}
+.helpDialog li+li{margin-top:5px}
+.helpDialog .guideNote{margin:12px 0 0;padding:12px;background:#edf3ee;border-radius:10px;color:#335a4c;line-height:1.7}
+.helpDialog a{color:#285f5d;text-decoration:underline;text-underline-offset:.15em;overflow-wrap:anywhere}
+.helpDialog .installIntro{display:flex;gap:12px;align-items:center;margin:14px 0}
+.helpDialog .installIntro img{width:64px;height:64px;border-radius:15px;flex:none}
+.helpDialog .installIntro p{min-width:0}
+.helpDialog details{border:1px solid #dce5e1;background:#fcfdfa;border-radius:11px;margin:9px 0;padding:0 13px}
+.helpDialog summary{cursor:pointer;min-height:48px;padding:12px 0;color:#285f5d;font-weight:650;line-height:1.55}
+.helpDialog details ol{padding-bottom:12px}
+.helpDialog .helpSources{font-size:.88rem;color:#506764;margin-top:14px;line-height:1.65}
+#ledger .sizeOptions{align-self:flex-start;flex-shrink:0}
+:root[data-reading-size]:not([data-reading-size="normal"]) #roles .roleWords>span{overflow-wrap:anywhere}
+:root[data-reading-size]:not([data-reading-size="normal"]) #roles #adminOpen{flex-wrap:wrap}
+:root[data-reading-size]:not([data-reading-size="normal"]) input:not([type=checkbox]),:root[data-reading-size]:not([data-reading-size="normal"]) select{min-height:2.5rem;height:auto}
+:root[data-reading-size]:not([data-reading-size="normal"]) #ledger>.row.spread{flex-wrap:wrap}
+:root[data-reading-size]:not([data-reading-size="normal"]) #ledger .report .row{flex-wrap:wrap}
+@media(max-width:760px){
+ #learningTools{padding:8px;justify-content:space-between;gap:4px}
+ .helpActions button,.sizeOptions button{padding:6px 8px}
+ .sizeOptions{gap:3px}
+ :root[data-reading-size]:not([data-reading-size="normal"]) .banner{min-height:126px}
+ :root[data-reading-size]:not([data-reading-size="normal"]) body[data-view=home] .banner{min-height:154px}
+ :root[data-reading-size]:not([data-reading-size="normal"]) #headline{font-size:1.2rem}
+ :root[data-reading-size]:not([data-reading-size="normal"]) header .wrap{flex-wrap:wrap;padding:8px 0}
+ :root[data-reading-size]:not([data-reading-size="normal"]) #ledger .overviewCard>span:last-child{white-space:normal}
+}
+@media(max-width:500px){
+ #learningTools .helpActions{width:100%;justify-content:space-between}
+ #learningTools .helpActions button{flex:1;border:1px solid #d5e2dd}
+ #learningTools .sizeOptions{width:100%;justify-content:space-between;margin-top:3px}
+ #learningTools .sizeOptions button{flex:1}
+ :root[data-reading-size="xl"] .tasks{grid-template-columns:1fr}
+ :root[data-reading-size="xl"] .bottomBar{flex-wrap:wrap;justify-content:space-between}
+ :root[data-reading-size="xl"] #dock .primary{min-width:0;flex:1 1 auto}
+ :root[data-reading-size="xl"] .floorToggle{flex-wrap:wrap;gap:6px}
+ :root[data-reading-size="xl"] .myJob{flex-wrap:wrap}
+ :root[data-reading-size="xl"] .statusLine{flex-wrap:wrap}
+ :root[data-reading-size="xl"] #ledger #overviewCards{grid-template-columns:repeat(2,minmax(0,1fr))}
+ :root[data-reading-size="xl"] #ledger .editRow{flex-wrap:wrap}
+}
+
 /* Never expose any management panel in the public homepage layout. */
 dialog:not([open]){display:none!important}
 
@@ -945,6 +1014,8 @@ dialog:not([open]){display:none!important}
 <symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></symbol>
 <symbol id="pin" viewBox="0 0 24 24"><path d="M19 10c0 5.3-7 11-7 11S5 15.3 5 10a7 7 0 0 1 14 0Z"/><circle cx="12" cy="10" r="2.2"/></symbol>
 <symbol id="home" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7M5 9v11h14V9M10 20v-6h4v6"/></symbol>
+<symbol id="book" viewBox="0 0 24 24"><path d="M12 5v15M3 5c3-1.5 6-1.5 9 0 3-1.5 6-1.5 9 0v14c-3-1.5-6-1.5-9 0-3-1.5-6-1.5-9 0Z"/></symbol>
+<symbol id="phone" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M10 5h4M11 19h2"/></symbol>
 <symbol id="stack" viewBox="0 0 24 24"><path d="M2 7l10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></symbol>
 </defs></svg>
 <header><div class="wrap row spread"><h1><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 44 44" class="mark" aria-hidden="true"><defs><clipPath id="cove"><rect width="44" height="44" rx="12"/></clipPath></defs><g clip-path="url(#cove)"><path fill="#d3e8ef" d="M0 0h44v44H0z"/><circle cx="32" cy="12" r="5" fill="#fffdf4"/><path fill="#739db1" d="M0 24L20 13 39 27H0Z"/><path fill="#214d66" d="M0 7L8 10 16 18 24 21 29 26H0Z"/><path fill="#227183" d="M0 26H44V44H0Z"/><path fill="#f9faf7" d="M0 26H44V28H8Q9 30 44 35Q12 33 0 29Z"/></g></svg>環保出坡義工登記</h1>
@@ -996,6 +1067,10 @@ dialog:not([open]){display:none!important}
 <div id="adminNotice" hidden role="status"></div>
 <div id="info" role="status" hidden></div>
 <main>
+<section id="learningTools" aria-label="使用輔助">
+<div class="helpActions"><button type="button" id="openGuide" aria-haspopup="dialog"><svg class="ico" aria-hidden="true"><use href="#book"/></svg>使用說明</button><button type="button" id="openInstall" aria-haspopup="dialog"><svg class="ico" aria-hidden="true"><use href="#phone"/></svg>安裝到桌面</button></div>
+<div class="sizeOptions" role="group" aria-label="閱讀字級"><span>閱讀字級</span><button type="button" data-reading="normal" aria-pressed="true">一般</button><button type="button" data-reading="large" aria-pressed="false">大字</button><button type="button" data-reading="xl" aria-pressed="false">特大</button></div></section>
+<section id="appUpdateNotice" hidden aria-label="版本更新"><div><b>有新的網站版本</b><p id="updateHint" role="status">請於操作告一段落後更新。</p></div><button type="button" id="applyAppUpdate">更新網頁</button></section>
 <p class="volunteerGuide"><b>義工無須登入</b></p>
 <section id="roles" aria-labelledby="headline">
 <button id="checkin" type="button" class="roleChoice" aria-controls="arrivalPanel">
@@ -1049,6 +1124,27 @@ dialog:not([open]){display:none!important}
 <button id="save" class="primary" type="submit"><svg class="ico" aria-hidden="true"><use href="#check"/></svg>確認報到</button>
 </form></div>
 <div class="foot"><button id="shareQR"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14v3h3v4m4 0v-4m0-3h-3M14 21v-1"/></svg>顯示 QR Code</button></div>
+<div id="versionTools"><span id="versionState" role="status">正在檢查版本…</span><button id="checkAppUpdate" type="button"><svg class="ico" aria-hidden="true"><use href="#update"/></svg>檢查版本更新</button></div>
+<dialog class="helpDialog" id="guideDialog" aria-labelledby="guideTitle">
+<div class="row spread"><h2 id="guideTitle"><svg class="ico" aria-hidden="true"><use href="#book"/></svg>使用說明</h2><button type="button" class="close" id="guideClose" aria-label="關閉使用說明"><svg class="ico" aria-hidden="true"><use href="#cross"/></svg></button></div>
+<p class="helpLead">義工不需帳號或密碼。出坡前報到，收坡時確認完成。</p>
+<section class="guideSection"><h3><svg class="ico" aria-hidden="true"><use href="#pen"/></svg>出坡報到</h3><ol><li>點選「出坡報到」，展開樓層，勾選要整理的區域（可複選）。</li><li>點下方「填寫姓名報到」，輸入姓名；多人請用頓號「、」分隔。</li><li>點「確認報到」。成功後會進入出坡完成頁，所選區域顯示為整理中。</li></ol></section>
+<section class="guideSection"><h3><svg class="ico" aria-hidden="true"><use href="#check"/></svg>出坡完成</h3><ol><li>整理完成後，從同一個手機及瀏覽器開啟「出坡完成」。</li><li>在自己報到的區域旁勾選「完成」。確認該區移至已完成。</li><li>若不小心勾選，可立即按「撤銷」；若忘記完成或找不到報到紀錄，請管理者協助。</li></ol></section>
+<section class="guideSection"><h3><svg class="ico" aria-hidden="true"><use href="#pin"/></svg>隨喜出坡</h3><p>查詢今日仍需要人整理的區域，點選適合的區域、填寫姓名並報到；收坡後同樣到「出坡完成」勾選。</p></section>
+<section class="guideSection"><h3><svg class="ico" aria-hidden="true"><use href="#clock"/></svg>查詢紀錄</h3><p>在出坡功能頁下方點「近兩週紀錄」查看各區整理情形。「更新」會同步最新紀錄，不會重設資料。</p></section>
+<section class="guideSection"><h3><svg class="ico" aria-hidden="true"><use href="#list"/></svg>出坡管理</h3><p>僅管理人員登入。共用帳號可查詢及匯出；獨立管理者可修正紀錄；站主亦可管理帳號與密碼。義工姓名不會顯示在公開頁面。</p></section>
+<p class="guideNote"><b>小提醒：</b>報到與完成請固定使用同一個網站、同一支手機及同一個瀏覽器或桌面圖示；不要清除瀏覽資料。若要放大文字，可在「閱讀字級」選大字或特大，設定會保留於本裝置。</p>
+</dialog>
+<dialog class="helpDialog" id="installDialog" aria-labelledby="installTitle">
+<div class="row spread"><h2 id="installTitle"><svg class="ico" aria-hidden="true"><use href="#phone"/></svg>安裝到桌面</h2><button type="button" class="close" id="installClose" aria-label="關閉安裝說明"><svg class="ico" aria-hidden="true"><use href="#cross"/></svg></button></div>
+<div class="installIntro"><img src="./apple-touch-icon.png?v=4" alt="環保山海圖示" width="64" height="64"><p>把「環保」圖示加入手機主畫面，下次直接點圖示就能開啟。無須到 App Store 或 Play 商店下載。</p></div>
+<p class="helpLead">請先用系統瀏覽器開啟<a href="https://jadelaiii.github.io/ddmhlev/" target="_blank" rel="noopener noreferrer">正式網站</a>。如從 LINE 點進來，請改用 Safari 或 Chrome 開啟。</p>
+<details id="installIos"><summary>iPhone／iPad（Safari）</summary><ol><li>使用 Safari 開啟網站。</li><li>點「分享」（方框向上箭頭）；必要時先點「更多」。</li><li>選擇「加入主畫面」，若有「以網頁 App 打開」選項可開啟，再按「加入」。</li><li>回到主畫面，點選「環保」圖示。</li></ol></details>
+<details id="installAndroid"><summary>Android 手機／平板（Chrome）</summary><ol><li>使用 Chrome 開啟網站。</li><li>點右上角三個點的選單。</li><li>選「新增至主畫面」或「安裝應用程式」，再依畫面確認。</li><li>回到主畫面，點選「環保」圖示。</li></ol></details>
+<details id="installDesktop"><summary>電腦（Chrome／Edge）</summary><ol><li>開啟網站，點右上角的選單。</li><li>Chrome：從「投放、儲存及分享」選安裝網頁為應用程式；Edge：從「更多工具」或「應用程式」選安裝此網站為應用程式。</li><li>依畫面安裝並建立桌面捷徑；若找不到此選項，也可將網址加入書籤。</li></ol></details>
+<p class="guideNote"><b>安裝後：</b>請使用同一個「環保」圖示完成報到與收坡。已有未完成出坡時，先在原來開啟的地方完成，再開始使用新圖示。使用仍需網路；網站會自動檢查新版並提示更新，不必重新安裝。</p>
+<p class="helpSources">更多說明：<a href="https://support.apple.com/zh-tw/guide/iphone/iphea86e5236/ios" target="_blank" rel="noopener noreferrer">Apple</a> · <a href="https://support.google.com/chrome/answer/9658361?hl=zh-Hant" target="_blank" rel="noopener noreferrer">Chrome</a> · <a href="https://support.microsoft.com/zh-tw/edge/install-manage-or-uninstall-apps-in-microsoft-edge" target="_blank" rel="noopener noreferrer">Edge</a></p>
+</dialog>
 <dialog id="qrDialog" aria-labelledby="qrTitle"><div class="row spread"><h2 id="qrTitle">環保出坡義工登記</h2><button class="close" id="qrExit" aria-label="關閉 QR Code"><svg class="ico" aria-hidden="true"><use href="#cross"/></svg></button></div>
 <img src="./duty-qr.svg" alt="掃描開啟環保出坡義工登記" width="450" height="450">
 <p>掃碼即可查詢及登記，無須登入。</p>
@@ -1104,6 +1200,7 @@ dialog:not([open]){display:none!important}
 </form></dialog>
 <dialog id="ledger" aria-labelledby="ledgerTitle">
 <div class="row spread"><h2 id="ledgerTitle">出坡紀錄彙整表 <span class="tag">管理者專用</span></h2><div class="row"><a id="ownerChange" href="./?password=1" hidden>修改密碼</a><button id="managerOpen" type="button" hidden>管理者帳號</button><button id="closeLedger">登出</button></div></div>
+<div class="sizeOptions" role="group" aria-label="閱讀字級"><span>閱讀字級</span><button type="button" data-reading="normal" aria-pressed="true">一般</button><button type="button" data-reading="large" aria-pressed="false">大字</button><button type="button" data-reading="xl" aria-pressed="false">特大</button></div>
 <section id="ledgerOverview" aria-labelledby="overviewTitle"><h3 id="overviewTitle">今日工作總覽</h3><div id="overviewCards">
 <button type="button" class="overviewCard" data-focus="done"><span class="metric"><strong id="overviewDone">－</strong><svg class="ico" aria-hidden="true"><use href="#check"/></svg></span><span>今日已完成（區）</span></button>
 <button type="button" class="overviewCard" data-focus="working"><span class="metric"><strong id="overviewWorking">－</strong><svg class="ico" aria-hidden="true"><use href="#clock"/></svg></span><span>今日整理中（區）</span></button>
@@ -1536,7 +1633,7 @@ $('switchRole').onclick=()=>{
 };
 window.addEventListener('popstate',e=>{
  if(!$('ledger').open&&!$('gate')?.open&&!$('ownerSettings')?.open&&!$('keyBox')?.open){
-  for(const id of ['confirmBox','sheet','history','qrDialog'])if($(id)?.open)$(id).close();
+  for(const id of ['confirmBox','sheet','history','qrDialog','guideDialog','installDialog'])if($(id)?.open)$(id).close();
   const role=e.state?.currentPage;
   showPage(Object.hasOwn(pageTitles,role)?role:'');
  }
@@ -1940,5 +2037,85 @@ $('managerForm').onsubmit=e=>{
  if(nextPassword!==$('managerRepeat').value){$('managerError').textContent='兩次密碼不一致。';return}
  managerRequest({managerAction:managerMode,target,nextPassword});
 };
+
+// The generated release file is public and has no record or login data.
+const APP_VERSION='016c94374dd930e7', readingKey='evddmhl.reading-size.v1';
+function setReadingSize(size,remember=true){
+ if(!['normal','large','xl'].includes(size))size='normal';
+ document.documentElement.dataset.readingSize=size;
+ document.querySelectorAll('[data-reading]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.reading===size)));
+ if(remember)try{localStorage.setItem(readingKey,size)}catch{}
+}
+let readingSize='normal';
+try{readingSize=localStorage.getItem(readingKey)||'normal'}catch{}
+setReadingSize(readingSize,false);
+document.querySelectorAll('[data-reading]').forEach(b=>b.addEventListener('click',()=>setReadingSize(b.dataset.reading)));
+$('openGuide').onclick=()=>$('guideDialog').showModal();
+$('guideClose').onclick=()=>$('guideDialog').close();
+$('openInstall').onclick=()=>{
+ const ios=/iPhone|iPad|iPod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+ const target=ios?'installIos':/Android/i.test(navigator.userAgent)?'installAndroid':'installDesktop';
+ document.querySelectorAll('#installDialog details').forEach(d=>d.open=d.id===target);
+ $('installDialog').showModal();
+};
+$('installClose').onclick=()=>$('installDialog').close();
+let releaseChecking=false,availableRelease='',lastReleaseCheck=0;
+const versionLabel=APP_VERSION.slice(0,8);
+function updateIsSafe(){
+ // Never leave a selected area, active dialog, mutation, pending undo or management session.
+ return !currentPage&&!saving&&!chosen.size&&!managerBusy&&!changing&&!document.querySelector('dialog[open]')&&($('toast').hidden||$('undo').hidden);
+}
+function renderReleaseNotice(){
+ $('appUpdateNotice').hidden=!availableRelease;
+ if(!availableRelease)return;
+ const safe=updateIsSafe();
+ $('applyAppUpdate').disabled=!safe;
+ const hint=safe?'點「更新網頁」取得最新功能，既有報到紀錄與字級設定會保留。':'請先完成目前操作、回到首頁（管理者請先登出）再更新。';
+ if($('updateHint').textContent!==hint)$('updateHint').textContent=hint;
+}
+async function checkRelease(manual=false){
+ if(releaseChecking||(!manual&&(document.hidden||Date.now()-lastReleaseCheck<30000)))return;
+ releaseChecking=true;lastReleaseCheck=Date.now();
+ $('checkAppUpdate').disabled=true;
+ if(manual)$('versionState').textContent='正在檢查版本…';
+ const ctrl=new AbortController(),timeout=setTimeout(()=>ctrl.abort(),8000);
+ try{
+  const url=new URL('version.json',location.href);
+  url.searchParams.set('t',String(Date.now()));
+  const res=await fetch(url,{cache:'no-store',credentials:'omit',redirect:'error',signal:ctrl.signal});
+  if(!res.ok)throw Error('version');
+  const data=await res.json();
+  if(typeof data.version!=='string'||!/^[a-f0-9]{16}$/.test(data.version))throw Error('version');
+  availableRelease=data.version===APP_VERSION?'':data.version;
+  $('versionState').textContent=availableRelease?'有新版本可更新（目前 '+versionLabel+'）':'已是最新版本 · '+versionLabel;
+ }catch{
+  $('versionState').textContent='版本暫未確認，可稍後再檢查（'+versionLabel+'）';
+ }finally{
+  clearTimeout(timeout);releaseChecking=false;$('checkAppUpdate').disabled=false;renderReleaseNotice();
+ }
+}
+$('checkAppUpdate').onclick=()=>checkRelease(true);
+$('applyAppUpdate').onclick=()=>{
+ if(!availableRelease||!updateIsSafe()){renderReleaseNotice();return}
+ const url=new URL(location.href);
+ url.searchParams.set('release',availableRelease);url.searchParams.set('rt',String(Date.now()));
+ location.replace(url.href);
+};
+const releaseURL=new URL(location.href);
+if(releaseURL.searchParams.get('release')===APP_VERSION){
+ releaseURL.searchParams.delete('release');releaseURL.searchParams.delete('rt');
+ try{history.replaceState(history.state,'',releaseURL)}catch{}
+}
+if(/^https?:$/.test(location.protocol)){
+ checkRelease();
+ setInterval(()=>checkRelease(),180000);
+ setInterval(renderReleaseNotice,1000);
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkRelease()});
+ window.addEventListener('focus',()=>checkRelease());
+ window.addEventListener('online',()=>checkRelease(true));
+}else{
+ $('versionState').textContent='單機版 · '+versionLabel;$('checkAppUpdate').hidden=true;
+}
+
 basket();if(ownerSetup||(!pagesMode&&passwordMode))$('ownerSettings').showModal();else if(wantsAdmin()||(pagesMode&&passwordMode))adminState();refresh();
 </script></body></html>

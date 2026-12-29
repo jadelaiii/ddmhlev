@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-Hant-TW">
 <head>
-<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-pGBV7FvGifnIxiTrPe4iiQox8BxHXU0BlQX0dunxUEM='; style-src 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://evddmhl.puzhi-life.chatgpt.site; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-y2df5eQqd+GMrOi8AhRU5KEEDySr/N2XqJGNpQXJsMk='; style-src 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://evddmhl.puzhi-life.chatgpt.site; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#285c5b"><meta name="application-name" content="環保出坡"><meta name="apple-mobile-web-app-title" content="環保"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><link rel="manifest" href="./manifest.webmanifest?v=4"><link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=4"><title>環保出坡義工登記</title>
 <style>*{box-sizing:border-box}
 :root{--ink:#1b3544;--green:#216177;--line:#dce7eb;--muted:#506977;--pale:#e4f1f4;font:100%/1.55 "Microsoft JhengHei","PingFang TC",system-ui,sans-serif;color:var(--ink);background:#f6f9fa}
@@ -1042,6 +1042,52 @@ body .areaDetail,body #myJobs .myJob small.areaDetail,body .offerJob small.areaD
  #myJobs .myJob:has(.areaDetail)>div{grid-column:1/-1}
  .statusLine:has(.areaDetail){flex-wrap:wrap;gap:5px}
  .statusLine:has(.areaDetail) .times{margin-left:auto}
+}
+/* Keep each selectable area distinct from the floor heading and its neighbours. */
+#rows .tasks{gap:14px;padding-block:14px 20px}
+#rows .task{
+ border:1px solid #678b84;border-radius:12px;background:#f4f9f7;
+ box-shadow:0 2px 0 #d6e4df
+}
+#rows .task>button{
+ background:transparent;color:#1d4541;gap:8px;min-height:54px;
+ padding:12px 14px;border-radius:inherit
+}
+#rows .task>button .ico{
+ display:block;flex:none;width:20px;height:20px;border-radius:6px;
+ border:1.5px solid #62847d;background:white;color:transparent;stroke-width:3
+}
+#rows .task>button:has(.areaDetail) .ico{margin-top:2px}
+#rows .task:focus-within{outline:0}
+#rows .task:has(:focus-visible){outline:3px solid #195e76;outline-offset:3px}
+#rows .task>button:focus-visible{outline:0}
+@media(hover:hover){
+ #rows .task:has(button[aria-pressed=false]:hover){background:#e4f2ee;border-color:#315f58}
+}
+#rows .task:has(button[aria-pressed=true]){
+ border-color:#184f4c;background:#216661;box-shadow:0 2px 0 #164b48
+}
+#rows .task>button[aria-pressed=true]{color:white}
+#rows .task>button[aria-pressed=true] .areaDetail{color:#e4f6f2}
+#rows .task>button[aria-pressed=true] .ico{border-color:white;color:#185951}
+@media(max-width:760px){
+ #rows .tasks{gap:12px 10px;padding-block:12px 18px}
+ #rows .task>button{padding:11px 10px;gap:5px;min-height:52px}
+ #rows .task>button .ico{width:19px;height:19px}
+}
+@media(max-width:374px){
+ #rows .task>button{padding-inline:8px}
+}
+@media(max-width:359px){
+ :root[data-reading-size="large"] #rows .tasks{grid-template-columns:1fr}
+}
+@media(max-width:420px){
+ #rows .task:has(button:is([data-id="19"],[data-id="20"])){grid-column:1/-1}
+}
+@media(forced-colors:active){
+ #rows .task>button[aria-pressed=false] .ico use{visibility:hidden}
+ #rows .task>button[aria-pressed=true] .ico{color:ButtonText}
+ #rows .task:has(:focus-visible){outline-color:Highlight}
 }
 </style><link rel="icon" type="image/svg+xml" href="./favicon.svg?v=4"></head>
 <body data-view="home">
@@ -2118,7 +2164,7 @@ $('managerForm').onsubmit=e=>{
 };
 
 // The generated release file is public and has no record or login data.
-const APP_VERSION='3afa1f9dfd8d818e', readingKey='evddmhl.reading-size.v1';
+const APP_VERSION='79c784c7eeaa1b48', readingKey='evddmhl.reading-size.v1';
 function setReadingSize(size,remember=true){
  if(!['normal','large','xl'].includes(size))size='normal';
  document.documentElement.dataset.readingSize=size;

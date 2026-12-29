@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-Hant-TW">
 <head>
-<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-4xPc7lnqdlhUTBN23gBDXSXjjOyEhog6yNfyaGTKdtQ='; style-src 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://evddmhl.puzhi-life.chatgpt.site; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-SdsvdtJEmKK+FVozUiwmEkUp+bxOc8Aly8M+Gcur5To='; style-src 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://evddmhl.puzhi-life.chatgpt.site; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#285c5b"><meta name="application-name" content="環保出坡"><meta name="apple-mobile-web-app-title" content="環保"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><link rel="manifest" href="./manifest.webmanifest?v=4"><link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=4"><title>環保出坡義工登記</title>
 <style>*{box-sizing:border-box}
 :root{--ink:#1b3544;--green:#216177;--line:#dce7eb;--muted:#506977;--pale:#e4f1f4;font:100%/1.55 "Microsoft JhengHei","PingFang TC",system-ui,sans-serif;color:var(--ink);background:#f6f9fa}
@@ -2079,7 +2079,7 @@ $('managerForm').onsubmit=e=>{
 };
 
 // The generated release file is public and has no record or login data.
-const APP_VERSION='b53518cdd3c5e9a5', readingKey='evddmhl.reading-size.v1';
+const APP_VERSION='69c58db7836e22ac', readingKey='evddmhl.reading-size.v1';
 function setReadingSize(size,remember=true){
  if(!['normal','large','xl'].includes(size))size='normal';
  document.documentElement.dataset.readingSize=size;
@@ -2100,6 +2100,25 @@ $('openInstall').onclick=()=>{
 };
 $('installClose').onclick=()=>$('installDialog').close();
 let releaseChecking=false,availableRelease='',lastReleaseCheck=0;
+const verifiedReleaseKey='evddmhl.verified.release.'+new URL('./',location.href).pathname;
+function openRelease(version){
+ const url=new URL(location.href);
+ url.searchParams.set('release',version);url.searchParams.set('rt',String(Date.now()));
+ location.replace(url.href);
+}
+function rememberRelease(version){
+ // A restored window may still contain older markup after a different window
+ // finished updating. Only recover a release already verified on this device.
+ try{
+  if(version===APP_VERSION)localStorage.setItem(verifiedReleaseKey,version);
+  else if(localStorage.getItem(verifiedReleaseKey)===version&&updateIsSafe()&&
+          !document.hidden&&!new URL(location.href).searchParams.has('release')){
+   openRelease(version);
+   return true;
+  }
+ }catch{}
+ return false;
+}
 function updateIsSafe(){
  // Never leave a selected area, active dialog, mutation, pending undo or management session.
  return !currentPage&&!saving&&!chosen.size&&!managerBusy&&!changing&&!document.querySelector('dialog[open]')&&($('toast').hidden||$('undo').hidden);
@@ -2125,6 +2144,7 @@ async function checkRelease(manual=false){
   if(!res.ok)throw Error('version');
   const data=await res.json();
   if(typeof data.version!=='string'||!/^[a-f0-9]{16}$/.test(data.version))throw Error('version');
+  if(rememberRelease(data.version))return;
   availableRelease=data.version===APP_VERSION?'':data.version;
   $('versionState').textContent=availableRelease?'有新版本可更新':'已是最新版本';
  }catch{
@@ -2136,17 +2156,21 @@ async function checkRelease(manual=false){
 $('checkAppUpdate').onclick=()=>checkRelease(true);
 $('applyAppUpdate').onclick=()=>{
  if(!availableRelease||!updateIsSafe()){renderReleaseNotice();return}
- const url=new URL(location.href);
- url.searchParams.set('release',availableRelease);url.searchParams.set('rt',String(Date.now()));
- location.replace(url.href);
+ openRelease(availableRelease);
 };
 const releaseURL=new URL(location.href);
 if(releaseURL.searchParams.get('release')===APP_VERSION){
+ // Refresh the unversioned shortcut entry too, including browsers without workers.
+ if(pagesMode)fetch(new URL('./',location.href),{cache:'reload',credentials:'omit',redirect:'error'}).then(r=>r.arrayBuffer()).catch(()=>{});
  releaseURL.searchParams.delete('release');releaseURL.searchParams.delete('rt');
  try{history.replaceState(history.state,'',releaseURL)}catch{}
 }
 if(/^https?:$/.test(location.protocol)){
+ if(pagesMode&&'serviceWorker' in navigator){
+  navigator.serviceWorker.register('./launch.js',{scope:'./',updateViaCache:'none'}).catch(()=>{});
+ }
  checkRelease();
+ window.addEventListener('pageshow',event=>{if(event.persisted)checkRelease(true)});
  setInterval(()=>checkRelease(),180000);
  setInterval(renderReleaseNotice,1000);
  document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkRelease()});

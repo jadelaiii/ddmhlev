@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-Hant-TW">
 <head>
-<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-NJrLVr8I2bKQcnOKUrgvvJG6fLzNly/K/NBNRzsyyhU='; style-src 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://evddmhl.puzhi-life.chatgpt.site; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-xyeYBONytXlsuF686F0IlmTGafjsvBQ+VJTTZC3TNCU='; style-src 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://evddmhl.puzhi-life.chatgpt.site; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#285c5b"><meta name="application-name" content="環保出坡"><meta name="apple-mobile-web-app-title" content="環保"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><link rel="manifest" href="./manifest.webmanifest?v=4"><link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=4"><title>環保出坡義工登記</title>
 <style>*{box-sizing:border-box}
 :root{--ink:#1b3544;--green:#216177;--line:#dce7eb;--muted:#506977;--pale:#e4f1f4;font:100%/1.55 "Microsoft JhengHei","PingFang TC",system-ui,sans-serif;color:var(--ink);background:#f6f9fa}
@@ -1002,6 +1002,20 @@ tbody tr:hover{background:#f4f8f5}
 /* Never expose any management panel in the public homepage layout. */
 dialog:not([open]){display:none!important}
 
+#roles #dedication{--tint:#f6edf0;--accent:#825061;--card-border:#e8d9dd}
+@media(min-width:761px){#roles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:980px){#roles{grid-template-columns:repeat(4,minmax(0,1fr))}#roles .roleChoice{padding-inline:20px}}
+#dedicationPanel{text-align:center;padding:clamp(20px,3vw,36px) 12px;border:1px solid #dbe4df;border-radius:18px;background:linear-gradient(175deg,#fffefa,#fff 50%,#f5faf7);box-shadow:var(--shadow)}
+.dedicationInvite{font-size:1.1rem;color:#375850;line-height:1.85;text-wrap:balance;margin:0}
+.verseOrnament{display:flex;align-items:center;justify-content:center;gap:14px;margin:18px auto 6px;color:#996e53}
+.verseOrnament:before,.verseOrnament:after{content:"";width:min(23%,110px);height:1px;background:linear-gradient(to right,transparent,#d4b99b)}
+.verseOrnament:after{transform:rotate(180deg)}
+.verseOrnament svg{width:40px;height:40px;stroke:currentColor;fill:none;stroke-width:1.25;stroke-linecap:round;stroke-linejoin:round}
+#verseTitle{display:block;background:none;padding:0;text-align:center;position:static;font:600 1.25rem/1.6 var(--serif);letter-spacing:.23em;text-indent:.23em;color:#825941;margin:0}
+.dedicationVerse{font:500 clamp(1.55rem,3.1vw,2rem)/1.93 var(--serif);letter-spacing:.14em;color:#214e48;margin:12px 0 0;padding-left:1em}
+@media(max-width:600px){.dedicationInvite{font-size:1rem}.verseOrnament{margin-top:12px}.dedicationVerse{margin-top:7px}}
+@media(max-width:360px){.dedicationVerse{letter-spacing:.07em;padding-left:.65em}}
+
 </style><link rel="icon" type="image/svg+xml" href="./favicon.svg?v=4"></head>
 <body data-view="home">
 <svg style="display:none" aria-hidden="true"><defs>
@@ -1014,6 +1028,7 @@ dialog:not([open]){display:none!important}
 <symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></symbol>
 <symbol id="pin" viewBox="0 0 24 24"><path d="M19 10c0 5.3-7 11-7 11S5 15.3 5 10a7 7 0 0 1 14 0Z"/><circle cx="12" cy="10" r="2.2"/></symbol>
 <symbol id="home" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7M5 9v11h14V9M10 20v-6h4v6"/></symbol>
+<symbol id="dedicationLotus" viewBox="0 0 32 32"><path d="M16 25C8 19 10.5 10 16 4c5.5 6 8 15 0 21ZM11.5 13A20 20 0 0 0 4 9.5C4 19 7.5 24 16 25c8.5-1 12-6 12-15.5a20 20 0 0 0-7.5 3.5"/><path d="M5.6 18A14 14 0 0 0 1.5 17C3 24.5 9 28 16 25c7 3 13-.5 14.5-8a14 14 0 0 0-4.1 1"/></symbol>
 <symbol id="book" viewBox="0 0 24 24"><path d="M12 5v15M3 5c3-1.5 6-1.5 9 0 3-1.5 6-1.5 9 0v14c-3-1.5-6-1.5-9 0-3-1.5-6-1.5-9 0Z"/></symbol>
 <symbol id="phone" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M10 5h4M11 19h2"/></symbol>
 <symbol id="stack" viewBox="0 0 24 24"><path d="M2 7l10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></symbol>
@@ -1085,10 +1100,20 @@ dialog:not([open]){display:none!important}
  <span class="roleIcon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 10c0 5.3-7 11-7 11S5 15.3 5 10a7 7 0 0 1 14 0Z"/><path d="M12 13.5 8.8 10.3a1.9 1.9 0 0 1 2.7-2.7l.5.5.5-.5a1.9 1.9 0 0 1 2.7 2.7Z"/></svg></span>
  <span class="roleWords"><strong>隨喜出坡</strong><span id="offerNote">哪裡還需要人</span></span>
 </button>
+<button id="dedication" type="button" class="roleChoice" aria-controls="dedicationPanel">
+ <span class="roleIcon"><svg viewBox="0 0 32 32" aria-hidden="true"><use href="#dedicationLotus"/></svg></span>
+ <span class="roleWords"><strong>收坡迴向</strong><span>大殿禮佛、告假與迴向</span></span>
+</button>
 <button id="adminOpen" type="button" class="roleChoice" aria-haspopup="dialog">
  <span class="roleIcon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4.5" y="10" width="15" height="11" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5.5V18"/><circle cx="12" cy="15" r=".8" fill="currentColor" stroke="none"/></svg></span>
  <span class="roleWords"><strong>出坡管理</strong><span>登入管理表，查詢或匯出紀錄</span></span><span class="adminBadge" aria-hidden="true">需登入</span>
 </button>
+</section>
+<section id="dedicationPanel" hidden aria-labelledby="verseTitle">
+ <p class="dedicationInvite">收坡後，您可以到大殿禮佛，<wbr>向佛菩薩告假，並誦偈迴向。</p>
+ <div class="verseOrnament" aria-hidden="true"><svg viewBox="0 0 32 32"><use href="#dedicationLotus"/></svg></div>
+ <h3 id="verseTitle">迴向偈</h3>
+ <p class="dedicationVerse">願以此功德，<br>迴向諸眾生，<br>解脫三界苦，<br>皆發菩提心。</p>
 </section>
 <div id="workList" hidden>
  <section id="offerPanel" class="listing" hidden aria-labelledby="offerTitle">
@@ -1131,6 +1156,7 @@ dialog:not([open]){display:none!important}
 <section class="guideSection"><h3><svg class="ico" aria-hidden="true"><use href="#pen"/></svg>出坡報到</h3><ol><li>點選「出坡報到」，展開樓層，勾選要整理的區域（可複選）。</li><li>點下方「填寫姓名報到」，輸入姓名；多人請用頓號「、」分隔。</li><li>點「確認報到」。成功後會進入出坡完成頁，所選區域顯示為整理中。</li></ol></section>
 <section class="guideSection"><h3><svg class="ico" aria-hidden="true"><use href="#check"/></svg>出坡完成</h3><ol><li>整理完成後，從同一個手機及瀏覽器開啟「出坡完成」。</li><li>在自己報到的區域旁勾選「完成」。確認該區移至已完成。</li><li>若不小心勾選，可立即按「撤銷」；若忘記完成或找不到報到紀錄，請管理者協助。</li></ol></section>
 <section class="guideSection"><h3><svg class="ico" aria-hidden="true"><use href="#pin"/></svg>隨喜出坡</h3><p>查詢今日仍需要人整理的區域，點選適合的區域、填寫姓名並報到；收坡後同樣到「出坡完成」勾選。</p></section>
+<section class="guideSection"><h3><svg class="ico" aria-hidden="true"><use href="#dedicationLotus"/></svg>收坡迴向</h3><p>收坡後可到大殿禮佛，向佛菩薩告假。點選首頁的「收坡迴向」，即可讀誦迴向偈。</p></section>
 <section class="guideSection"><h3><svg class="ico" aria-hidden="true"><use href="#clock"/></svg>查詢紀錄</h3><p>在出坡功能頁下方點「近兩週紀錄」查看各區整理情形。「更新」會同步最新紀錄，不會重設資料。</p></section>
 <section class="guideSection"><h3><svg class="ico" aria-hidden="true"><use href="#list"/></svg>出坡管理</h3><p>僅管理人員登入。共用帳號可查詢及匯出；獨立管理者可修正紀錄；站主亦可管理帳號與密碼。義工姓名不會顯示在公開頁面。</p></section>
 <p class="guideNote"><b>小提醒：</b>報到與完成請固定使用同一個網站、同一支手機及同一個瀏覽器或桌面圖示；不要清除瀏覽資料。若要放大文字，可在「閱讀字級」選大字或特大，設定會保留於本裝置。</p>
@@ -1595,7 +1621,7 @@ $('adminEditForm').onsubmit=async e=>{
 };
 
 const openFloor={rows:-1,records:-1};
-const pageTitles={checkin:'出坡報到',offer:'隨喜出坡',finish:'出坡完成'};
+const pageTitles={checkin:'出坡報到',finish:'出坡完成',offer:'隨喜出坡',dedication:'收坡迴向'};
 let currentPage='';
 // A fresh load always starts at the home screen, even after reloading a checklist.
 if(history.state?.currentPage)history.replaceState(null,'');
@@ -1604,7 +1630,8 @@ function showPage(role){
  currentPage=role;
  document.body.dataset.view=home?'home':role;
  $('roles').hidden=!home;
- $('workList').hidden=home;
+ $('workList').hidden=home||role==='dedication';
+ $('dedicationPanel').hidden=role!=='dedication';
  $('offerPanel').hidden=role!=='offer';
  $('arrivalPanel').hidden=role!=='checkin';
  $('completionPanel').hidden=role!=='finish';
@@ -1622,7 +1649,7 @@ for(const role of Object.keys(pageTitles)){
   if(saving)return;
   try{history.pushState({currentPage:role},'')}catch{}
   showPage(role);
-  refresh();
+  if(role!=='dedication')refresh();
  };
 }
 $('switchRole').onclick=()=>{
@@ -2039,7 +2066,7 @@ $('managerForm').onsubmit=e=>{
 };
 
 // The generated release file is public and has no record or login data.
-const APP_VERSION='016c94374dd930e7', readingKey='evddmhl.reading-size.v1';
+const APP_VERSION='5eeec84a1535b3ae', readingKey='evddmhl.reading-size.v1';
 function setReadingSize(size,remember=true){
  if(!['normal','large','xl'].includes(size))size='normal';
  document.documentElement.dataset.readingSize=size;

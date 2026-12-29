@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-Hant-TW">
 <head>
-<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-xyeYBONytXlsuF686F0IlmTGafjsvBQ+VJTTZC3TNCU='; style-src 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://evddmhl.puzhi-life.chatgpt.site; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-jmj091cRpW0AOHP/sjR8QF4EzH6uuPrxovrrqdYOt9Y='; style-src 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://evddmhl.puzhi-life.chatgpt.site; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#285c5b"><meta name="application-name" content="環保出坡"><meta name="apple-mobile-web-app-title" content="環保"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><link rel="manifest" href="./manifest.webmanifest?v=4"><link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=4"><title>環保出坡義工登記</title>
 <style>*{box-sizing:border-box}
 :root{--ink:#1b3544;--green:#216177;--line:#dce7eb;--muted:#506977;--pale:#e4f1f4;font:100%/1.55 "Microsoft JhengHei","PingFang TC",system-ui,sans-serif;color:var(--ink);background:#f6f9fa}
@@ -1005,6 +1005,8 @@ dialog:not([open]){display:none!important}
 #roles #dedication{--tint:#f6edf0;--accent:#825061;--card-border:#e8d9dd}
 @media(min-width:761px){#roles{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(min-width:980px){#roles{grid-template-columns:repeat(4,minmax(0,1fr))}#roles .roleChoice{padding-inline:20px}}
+body[data-view=dedication] #toast{position:static;transform:none;margin:0 auto 14px;max-width:100%;padding:7px 14px;justify-content:center;gap:8px;font-size:.98rem;line-height:1.5;box-shadow:none}
+body[data-view=dedication] #undo{min-height:42px;margin-left:0;padding:6px}
 #dedicationPanel{text-align:center;padding:clamp(20px,3vw,36px) 12px;border:1px solid #dbe4df;border-radius:18px;background:linear-gradient(175deg,#fffefa,#fff 50%,#f5faf7);box-shadow:var(--shadow)}
 .dedicationInvite{font-size:1.1rem;color:#375850;line-height:1.85;text-wrap:balance;margin:0}
 .verseOrnament{display:flex;align-items:center;justify-content:center;gap:14px;margin:18px auto 6px;color:#996e53}
@@ -1109,6 +1111,7 @@ dialog:not([open]){display:none!important}
  <span class="roleWords"><strong>出坡管理</strong><span>登入管理表，查詢或匯出紀錄</span></span><span class="adminBadge" aria-hidden="true">需登入</span>
 </button>
 </section>
+<div id="toast" class="row" hidden role="status"><span id="message"></span><button id="undo" hidden>撤銷</button></div>
 <section id="dedicationPanel" hidden aria-labelledby="verseTitle">
  <p class="dedicationInvite">收坡後，您可以到大殿禮佛，<wbr>向佛菩薩告假，並誦偈迴向。</p>
  <div class="verseOrnament" aria-hidden="true"><svg viewBox="0 0 32 32"><use href="#dedicationLotus"/></svg></div>
@@ -1156,7 +1159,7 @@ dialog:not([open]){display:none!important}
 <section class="guideSection"><h3><svg class="ico" aria-hidden="true"><use href="#pen"/></svg>出坡報到</h3><ol><li>點選「出坡報到」，展開樓層，勾選要整理的區域（可複選）。</li><li>點下方「填寫姓名報到」，輸入姓名；多人請用頓號「、」分隔。</li><li>點「確認報到」。成功後會進入出坡完成頁，所選區域顯示為整理中。</li></ol></section>
 <section class="guideSection"><h3><svg class="ico" aria-hidden="true"><use href="#check"/></svg>出坡完成</h3><ol><li>整理完成後，從同一個手機及瀏覽器開啟「出坡完成」。</li><li>在自己報到的區域旁勾選「完成」。確認該區移至已完成。</li><li>若不小心勾選，可立即按「撤銷」；若忘記完成或找不到報到紀錄，請管理者協助。</li></ol></section>
 <section class="guideSection"><h3><svg class="ico" aria-hidden="true"><use href="#pin"/></svg>隨喜出坡</h3><p>查詢今日仍需要人整理的區域，點選適合的區域、填寫姓名並報到；收坡後同樣到「出坡完成」勾選。</p></section>
-<section class="guideSection"><h3><svg class="ico" aria-hidden="true"><use href="#dedicationLotus"/></svg>收坡迴向</h3><p>收坡後可到大殿禮佛，向佛菩薩告假。點選首頁的「收坡迴向」，即可讀誦迴向偈。</p></section>
+<section class="guideSection"><h3><svg class="ico" aria-hidden="true"><use href="#dedicationLotus"/></svg>收坡迴向</h3><p>今天報到的區域全部勾選完成後，會自動開啟「收坡迴向」。您也可以從首頁開啟，前往大殿禮佛、向佛菩薩告假並誦偈迴向。</p></section>
 <section class="guideSection"><h3><svg class="ico" aria-hidden="true"><use href="#clock"/></svg>查詢紀錄</h3><p>在出坡功能頁下方點「近兩週紀錄」查看各區整理情形。「更新」會同步最新紀錄，不會重設資料。</p></section>
 <section class="guideSection"><h3><svg class="ico" aria-hidden="true"><use href="#list"/></svg>出坡管理</h3><p>僅管理人員登入。共用帳號可查詢及匯出；獨立管理者可修正紀錄；站主亦可管理帳號與密碼。義工姓名不會顯示在公開頁面。</p></section>
 <p class="guideNote"><b>小提醒：</b>報到與完成請固定使用同一個網站、同一支手機及同一個瀏覽器或桌面圖示；不要清除瀏覽資料。若要放大文字，可在「閱讀字級」選大字或特大，設定會保留於本裝置。</p>
@@ -1258,7 +1261,6 @@ dialog:not([open]){display:none!important}
 <div id="adminTimeField"><label for="adminTime" class="field">實際完成時間（臺灣時間）</label><input type="time" id="adminTime" step="60"></div>
 <p id="adminEditError" class="warn" role="alert"></p><button type="submit" id="adminEditSave" class="primary">確認</button></form></dialog>
 <dialog id="auditDialog" aria-labelledby="auditTitle"><div class="row spread"><h2 id="auditTitle">異動紀錄</h2><button type="button" class="close" id="auditClose" aria-label="關閉"><svg class="ico"><use href="#cross"/></svg></button></div><p id="auditInfo" class="sub"></p><ul id="auditHistory"></ul></dialog>
-<div id="toast" class="row" hidden role="status"><span id="message"></span><button id="undo" hidden>撤銷</button></div>
 <script>
 'use strict';
 const $=id=>document.getElementById(id), icon=k=>'<svg class="ico" aria-hidden="true"><use href="#'+k+'"/></svg>';
@@ -1977,8 +1979,7 @@ $('form').onsubmit=async e=>{
   await request(data);
   chosen.clear();$('form').reset();$('sheet').close();
   if(currentPage==='checkin'||currentPage==='offer'){
-   try{history.replaceState({currentPage:'finish'},'')}catch{}
-   showPage('finish');
+   replacePage('finish');
   }
   await refresh();render();
   announce('已報到 '+data.areas.length+' 區。做完請勾選「完成」。');
@@ -1989,14 +1990,26 @@ $('form').onsubmit=async e=>{
   if($('sheet').open)$('alert').textContent=msg;else announce(msg);
  }finally{saving=false;$('form').inert=false;$('rows').inert=false;$('save').innerHTML=icon('check')+'確認報到';basket()}
 };
+function replacePage(role){
+ try{history.replaceState({currentPage:role},'')}catch{}
+ showPage(role);
+}
 async function changeProgress(id,action){
  if(!id||saving||(action==='finish'&&currentPage!=='finish'))return;
  saving=true;$('myWork').inert=true;$('undo').disabled=true;basket();
  try{
   await request({id,action});
   await refresh();
-  if(action==='finish')announce('已完成，感謝您的出坡！',id);
-  else announce('已撤銷完成，區域回到整理中。');
+  if(action==='finish'){
+   // Only the volunteer's own successful final check can open the verse.
+   const mineToday=entries.filter(r=>r.date===day&&r.mine);
+   const allDone=mineToday.some(r=>r.id===id&&!r.ongoing)&&!mineToday.some(r=>r.ongoing);
+   if(allDone&&currentPage==='finish')replacePage('dedication');
+   announce(allDone?'您報到的區域已全部完成！':'已完成，感謝您的出坡！',id);
+  }else{
+   if(currentPage==='dedication')replacePage('finish');
+   announce('已撤銷完成，區域回到整理中。');
+  }
  }catch{
   await refresh();announce('未能確認變更，請查看最新紀錄。');
  }finally{saving=false;$('myWork').inert=false;$('undo').disabled=false;render()}
@@ -2066,7 +2079,7 @@ $('managerForm').onsubmit=e=>{
 };
 
 // The generated release file is public and has no record or login data.
-const APP_VERSION='5eeec84a1535b3ae', readingKey='evddmhl.reading-size.v1';
+const APP_VERSION='2a04b89801f78378', readingKey='evddmhl.reading-size.v1';
 function setReadingSize(size,remember=true){
  if(!['normal','large','xl'].includes(size))size='normal';
  document.documentElement.dataset.readingSize=size;

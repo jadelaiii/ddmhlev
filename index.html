@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-Hant-TW">
 <head>
-<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-jmj091cRpW0AOHP/sjR8QF4EzH6uuPrxovrrqdYOt9Y='; style-src 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://evddmhl.puzhi-life.chatgpt.site; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-4xPc7lnqdlhUTBN23gBDXSXjjOyEhog6yNfyaGTKdtQ='; style-src 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://evddmhl.puzhi-life.chatgpt.site; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#285c5b"><meta name="application-name" content="環保出坡"><meta name="apple-mobile-web-app-title" content="環保"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><link rel="manifest" href="./manifest.webmanifest?v=4"><link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=4"><title>環保出坡義工登記</title>
 <style>*{box-sizing:border-box}
 :root{--ink:#1b3544;--green:#216177;--line:#dce7eb;--muted:#506977;--pale:#e4f1f4;font:100%/1.55 "Microsoft JhengHei","PingFang TC",system-ui,sans-serif;color:var(--ink);background:#f6f9fa}
@@ -2079,7 +2079,7 @@ $('managerForm').onsubmit=e=>{
 };
 
 // The generated release file is public and has no record or login data.
-const APP_VERSION='2a04b89801f78378', readingKey='evddmhl.reading-size.v1';
+const APP_VERSION='b53518cdd3c5e9a5', readingKey='evddmhl.reading-size.v1';
 function setReadingSize(size,remember=true){
  if(!['normal','large','xl'].includes(size))size='normal';
  document.documentElement.dataset.readingSize=size;
@@ -2100,7 +2100,6 @@ $('openInstall').onclick=()=>{
 };
 $('installClose').onclick=()=>$('installDialog').close();
 let releaseChecking=false,availableRelease='',lastReleaseCheck=0;
-const versionLabel=APP_VERSION.slice(0,8);
 function updateIsSafe(){
  // Never leave a selected area, active dialog, mutation, pending undo or management session.
  return !currentPage&&!saving&&!chosen.size&&!managerBusy&&!changing&&!document.querySelector('dialog[open]')&&($('toast').hidden||$('undo').hidden);
@@ -2127,9 +2126,9 @@ async function checkRelease(manual=false){
   const data=await res.json();
   if(typeof data.version!=='string'||!/^[a-f0-9]{16}$/.test(data.version))throw Error('version');
   availableRelease=data.version===APP_VERSION?'':data.version;
-  $('versionState').textContent=availableRelease?'有新版本可更新（目前 '+versionLabel+'）':'已是最新版本 · '+versionLabel;
+  $('versionState').textContent=availableRelease?'有新版本可更新':'已是最新版本';
  }catch{
-  $('versionState').textContent='版本暫未確認，可稍後再檢查（'+versionLabel+'）';
+  $('versionState').textContent='版本暫未確認，可稍後再檢查';
  }finally{
   clearTimeout(timeout);releaseChecking=false;$('checkAppUpdate').disabled=false;renderReleaseNotice();
  }
@@ -2154,7 +2153,7 @@ if(/^https?:$/.test(location.protocol)){
  window.addEventListener('focus',()=>checkRelease());
  window.addEventListener('online',()=>checkRelease(true));
 }else{
- $('versionState').textContent='單機版 · '+versionLabel;$('checkAppUpdate').hidden=true;
+ $('versionState').textContent='單機版';$('checkAppUpdate').hidden=true;
 }
 
 basket();if(ownerSetup||(!pagesMode&&passwordMode))$('ownerSettings').showModal();else if(wantsAdmin()||(pagesMode&&passwordMode))adminState();refresh();

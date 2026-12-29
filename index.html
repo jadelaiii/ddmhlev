@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-Hant-TW">
 <head>
-<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-SdsvdtJEmKK+FVozUiwmEkUp+bxOc8Aly8M+Gcur5To='; style-src 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://evddmhl.puzhi-life.chatgpt.site; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-pGBV7FvGifnIxiTrPe4iiQox8BxHXU0BlQX0dunxUEM='; style-src 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://evddmhl.puzhi-life.chatgpt.site; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#285c5b"><meta name="application-name" content="環保出坡"><meta name="apple-mobile-web-app-title" content="環保"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><link rel="manifest" href="./manifest.webmanifest?v=4"><link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=4"><title>環保出坡義工登記</title>
 <style>*{box-sizing:border-box}
 :root{--ink:#1b3544;--green:#216177;--line:#dce7eb;--muted:#506977;--pale:#e4f1f4;font:100%/1.55 "Microsoft JhengHei","PingFang TC",system-ui,sans-serif;color:var(--ink);background:#f6f9fa}
@@ -1018,6 +1018,31 @@ body[data-view=dedication] #undo{min-height:42px;margin-left:0;padding:6px}
 @media(max-width:600px){.dedicationInvite{font-size:1rem}.verseOrnament{margin-top:12px}.dedicationVerse{margin-top:7px}}
 @media(max-width:360px){.dedicationVerse{letter-spacing:.07em;padding-left:.65em}}
 
+/* Keep the location prominent and its scope on a quieter second line. */
+body .areaDetail,body #myJobs .myJob small.areaDetail,body .offerJob small.areaDetail{
+ display:block;font-size:.9rem;line-height:1.5;letter-spacing:0;font-weight:450;
+ margin-top:2px;color:#4d655e;white-space:normal;text-wrap:balance;overflow-wrap:anywhere
+}
+.task button:has(.areaDetail){align-items:flex-start}
+.task button:has(.areaDetail) .ico{margin-top:3px}
+#rowsFloor2{grid-template-columns:1fr 1fr minmax(100px,.55fr)}
+#rows .tasks .task button>span{min-width:0}
+#chips button{max-width:100%;text-align:left}
+#chips button .ico{flex:none}
+#chips button .areaDetail{font-size:.875rem}
+#offerRows .offerJob>span{width:100%}
+#offerRows .offerJob strong{min-width:0}
+#offerRows .offerJob:has(.areaDetail)>span{align-items:flex-start}
+#offerRows .offerJob:has(.areaDetail){justify-content:space-between}
+#grid td:has(.areaDetail),#statsGrid .statLine>span:first-child{white-space:normal;overflow-wrap:anywhere}
+#records .past h4 .areaDetail{color:#425e6b}
+@media(max-width:760px){
+ #rowsFloor2{grid-template-columns:1fr}
+ #myJobs .myJob:has(.areaDetail){display:grid;grid-template-columns:1fr auto;gap:8px}
+ #myJobs .myJob:has(.areaDetail)>div{grid-column:1/-1}
+ .statusLine:has(.areaDetail){flex-wrap:wrap;gap:5px}
+ .statusLine:has(.areaDetail) .times{margin-left:auto}
+}
 </style><link rel="icon" type="image/svg+xml" href="./favicon.svg?v=4"></head>
 <body data-view="home">
 <svg style="display:none" aria-hidden="true"><defs>
@@ -1171,7 +1196,7 @@ body[data-view=dedication] #undo{min-height:42px;margin-left:0;padding:6px}
 <details id="installIos"><summary>iPhone／iPad（Safari）</summary><ol><li>使用 Safari 開啟網站。</li><li>點「分享」（方框向上箭頭）；必要時先點「更多」。</li><li>選擇「加入主畫面」，若有「以網頁 App 打開」選項可開啟，再按「加入」。</li><li>回到主畫面，點選「環保」圖示。</li></ol></details>
 <details id="installAndroid"><summary>Android 手機／平板（Chrome）</summary><ol><li>使用 Chrome 開啟網站。</li><li>點右上角三個點的選單。</li><li>選「新增至主畫面」或「安裝應用程式」，再依畫面確認。</li><li>回到主畫面，點選「環保」圖示。</li></ol></details>
 <details id="installDesktop"><summary>電腦（Chrome／Edge）</summary><ol><li>開啟網站，點右上角的選單。</li><li>Chrome：從「投放、儲存及分享」選安裝網頁為應用程式；Edge：從「更多工具」或「應用程式」選安裝此網站為應用程式。</li><li>依畫面安裝並建立桌面捷徑；若找不到此選項，也可將網址加入書籤。</li></ol></details>
-<p class="guideNote"><b>安裝後：</b>請使用同一個「環保」圖示完成報到與收坡。已有未完成出坡時，先在原來開啟的地方完成，再開始使用新圖示。使用仍需網路；網站會自動檢查新版並提示更新，不必重新安裝。</p>
+<p class="guideNote"><b>安裝後：</b>請使用同一個「環保」圖示完成報到與收坡。已有未完成出坡時，先在原來開啟的地方完成，再開始使用新圖示。連上網路後，從手機主畫面開啟時會自動更新。操作進行中會等您回到首頁再更新。</p>
 <p class="helpSources">更多說明：<a href="https://support.apple.com/zh-tw/guide/iphone/iphea86e5236/ios" target="_blank" rel="noopener noreferrer">Apple</a> · <a href="https://support.google.com/chrome/answer/9658361?hl=zh-Hant" target="_blank" rel="noopener noreferrer">Chrome</a> · <a href="https://support.microsoft.com/zh-tw/edge/install-manage-or-uninstall-apps-in-microsoft-edge" target="_blank" rel="noopener noreferrer">Edge</a></p>
 </dialog>
 <dialog id="qrDialog" aria-labelledby="qrTitle"><div class="row spread"><h2 id="qrTitle">環保出坡義工登記</h2><button class="close" id="qrExit" aria-label="關閉 QR Code"><svg class="ico" aria-hidden="true"><use href="#cross"/></svg></button></div>
@@ -1265,7 +1290,21 @@ body[data-view=dedication] #undo{min-height:42px;margin-left:0;padding:6px}
 'use strict';
 const $=id=>document.getElementById(id), icon=k=>'<svg class="ico" aria-hidden="true"><use href="#'+k+'"/></svg>';
 const labels=['一樓','二樓','三樓','四樓','其他'];
-const areas=[['戶外','輕食區玻璃','輕食區地板','廊道地板','廁所','齋堂'],['廊道','女廁','男廁','法堂'],['大殿','廊道','女廁'],['歡喜地','玻璃','廁所'],['東單樓梯','西單樓梯','電梯','1~4樓垃圾整理','地下室回收物整理']].flatMap((group,f)=>group.map(area=>({area,f,full:labels[f]+'・'+area})));
+// IDs are permanent database keys. The order below is for display only.
+const areaOrder=[],areas=[];
+[
+ [[0,'戶外一（正門）'],[21,'戶外二（側門步道）'],[1,'輕食區玻璃'],[2,'輕食區地板'],[3,'廊道地板'],[4,'廁所'],[5,'齋堂']],
+ [[6,'廊道（含茶水區）'],[7,'女廁'],[8,'男廁'],[9,'法堂']],
+ [[10,'大殿（含東單窗檯及西單窗戶）'],[11,'廊道（含茶水區、功德箱、滅火器外箱）'],[12,'女廁']],
+ [[13,'歡喜地地板'],[14,'玻璃'],[15,'廁所']],
+ [[16,'東單樓梯'],[17,'西單樓梯'],[18,'電梯'],[19,'1~4樓垃圾整理'],[20,'地下室回收物整理']]
+].forEach((group,f)=>group.forEach(([i,area])=>{
+ areaOrder.push(i);areas[i]={area,f,full:labels[f]+'・'+area};
+}));
+function areaName(i,withFloor=true){
+ const {full,area}=areas[i],name=withFloor?full:area,split=name.indexOf('（');
+ return split<0?safe(name):safe(name.slice(0,split))+'<small class="areaDetail">'+safe(name.slice(split))+'</small>';
+}
 const pagesMode=true, local=false, key='tw.green.duty.v1.', api='https://evddmhl.puzhi-life.chatgpt.site/api/duties', chosen=new Set();
 let day='',due=[],entries=[],ready=false,saving=false,latest=0,timer,lastId='';
 const now=(n=0)=>new Date(Date.now()+28800000+n*86400000).toISOString(),md=d=>d.slice(5,10).replace('-','/'),clock=()=>now().slice(11,16);
@@ -1335,7 +1374,7 @@ function dutyWorkbook(list){
   return '<row r="'+j+'" ht="'+height+'" customHeight="1">'+num('A'+j,s,day)+(r.arrived?num('B'+j,s+1,excelTime(r.arrived)):'')+(r.ongoing?'':num('C'+j,s+1,excelTime(r.time)))+str('D'+j,s+2,statusOf(r,removed))+str('E'+j,s+2,labels[areas[i].f])+str('F'+j,s+2,areas[i].area)+str('G'+j,s+2,r.name)+'</row>';
  }).join('');
  file('xl/worksheets/sheet1.xml','<worksheet xmlns="'+ns+'"><dimension ref="'+range+'"/><sheetViews><sheetView workbookViewId="0" showGridLines="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><cols>'+
- [18,16,16,14,14,30,40].map((w,i)=>'<col min="'+(i+1)+'" max="'+(i+1)+'" width="'+w+'" customWidth="1"/>').join('')+'</cols><sheetData><row r="1" ht="30" customHeight="1">'+
+ [18,16,16,14,14,44,40].map((w,i)=>'<col min="'+(i+1)+'" max="'+(i+1)+'" width="'+w+'" customWidth="1"/>').join('')+'</cols><sheetData><row r="1" ht="30" customHeight="1">'+
  ['出坡日期','報到時間','完成時間','狀態','樓層','區域','出坡義工姓名'].map((t,i)=>str('ABCDEFG'[i]+'1',1,t)).join('')+'</row>'+rows+'</sheetData><autoFilter ref="'+range+'"/></worksheet>');
  const n=directory.length;
  const end=new Uint8Array([80,75,5,6,0,0,0,0,...word(n),...word(n),...int(directory.reduce((l,b)=>l+b.length,0)),...int(offset),0,0]);
@@ -1382,7 +1421,7 @@ function renderOverview(){
  $('dueAreas').replaceChildren();
  if(data){
    for(const item of data.due){
-     const li=document.createElement('li');li.textContent=areas[item.i].full+' · '+item.cycle+' · '+(item.last?'最近完成 '+item.last.replaceAll('-','/'):'尚無完成紀錄');$('dueAreas').append(li);
+     const li=document.createElement('li');li.innerHTML=areaName(item.i);li.append(document.createTextNode(' · '+item.cycle+' · '+(item.last?'最近完成 '+item.last.replaceAll('-','/'):'尚無完成紀錄')));$('dueAreas').append(li);
    }
    if(!data.due.length){const li=document.createElement('li');li.textContent='目前沒有到期且尚未報到的區域。';$('dueAreas').append(li)}
  }
@@ -1391,7 +1430,7 @@ function renderStats(list){
  const completed=list.filter(({r,removed})=>!removed&&!r.ongoing);
  const count=new Map(),last=new Map((overview?.latest||[]).map(x=>[x.area,x.last]));
  for(const {i} of completed)count.set(i,(count.get(i)||0)+1);
- $('statsGrid').innerHTML='<div class="statLine"><span>區域</span><span>次數</span><span>最近完成</span></div>'+areas.map((a,i)=>'<div class="statLine"><span>'+a.full+'</span><span>'+(count.get(i)||0)+'</span><span>'+(last.get(i)?.replaceAll('-','/')||'—')+'</span></div>').join('');
+ $('statsGrid').innerHTML='<div class="statLine"><span>區域</span><span>次數</span><span>最近完成</span></div>'+areaOrder.map(i=>'<div class="statLine"><span>'+areaName(i)+'</span><span>'+(count.get(i)||0)+'</span><span>'+(last.get(i)?.replaceAll('-','/')||'—')+'</span></div>').join('');
 }
 function updateRole(role){
  ledgerRole=role;
@@ -1440,7 +1479,7 @@ function fillLedger(){
  renderStats(list);
  const showOps=ledgerRows.some(({r})=>r.id||(r.auditEvents||[]).length);
  $('ops').hidden=!showOps;
- $('recordsTable').innerHTML=list.map((item)=>{const {r,i,removed}=item;return '<tr'+(removed?' class="removedRow"':'')+'><td>'+r.date.replaceAll('-','/')+'</td><td class="timing"><small>'+(r.arrived?'報到 '+r.arrived:'')+'</small>'+statusTag(r,removed,removed?statusOf(r,true):r.ongoing?statusOf(r):'已完成 '+r.time)+'</td><td>'+labels[areas[i].f]+'</td><td>'+areas[i].area+'</td><td>'+safe(r.name)+'</td>'+(showOps?'<td>'+ledgerActions(r,i,removed,ledgerRows.indexOf(item))+'</td>':'')+'</tr>'}).join('')||'<tr><td colspan="'+(showOps?6:5)+'" class="empty">'+(q||$('since').value||$('until').value?'查無符合條件的紀錄。':'尚無符合條件的出坡紀錄。')+'</td></tr>';
+ $('recordsTable').innerHTML=list.map((item)=>{const {r,i,removed}=item;return '<tr'+(removed?' class="removedRow"':'')+'><td>'+r.date.replaceAll('-','/')+'</td><td class="timing"><small>'+(r.arrived?'報到 '+r.arrived:'')+'</small>'+statusTag(r,removed,removed?statusOf(r,true):r.ongoing?statusOf(r):'已完成 '+r.time)+'</td><td>'+labels[areas[i].f]+'</td><td>'+areaName(i,false)+'</td><td>'+safe(r.name)+'</td>'+(showOps?'<td>'+ledgerActions(r,i,removed,ledgerRows.indexOf(item))+'</td>':'')+'</tr>'}).join('')||'<tr><td colspan="'+(showOps?6:5)+'" class="empty">'+(q||$('since').value||$('until').value?'查無符合條件的紀錄。':'尚無符合條件的出坡紀錄。')+'</td></tr>';
 }
 async function loadLedger(){
  if(!access||!$('ledger').open)return;
@@ -1701,10 +1740,10 @@ function historyView(){
  if(!$('history').open)openFloor.records=-1;
  $('records').innerHTML=labels.map((_,f)=>{
   let count=0;
-  const body=areas.map(({f:floor,area},i)=>{
+  const body=areaOrder.map(i=>{const floor=areas[i].f;
    if(floor!==f)return '';
    const past=historyFor(i);count+=past.length;
-   return '<section class="past"><h4>'+area+'</h4>'+(past.map(r=>record(r,i,true)).join('')||'<p>近兩週尚無紀錄</p>')+'</section>';
+   return '<section class="past"><h4>'+areaName(i,false)+'</h4>'+(past.map(r=>record(r,i,true)).join('')||'<p>近兩週尚無紀錄</p>')+'</section>';
   }).join('');
   return floorBlock('records',f,body,count);
  }).join('');
@@ -1721,7 +1760,7 @@ function basket(){
  const n=chosen.size;
  $('chosen').textContent=$('count').textContent='已選 '+n+' 區';
  $('clear').hidden=!n;$('help').hidden=!!n;
- $('chips').innerHTML=Array.from(chosen).map(i=>'<button type="button" data-x="'+i+'" aria-label="移除'+areas[i].full+'">'+areas[i].full+icon('cross')+'</button>').join('');
+ $('chips').innerHTML=Array.from(chosen).map(i=>'<button type="button" data-x="'+i+'" aria-label="移除'+areas[i].full+'"><span>'+areaName(i)+'</span>'+icon('cross')+'</button>').join('');
  $('save').disabled=$('open').disabled=saving||!ready||!n;
  $('dock').hidden=currentPage!=='checkin'||!n;
  if(!n&&$('sheet').open)$('sheet').close();
@@ -1732,7 +1771,7 @@ function renderOffers(){
  if(currentPage!=='offer'){$('offerRows').replaceChildren();return}
  $('offerRows').innerHTML=due.map(({i,last})=>{
   const recent=last?'最近完成 '+last.replaceAll('-','/'):'尚無完成紀錄';
-  return '<button type="button" class="offerJob" data-offer="'+i+'"><span><strong>'+areas[i].full+'</strong><b>報到<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 4l6 6-6 6"/></svg></b></span><small>'+safe(recent)+'</small></button>';
+  return '<button type="button" class="offerJob" data-offer="'+i+'"><span><strong>'+areaName(i)+'</strong><b>報到<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 4l6 6-6 6"/></svg></b></span><small>'+safe(recent)+'</small></button>';
  }).join('')||'<p class="statusEmpty">目前沒有到期且尚未報到的區域，感謝您的隨喜！</p>';
 }
 $('offerRows').onclick=e=>{
@@ -1748,7 +1787,7 @@ function render(){
  for(const r of entries)if(r.date===day)for(const i of r.areas){
   if(r.ongoing)active.set(i,r);else done.add(i);
  }
- const available=areas.map((_,i)=>i).filter(i=>!active.has(i)&&!done.has(i));
+ const available=areaOrder.filter(i=>!active.has(i)&&!done.has(i));
  const mine=[...active].filter(([,r])=>r.mine&&r.id);
  const lost=[...chosen].filter(i=>active.has(i)||done.has(i)||(currentPage==='offer'&&!due.some(item=>item.i===i)));
  if(lost.length){
@@ -1768,22 +1807,22 @@ function render(){
     if(openFloor.rows===f)openFloor.rows=-1;
     return '';
    }
-   const body=indices.map(i=>'<div class="task"><button type="button" data-id="'+i+'" aria-label="'+areas[i].full+'" aria-pressed="'+chosen.has(i)+'"><span>'+areas[i].area+'</span>'+icon('check')+'</button></div>').join('');
+   const body=indices.map(i=>'<div class="task"><button type="button" data-id="'+i+'" aria-label="'+areas[i].full+'" aria-pressed="'+chosen.has(i)+'"><span>'+areaName(i,false)+'</span>'+icon('check')+'</button></div>').join('');
    return floorBlock('rows',f,body,indices.length);
   }).join('')||'<p class="empty">'+(active.size?'今天的區域都已有人報到或完成。':'所有區域都已完成，感謝大家的出坡！')+'</p>';
  }else $('rows').replaceChildren();
  $('finishTip').hidden=!mine.length;
  if(currentPage==='finish'){
-  $('myJobs').innerHTML=mine.map(([i,r])=>'<div class="myJob"><div><strong>'+areas[i].full+'</strong><small>我已報到 · '+r.arrived+'</small></div><label><input type="checkbox" data-finish="'+r.id+'" aria-label="'+areas[i].full+' 勾選完成">完成</label>'+entryAction(r,i)+'</div>').join('');
-  $('otherJobs').innerHTML=areas.map(({full},i)=>{
+  $('myJobs').innerHTML=mine.map(([i,r])=>'<div class="myJob"><div><strong>'+areaName(i)+'</strong><small>我已報到 · '+r.arrived+'</small></div><label><input type="checkbox" data-finish="'+r.id+'" aria-label="'+areas[i].full+' 勾選完成">完成</label>'+entryAction(r,i)+'</div>').join('');
+  $('otherJobs').innerHTML=areaOrder.map(i=>{
    const r=active.get(i);
    if(!r||(r.mine&&r.id))return '';
-   return '<div class="statusLine occupied"><strong>'+full+'</strong><div class="times"><div class="entry"><time>'+r.arrived+' 報到</time>'+entryAction(r,i)+'</div></div></div>';
+   return '<div class="statusLine occupied"><strong>'+areaName(i)+'</strong><div class="times"><div class="entry"><time>'+r.arrived+' 報到</time>'+entryAction(r,i)+'</div></div></div>';
   }).join('')||(!active.size?'<p class="statusEmpty">目前沒有人在整理。</p>':'');
-  $('doneJobs').innerHTML=areas.map(({full},i)=>{
+  $('doneJobs').innerHTML=areaOrder.map(i=>{
    if(!done.has(i))return '';
    const times=historyFor(i).filter(r=>r.date===day&&!r.ongoing).map(r=>record(r,i)).join('');
-   return '<div class="statusLine finished"><strong>'+full+'</strong><div class="times">'+times+'</div></div>';
+   return '<div class="statusLine finished"><strong>'+areaName(i)+'</strong><div class="times">'+times+'</div></div>';
   }).join('')||'<p class="statusEmpty">今天還沒有完成紀錄。</p>';
  }else{
   $('myJobs').replaceChildren();$('otherJobs').replaceChildren();$('doneJobs').replaceChildren();
@@ -2079,7 +2118,7 @@ $('managerForm').onsubmit=e=>{
 };
 
 // The generated release file is public and has no record or login data.
-const APP_VERSION='69c58db7836e22ac', readingKey='evddmhl.reading-size.v1';
+const APP_VERSION='3afa1f9dfd8d818e', readingKey='evddmhl.reading-size.v1';
 function setReadingSize(size,remember=true){
  if(!['normal','large','xl'].includes(size))size='normal';
  document.documentElement.dataset.readingSize=size;
@@ -2123,12 +2162,22 @@ function updateIsSafe(){
  // Never leave a selected area, active dialog, mutation, pending undo or management session.
  return !currentPage&&!saving&&!chosen.size&&!managerBusy&&!changing&&!document.querySelector('dialog[open]')&&($('toast').hidden||$('undo').hidden);
 }
+// On a phone or installed launch, adopt a new release only at an idle home screen.
+const autoLaunch=matchMedia('(display-mode: standalone), (display-mode: fullscreen), (display-mode: minimal-ui)').matches||
+ navigator.standalone===true||/Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+let switchingRelease=false;
+function autoUpdate(){
+ if(!autoLaunch||!availableRelease||switchingRelease||document.hidden||!navigator.onLine||
+    !updateIsSafe()||new URL(location.href).searchParams.has('release'))return false;
+ switchingRelease=true;openRelease(availableRelease);return true;
+}
 function renderReleaseNotice(){
+ if(autoUpdate())return;
  $('appUpdateNotice').hidden=!availableRelease;
  if(!availableRelease)return;
  const safe=updateIsSafe();
  $('applyAppUpdate').disabled=!safe;
- const hint=safe?'點「更新網頁」取得最新功能，既有報到紀錄與字級設定會保留。':'請先完成目前操作、回到首頁（管理者請先登出）再更新。';
+ const hint=autoLaunch&&!safe?'請先完成操作，返回首頁後會自動更新。':safe?'點「更新網頁」取得最新功能，既有報到紀錄與字級設定會保留。':'請先完成目前操作、回到首頁（管理者請先登出）再更新。';
  if($('updateHint').textContent!==hint)$('updateHint').textContent=hint;
 }
 async function checkRelease(manual=false){
@@ -2173,8 +2222,8 @@ if(/^https?:$/.test(location.protocol)){
  window.addEventListener('pageshow',event=>{if(event.persisted)checkRelease(true)});
  setInterval(()=>checkRelease(),180000);
  setInterval(renderReleaseNotice,1000);
- document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkRelease()});
- window.addEventListener('focus',()=>checkRelease());
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkRelease(autoLaunch)});
+ window.addEventListener('focus',()=>checkRelease(autoLaunch));
  window.addEventListener('online',()=>checkRelease(true));
 }else{
  $('versionState').textContent='單機版';$('checkAppUpdate').hidden=true;

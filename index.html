@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-Hant-TW">
 <head>
-<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-CS4ttMdhqSjRlwRecuGXQa3B0hAaXpV0NFLEt6smeTk='; style-src 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://evddmhl.puzhi-life.chatgpt.site; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-4/ItarGyHBU2HwAAF0WYiXe5AdOwmvgAIdY4u2zV8PA='; style-src 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://evddmhl.puzhi-life.chatgpt.site; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#285c5b"><meta name="application-name" content="環保出坡"><meta name="apple-mobile-web-app-title" content="環保"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><link rel="manifest" href="./manifest.webmanifest?v=4"><link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=4"><title>環保出坡義工登記</title>
 <style>*{box-sizing:border-box}
 :root{--ink:#1b3544;--green:#216177;--line:#dce7eb;--muted:#506977;--pale:#e4f1f4;font:100%/1.55 "Microsoft JhengHei","PingFang TC",system-ui,sans-serif;color:var(--ink);background:#f6f9fa}
@@ -1816,15 +1816,11 @@ function renderOffers(){
  $('offerCount').textContent=due.length+' 區';
  $('offerTip').hidden=!due.length;
  if(currentPage!=='offer'){$('offerRows').replaceChildren();return}
- // The API orders overdue areas by priority. First appearance determines floor order.
- const floors=new Map();
- for(const item of due){
-  const f=areas[item.i].f;
-  if(!floors.has(f))floors.set(f,[]);
-  floors.get(f).push(item);
- }
- if(!floors.has(openFloor.offerRows))openFloor.offerRows=-1;
- $('offerRows').innerHTML=Array.from(floors,([f,items])=>{
+ // Keep the standard floor order and preserve the API's overdue order within each floor.
+ const floors=labels.map((_,f)=>due.filter(item=>areas[item.i].f===f));
+ if(!floors[openFloor.offerRows]?.length)openFloor.offerRows=-1;
+ $('offerRows').innerHTML=floors.map((items,f)=>{
+  if(!items.length)return '';
   const body=items.map(({i,last})=>{
    const recent=last?'最近完成 '+last.replaceAll('-','/'):'尚無完成紀錄';
    return '<button type="button" class="offerJob" data-offer="'+i+'"><span><strong>'+areaName(i,false)+'</strong><b>報到<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 4l6 6-6 6"/></svg></b></span><small>'+safe(recent)+'</small></button>';
@@ -2177,7 +2173,7 @@ $('managerForm').onsubmit=e=>{
 };
 
 // The generated release file is public and has no record or login data.
-const APP_VERSION='f6a6ab61c784afef', readingKey='evddmhl.reading-size.v1';
+const APP_VERSION='c501ae5f59b59485', readingKey='evddmhl.reading-size.v1';
 function setReadingSize(size,remember=true){
  if(!['normal','large','xl'].includes(size))size='normal';
  document.documentElement.dataset.readingSize=size;

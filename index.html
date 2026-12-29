@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-Hant-TW">
 <head>
-<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-6q/LGgMvKgnNFsuaudpARRvLwqoBt7fzNKFCrdOvqeM='; style-src 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://evddmhl.puzhi-life.chatgpt.site; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-CS4ttMdhqSjRlwRecuGXQa3B0hAaXpV0NFLEt6smeTk='; style-src 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://evddmhl.puzhi-life.chatgpt.site; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#285c5b"><meta name="application-name" content="環保出坡"><meta name="apple-mobile-web-app-title" content="環保"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><link rel="manifest" href="./manifest.webmanifest?v=4"><link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=4"><title>環保出坡義工登記</title>
 <style>*{box-sizing:border-box}
 :root{--ink:#1b3544;--green:#216177;--line:#dce7eb;--muted:#506977;--pale:#e4f1f4;font:100%/1.55 "Microsoft JhengHei","PingFang TC",system-ui,sans-serif;color:var(--ink);background:#f6f9fa}
@@ -392,7 +392,7 @@ h1{font-size:1.1rem;letter-spacing:0;gap:7px}
 }
 @media(max-width:365px){.myJob{gap:7px}.myJob strong{font-size:.94rem}.myJob .remove{font-size:.89rem}.myJob label{padding:6px}.myJob label input{width:19px;height:19px}}
 
-#rows{padding:4px 0 8px}
+#rows,#offerRows{padding:4px 0 8px}
 .floorGroup+.floorGroup{border-top:1px solid var(--line)}
 .floorGroup h3{display:block;background:none;padding:0;margin:0}
 .floorToggle{display:flex;width:100%;align-items:center;min-height:64px;padding:10px 10px 10px 7px;color:#1b4458;gap:12px;text-align:left;font-size:1.15rem;font-weight:650;letter-spacing:.04em;border-radius:9px}
@@ -415,7 +415,7 @@ h1{font-size:1.1rem;letter-spacing:0;gap:7px}
  .floorToggle .floorCount{font-size:.97rem}
  .floorGroup .tasks{padding:1px 2px 15px}
  #guide{padding:14px 4px 4px;line-height:1.55}
- #rows{padding:3px 0}
+ #rows,#offerRows{padding:3px 0}
 }
 @media(hover:none){.floorToggle:hover{background:transparent}}
 
@@ -635,7 +635,7 @@ body[data-view=home] .foot{padding-top:4px}
  #roles .roleChoice{min-height:90px;padding-block:13px}
 }
 #offerPanel{--state-ink:#42622f;--state-wash:#eef4e4;--state-line:#d9e4cd}
-#offerRows{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding:16px 0 20px}
+#offerRows .tasks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding:16px 0 20px}
 .offerJob{background:#f7faf4;color:#1b4150;display:flex;flex-direction:column;align-items:stretch;justify-content:center;text-align:left;gap:4px;padding:12px 14px;min-height:82px;border:1px solid #d7e2cb;border-radius:12px}
 .offerJob:hover,.offerJob:focus-visible{border-color:#628558;background:#eef5e6}
 .offerJob span{display:flex;align-items:center;justify-content:space-between;gap:6px}
@@ -644,9 +644,9 @@ body[data-view=home] .foot{padding-top:4px}
 .offerJob b svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2}
 .offerJob small{font-size:.94rem;color:#45616a;line-height:1.6}
 #offerRows .statusEmpty{grid-column:1/-1}
-@media(max-width:940px){#offerRows{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:940px){#offerRows .tasks{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:690px){
- #offerRows{grid-template-columns:1fr;gap:9px;padding:12px 0}
+ #offerRows .tasks{grid-template-columns:1fr;gap:9px;padding:12px 0}
  .offerJob{padding:10px 12px;min-height:76px}
  #offerPanel .groupTitle{min-height:55px;padding:9px 0}
 }
@@ -805,7 +805,7 @@ body:not([data-view=home]) #headline{font-size:1.8rem;line-height:1.45;font-weig
 .task:has(button[aria-pressed=true]){border-color:#398375;background:#e8f3ed}
 .task button[aria-pressed=true]{color:#255e53;background:#e8f3ed}
 #offerPanel{--state-ink:#4c6538;--state-wash:#edf3e6;--state-line:#d8e3cd}
-#offerRows{gap:12px;padding:17px 0 20px}
+#offerRows .tasks{gap:12px;padding:17px 0 20px}
 .offerJob{background:#fafcf8;border-color:#dce5d4;border-radius:12px;color:#2b4842;padding:13px 15px;min-height:88px;gap:6px;box-shadow:0 1px 4px #32534006}
 .offerJob:hover,.offerJob:focus-visible{border-color:#668659;background:#eef4e9}
 .offerJob strong{font-size:1.08rem;font-weight:650;line-height:1.5;color:#2a4840}
@@ -890,7 +890,7 @@ tbody tr:hover{background:#f4f8f5}
  #workList .groupTitle b{font-size:1rem;padding:2px 8px}
  #workList .groupTitle>span{font-size:.91rem}
  .floorToggle{font-size:1.08rem;min-height:58px}
- #offerRows{padding:12px 0;gap:9px}
+ #offerRows .tasks{padding:12px 0;gap:9px}
  .offerJob{min-height:80px;padding:12px 11px}
  .offerJob strong{font-size:1.04rem}
  #ledger .editRow button{min-height:44px}
@@ -1044,7 +1044,7 @@ body .areaDetail,body #myJobs .myJob small.areaDetail,body .offerJob small.areaD
  .statusLine:has(.areaDetail) .times{margin-left:auto}
 }
 /* Keep each selectable area distinct from the floor heading and its neighbours. */
-#rows .tasks,#offerRows{gap:14px;padding-block:14px 20px}
+#rows .tasks,#offerRows .tasks{gap:14px;padding-block:14px 20px}
 #rows .task,#offerRows .offerJob{
  border:1px solid #678b84;border-radius:12px;background:#f4f9f7;
  box-shadow:0 2px 0 #d6e4df
@@ -1073,7 +1073,7 @@ body .areaDetail,body #myJobs .myJob small.areaDetail,body .offerJob small.areaD
 #rows .task>button[aria-pressed=true] .areaDetail,#offerRows .offerJob:active small{color:#e4f6f2}
 #rows .task>button[aria-pressed=true] .ico{visibility:visible;color:inherit}
 @media(max-width:760px){
- #rows .tasks,#offerRows{gap:12px 10px;padding-block:12px 18px}
+ #rows .tasks,#offerRows .tasks{gap:12px 10px;padding-block:12px 18px}
  #rows .task>button{padding:11px 10px;gap:5px;min-height:52px}
  #rows .task>button .ico{width:19px;height:19px}
 }
@@ -1192,7 +1192,7 @@ body .areaDetail,body #myJobs .myJob small.areaDetail,body .offerJob small.areaD
 </section>
 <div id="workList" hidden>
  <section id="offerPanel" class="listing" hidden aria-labelledby="offerTitle">
-  <div class="groupTitle"><h2 id="offerTitle"><svg class="ico" aria-hidden="true"><use href="#pin"/></svg>今天可報到 <b id="offerCount">—</b></h2><span id="offerTip">點選區域報到</span></div>
+  <div class="groupTitle"><h2 id="offerTitle"><svg class="ico" aria-hidden="true"><use href="#pin"/></svg>今天可報到 <b id="offerCount">—</b></h2><span id="offerTip">點樓層，選區域報到</span></div>
   <div id="offerRows"><p class="statusEmpty">正在讀取出坡紀錄…</p></div>
  </section>
  <section id="arrivalPanel" class="listing" hidden aria-labelledby="pendingTitle">
@@ -1708,7 +1708,7 @@ $('adminEditForm').onsubmit=async e=>{
  finally{saving=false;$('adminEditSave').disabled=false;$('adminEditClose').disabled=false;basket()}
 };
 
-const openFloor={rows:-1,records:-1};
+const openFloor={rows:-1,records:-1,offerRows:-1};
 const pageTitles={checkin:'出坡報到',finish:'出坡完成',offer:'隨喜出坡',dedication:'收坡迴向'};
 let currentPage='';
 // A fresh load always starts at the home screen, even after reloading a checklist.
@@ -1726,7 +1726,7 @@ function showPage(role){
  if(!ready){$('myJobs').textContent='正在讀取報到紀錄…';$('doneJobs').textContent='正在讀取完成紀錄…'}
  $('switchRole').hidden=home;
  $('headline').textContent=home?'一念心靜，一方地淨':pageTitles[role];
- openFloor.rows=-1;
+ openFloor.rows=openFloor.offerRows=-1;
  chosen.clear();$('form').reset();$('alert').textContent='';
  if(ready)render();else basket();
  window.scrollTo(0,0);
@@ -1762,7 +1762,7 @@ function floorBlock(group,f,body,count){
   '<svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button></h3>'+
   '<div class="'+(group==='records'?'pastList':'tasks')+'" id="'+id+'" role="region" aria-labelledby="'+id+'Label"'+(open?'':' hidden')+'>'+body+'</div></section>';
 }
-for(const group of ['rows','records']){
+for(const group of ['rows','records','offerRows']){
  $(group).addEventListener('click',event=>{
   const button=event.target.closest('[data-floor]');
   if(!button)return;
@@ -1775,11 +1775,11 @@ for(const group of ['rows','records']){
   }
   if(openFloor[group]===f){
    const pane=$(button.getAttribute('aria-controls'));
-   const top=group==='rows'?0:$('records').getBoundingClientRect().top;
-   const bottom=group==='rows'?($('dock').hidden?innerHeight:$('dock').getBoundingClientRect().top):$('records').getBoundingClientRect().bottom;
+   const top=group!=='records'?0:$('records').getBoundingClientRect().top;
+   const bottom=group!=='records'?($('dock').hidden?innerHeight:$('dock').getBoundingClientRect().top):$('records').getBoundingClientRect().bottom;
    const rect=button.getBoundingClientRect();
    const shift=Math.min(rect.top-top-8,pane.getBoundingClientRect().bottom-bottom+10);
-   if(rect.top<top||shift>0)(group==='rows'?window:$('records')).scrollBy({top:shift});
+   if(rect.top<top||shift>0)(group!=='records'?window:$('records')).scrollBy({top:shift});
   }
  });
 }
@@ -1816,9 +1816,21 @@ function renderOffers(){
  $('offerCount').textContent=due.length+' 區';
  $('offerTip').hidden=!due.length;
  if(currentPage!=='offer'){$('offerRows').replaceChildren();return}
- $('offerRows').innerHTML=due.map(({i,last})=>{
-  const recent=last?'最近完成 '+last.replaceAll('-','/'):'尚無完成紀錄';
-  return '<button type="button" class="offerJob" data-offer="'+i+'"><span><strong>'+areaName(i)+'</strong><b>報到<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 4l6 6-6 6"/></svg></b></span><small>'+safe(recent)+'</small></button>';
+ // The API orders overdue areas by priority. First appearance determines floor order.
+ const floors=new Map();
+ for(const item of due){
+  const f=areas[item.i].f;
+  if(!floors.has(f))floors.set(f,[]);
+  floors.get(f).push(item);
+ }
+ if(!floors.has(openFloor.offerRows))openFloor.offerRows=-1;
+ $('offerRows').innerHTML=Array.from(floors,([f,items])=>{
+  const body=items.map(({i,last})=>{
+   const recent=last?'最近完成 '+last.replaceAll('-','/'):'尚無完成紀錄';
+   return '<button type="button" class="offerJob" data-offer="'+i+'"><span><strong>'+areaName(i,false)+'</strong><b>報到<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 4l6 6-6 6"/></svg></b></span><small>'+safe(recent)+'</small></button>';
+
+  }).join('');
+  return floorBlock('offerRows',f,body,items.length);
  }).join('')||'<p class="statusEmpty">目前沒有到期且尚未報到的區域，感謝您的隨喜！</p>';
 }
 $('offerRows').onclick=e=>{
@@ -2165,7 +2177,7 @@ $('managerForm').onsubmit=e=>{
 };
 
 // The generated release file is public and has no record or login data.
-const APP_VERSION='f413c728cf099e39', readingKey='evddmhl.reading-size.v1';
+const APP_VERSION='f6a6ab61c784afef', readingKey='evddmhl.reading-size.v1';
 function setReadingSize(size,remember=true){
  if(!['normal','large','xl'].includes(size))size='normal';
  document.documentElement.dataset.readingSize=size;

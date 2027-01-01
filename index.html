@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-Hant-TW">
 <head>
-<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-4/ItarGyHBU2HwAAF0WYiXe5AdOwmvgAIdY4u2zV8PA='; style-src 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://evddmhl.puzhi-life.chatgpt.site; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-qKlmBhQYE/cFHFD7vHkhVtzMiOrlEt77ExFLMwx9ftU='; style-src 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://evddmhl.puzhi-life.chatgpt.site; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#285c5b"><meta name="application-name" content="環保出坡"><meta name="apple-mobile-web-app-title" content="環保"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><link rel="manifest" href="./manifest.webmanifest?v=4"><link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=4"><title>環保出坡義工登記</title>
 <style>*{box-sizing:border-box}
 :root{--ink:#1b3544;--green:#216177;--line:#dce7eb;--muted:#506977;--pale:#e4f1f4;font:100%/1.55 "Microsoft JhengHei","PingFang TC",system-ui,sans-serif;color:var(--ink);background:#f6f9fa}
@@ -1090,6 +1090,68 @@ body .areaDetail,body #myJobs .myJob small.areaDetail,body .offerJob small.areaD
  #rows .task>button[aria-pressed=true] .ico{color:ButtonText}
  #rows .task:has(:focus-visible),#offerRows .offerJob:focus-visible{outline-color:Highlight}
 }
+
+/* Personal history: secondary home action and a read-only monthly view. */
+#roles #personal{
+ --card-bg:#f3f8f7;--accent:#245e58;--tint:#e1efe9;--card-border:#c9ded6;
+ grid-column:1/-1;flex-direction:row;align-items:center;min-height:85px;
+ padding:15px 22px;gap:16px;margin-top:5px;box-shadow:none;border-radius:15px
+}
+#roles #personal .roleIcon{width:47px;height:47px;border-radius:13px}
+#roles #personal .roleIcon svg{width:27px;height:27px}
+#roles #personal strong{font-size:1.15rem;letter-spacing:.04em}
+#roles #personal .roleWords{gap:2px}
+#roles #personal .roleWords>span{font-size:.98rem}
+@media(min-width:980px){
+ #roles #personal,#roles #adminOpen{grid-column:span 2}
+}
+#personalPanel{max-width:750px;margin:0 auto 22px;color:#244542}
+.myMonths,.mineTools,.mineDayTitle,.mineArea{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.myMonths h2{font-size:1.28rem;font-weight:650;color:#174e4b;letter-spacing:.035em;text-align:center;margin:0}
+#personalPanel button{min-height:44px;padding:7px 15px;border-radius:10px;font-size:1rem;font-weight:600;color:#225b55}
+.myMonths button{background:white;border:1px solid #9ab9b3;white-space:nowrap}
+#personalPanel button:disabled{opacity:.45;cursor:default}
+#mineTotals{display:grid;grid-template-columns:1fr 1fr;align-items:center;margin:14px 0 2px;padding:16px 0;border:1px solid #c8ddd6;background:#e6f1ed;border-radius:15px}
+#mineTotals>div{display:flex;align-items:center;justify-content:center;gap:9px;font-size:1rem;color:#315d56}
+#mineTotals>div+div{border-left:1px solid #adcac2}
+#mineTotals strong{font-size:1.8rem;line-height:1.25;color:#194f49;font-variant-numeric:tabular-nums}
+#personalPanel .mineTools button{font-size:.94rem;padding-inline:4px;gap:6px}
+.mineTools .ico{width:17px;height:17px}
+#mineList{display:grid;gap:14px;line-height:1.5}
+.mineDay{background:white;border:1px solid #cbded8;border-radius:15px;overflow:hidden;box-shadow:0 2px 5px #234e4206}
+.mineDayTitle{padding:11px 17px;background:#f0f6f3;color:#285a52}
+.mineDayTitle h3{margin:0;padding:0;color:inherit;background:none;font-size:1.07rem;letter-spacing:.025em}
+.mineDayTitle span{font-size:.92rem}
+.mineLine{margin:0 17px;padding:14px 0}
+.mineLine+.mineLine{border-top:1px solid #d9e5df}
+.mineArea{align-items:flex-start}
+.mineArea strong{min-width:0;font-size:1.04rem;font-weight:650}
+.mineState{flex:none;border-radius:7px;font-size:.88rem;font-weight:600;padding:3px 9px;background:#e4f3ec;color:#216248}
+.mineState.pending{background:#fdf0d9;color:#805315}
+.mineTime{display:flex;gap:5px 22px;flex-wrap:wrap;font-size:.98rem;font-variant-numeric:tabular-nums;color:#48615c;margin-top:6px}
+#mineNote{margin:15px 4px 0;line-height:1.65;font-size:.92rem;color:#506861}
+.mineBlank{padding:27px 14px;text-align:center;background:#fff;color:#48615c;border:1px solid #d4e2db;border-radius:15px;margin:0}
+@media(max-width:760px){
+ #roles #personal{padding:13px 14px;gap:12px;min-height:83px}
+ #roles #personal .roleWords>span{font-size:.92rem}
+ #roles #personal .roleIcon{width:41px;height:41px}
+ #roles #personal .roleIcon svg{width:24px;height:24px}
+ #roles #adminOpen{margin-top:0}
+ .myMonths h2{font-size:1.12rem}
+ #personalPanel .myMonths button{padding:6px 12px}
+ .mineLine{margin:0 13px}
+ .mineDayTitle{padding:10px 13px}
+}
+@media(max-width:500px){
+ #mineTotals{padding:12px 0}
+ #mineTotals>div{flex-direction:column;gap:3px;font-size:.96rem}
+}
+@media(max-width:374px){
+ #personalPanel .myMonths button{padding-inline:8px}
+ .myMonths{gap:4px}
+ .myMonths h2{font-size:1rem;letter-spacing:0}
+ .mineTime{gap:4px 12px}
+}
 </style><link rel="icon" type="image/svg+xml" href="./favicon.svg?v=4"></head>
 <body data-view="home">
 <svg style="display:none" aria-hidden="true"><defs>
@@ -1178,12 +1240,33 @@ body .areaDetail,body #myJobs .myJob small.areaDetail,body .offerJob small.areaD
  <span class="roleIcon"><svg viewBox="0 0 32 32" aria-hidden="true"><use href="#dedicationLotus"/></svg></span>
  <span class="roleWords"><strong>收坡迴向</strong><span>大殿禮佛、告假與迴向</span></span>
 </button>
+<button id="personal" type="button" class="roleChoice" aria-controls="personalPanel">
+ <span class="roleIcon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.5" width="18" height="17" rx="3"/><path d="M7.5 2.5v4m9-4v4M3 9.5h18m-12.5 6 2.3 2.3 4.8-5"/></svg></span>
+ <span class="roleWords"><strong>我的出坡紀錄</strong><span>按月查看出坡日期、時間與區域</span></span>
+</button>
 <button id="adminOpen" type="button" class="roleChoice" aria-haspopup="dialog">
  <span class="roleIcon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4.5" y="10" width="15" height="11" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5.5V18"/><circle cx="12" cy="15" r=".8" fill="currentColor" stroke="none"/></svg></span>
  <span class="roleWords"><strong>出坡管理</strong><span>登入管理表，查詢或匯出紀錄</span></span><span class="adminBadge" aria-hidden="true">需登入</span>
 </button>
 </section>
 <div id="toast" class="row" hidden role="status"><span id="message"></span><button id="undo" hidden>撤銷</button></div>
+<section id="personalPanel" hidden aria-labelledby="headline">
+ <div class="myMonths">
+  <button type="button" id="minePrev" aria-label="上個月">上月</button>
+  <h2 id="mineMonth" aria-live="polite">本月</h2>
+  <button type="button" id="mineNext" aria-label="下個月">下月</button>
+ </div>
+ <div id="mineTotals" hidden>
+  <div><strong id="mineDays"></strong>出坡天數</div>
+  <div><strong id="mineDone"></strong>完成區域數</div>
+ </div>
+ <div class="mineTools">
+  <button type="button" id="mineToday">回本月</button>
+  <button type="button" id="mineReload"><svg class="ico" aria-hidden="true"><use href="#update"/></svg>更新紀錄</button>
+ </div>
+ <div id="mineList" role="status" aria-live="polite"></div>
+ <p id="mineNote"></p>
+</section>
 <section id="dedicationPanel" hidden aria-labelledby="verseTitle">
  <p class="dedicationInvite">收坡後，您可以到大殿禮佛，<wbr>向佛菩薩告假，並誦偈迴向。</p>
  <div class="verseOrnament" aria-hidden="true"><svg viewBox="0 0 32 32"><use href="#dedicationLotus"/></svg></div>
@@ -1231,6 +1314,7 @@ body .areaDetail,body #myJobs .myJob small.areaDetail,body .offerJob small.areaD
 <section class="guideSection"><h3><svg class="ico" aria-hidden="true"><use href="#pen"/></svg>出坡報到</h3><ol><li>點選「出坡報到」，展開樓層，勾選要整理的區域（可複選）。</li><li>點下方「填寫姓名報到」，輸入姓名；多人請用頓號「、」分隔。</li><li>點「確認報到」。成功後會進入出坡完成頁，所選區域顯示為整理中。</li></ol></section>
 <section class="guideSection"><h3><svg class="ico" aria-hidden="true"><use href="#check"/></svg>出坡完成</h3><ol><li>整理完成後，從同一個手機及瀏覽器開啟「出坡完成」。</li><li>在自己報到的區域旁勾選「完成」。確認該區移至已完成。</li><li>若不小心勾選，可立即按「撤銷」；若忘記完成或找不到報到紀錄，請管理者協助。</li></ol></section>
 <section class="guideSection"><h3><svg class="ico" aria-hidden="true"><use href="#pin"/></svg>隨喜出坡</h3><p>查詢今日仍需要人整理的區域，點選適合的區域、填寫姓名並報到；收坡後同樣到「出坡完成」勾選。</p></section>
+<section class="guideSection"><h3><svg class="ico" aria-hidden="true"><use href="#cal"/></svg>我的出坡紀錄</h3><p>用報到時的手機和瀏覽器開啟，點「上月」或「下月」按月查詢。共用同一瀏覽器的報到紀錄會合併顯示，不會列出姓名。</p></section>
 <section class="guideSection"><h3><svg class="ico" aria-hidden="true"><use href="#dedicationLotus"/></svg>收坡迴向</h3><p>今天報到的區域全部勾選完成後，會自動開啟「收坡迴向」。您也可以從首頁開啟，前往大殿禮佛、向佛菩薩告假並誦偈迴向。</p></section>
 <section class="guideSection"><h3><svg class="ico" aria-hidden="true"><use href="#clock"/></svg>查詢紀錄</h3><p>在出坡功能頁下方點「近兩週紀錄」查看各區整理情形。「更新」會同步最新紀錄，不會重設資料。</p></section>
 <section class="guideSection"><h3><svg class="ico" aria-hidden="true"><use href="#list"/></svg>出坡管理</h3><p>僅管理人員登入。共用帳號可查詢及匯出；獨立管理者可修正紀錄；站主亦可管理帳號與密碼。義工姓名不會顯示在公開頁面。</p></section>
@@ -1709,7 +1793,7 @@ $('adminEditForm').onsubmit=async e=>{
 };
 
 const openFloor={rows:-1,records:-1,offerRows:-1};
-const pageTitles={checkin:'出坡報到',finish:'出坡完成',offer:'隨喜出坡',dedication:'收坡迴向'};
+const pageTitles={checkin:'出坡報到',finish:'出坡完成',offer:'隨喜出坡',dedication:'收坡迴向',personal:'我的出坡紀錄'};
 let currentPage='';
 // A fresh load always starts at the home screen, even after reloading a checklist.
 if(history.state?.currentPage)history.replaceState(null,'');
@@ -1718,7 +1802,10 @@ function showPage(role){
  currentPage=role;
  document.body.dataset.view=home?'home':role;
  $('roles').hidden=!home;
- $('workList').hidden=home||role==='dedication';
+ $('workList').hidden=home||role==='dedication'||role==='personal';
+ $('personalPanel').hidden=role!=='personal';
+ resetPersonal();
+ if(role==='personal')loadPersonal();
  $('dedicationPanel').hidden=role!=='dedication';
  $('offerPanel').hidden=role!=='offer';
  $('arrivalPanel').hidden=role!=='checkin';
@@ -1737,7 +1824,7 @@ for(const role of Object.keys(pageTitles)){
   if(saving)return;
   try{history.pushState({currentPage:role},'')}catch{}
   showPage(role);
-  if(role!=='dedication')refresh();
+  if(role!=='dedication'&&role!=='personal')refresh();
  };
 }
 $('switchRole').onclick=()=>{
@@ -1885,14 +1972,98 @@ function render(){
  basket();if($('history').open)historyView();
 }
 
+let deviceSaved=true;
 function makeDeviceKey(){
  const slot='evddmhl.duty.device.v1';
  try{const current=localStorage.getItem(slot);if(current&&/^[a-f0-9]{64}$/.test(current))return current}catch{}
  const value=Array.from(crypto.getRandomValues(new Uint8Array(32)),n=>n.toString(16).padStart(2,'0')).join('');
- try{localStorage.setItem(slot,value)}catch{}
+ try{localStorage.setItem(slot,value);deviceSaved=localStorage.getItem(slot)===value}catch{deviceSaved=false}
  return value;
 }
 const device=makeDeviceKey();
+let personalRequest=null,personalMonth='',personalCurrent='';
+const myDeviceNote='只顯示在這個瀏覽器報到的紀錄。共用裝置的紀錄會合併顯示，換手機、換瀏覽器或清除網站資料後，可能無法再查到。';
+function resetPersonal(){
+ personalRequest?.abort();personalRequest=null;personalMonth=personalCurrent='';
+ $('mineList').replaceChildren();$('mineTotals').hidden=true;
+ $('mineDays').textContent=$('mineDone').textContent=$('mineNote').textContent='';
+}
+function personalControls(){
+ const busy=!!personalRequest;
+ $('minePrev').disabled=busy||!personalMonth||personalMonth==='1000-01';
+ $('mineNext').disabled=busy||!personalMonth||personalMonth>=personalCurrent;
+ $('mineToday').disabled=busy||personalMonth===personalCurrent;
+ $('mineReload').disabled=busy;
+ $('mineMonth').textContent=personalMonth?personalMonth.slice(0,4)+' 年 '+Number(personalMonth.slice(5))+' 月':'本月';
+}
+function personalShift(diff){
+ if(!personalMonth||personalRequest)return;
+ const stamp=new Date(personalMonth+'-01T00:00:00Z');
+ stamp.setUTCMonth(stamp.getUTCMonth()+diff);
+ loadPersonal(stamp.toISOString().slice(0,7));
+}
+function renderPersonal(data){
+ const days=new Map();
+ let completed=0;
+ for(const entry of data.entries){
+  for(const i of entry.areas){
+   if(!areas[i])continue;
+   if(!days.has(entry.date))days.set(entry.date,[]);
+   days.get(entry.date).push({i,arrived:entry.arrived,finished:entry.finished});
+   if(entry.finished)completed++;
+  }
+ }
+ $('mineDays').textContent=String(days.size);
+ $('mineDone').textContent=String(completed);
+ $('mineTotals').hidden=false;
+ $('mineNote').textContent=(data.guest?myDeviceNote:'這裡顯示目前登入帳號報到的紀錄。')+' 同一天只算一天，每完成一區計一次。';
+ if(!deviceSaved&&data.guest)$('mineNote').textContent='目前瀏覽器無法保存裝置識別，關閉或重新整理後可能無法查到這次紀錄。';
+ $('mineList').innerHTML=Array.from(days,([date,items])=>{
+  const weekday='日一二三四五六'[new Date(date+'T00:00:00Z').getUTCDay()];
+  const label=Number(date.slice(5,7))+' 月 '+Number(date.slice(8))+' 日　週'+weekday;
+  const lines=items.map(({i,arrived,finished})=>{
+   const status=finished?'已完成':date===data.today?'整理中':'未完成';
+   return '<div class="mineLine"><div class="mineArea"><strong>'+areaName(i)+'</strong><span class="mineState'+(finished?'':' pending')+'">'+status+'</span></div>'+
+    '<div class="mineTime"><span>報到 '+safe(arrived||'未記錄')+'</span>'+(finished?'<span>完成 '+safe(finished)+'</span>':'')+'</div></div>';
+  }).join('');
+  return '<section class="mineDay"><div class="mineDayTitle"><h3>'+safe(label)+'</h3><span>'+items.length+' 區</span></div>'+lines+'</section>';
+ }).join('')||'<p class="mineBlank">這個月尚無出坡紀錄</p>';
+}
+async function loadPersonal(month=''){
+ if(currentPage!=='personal')return;
+ personalRequest?.abort();
+ const ctrl=personalRequest=new AbortController();
+ const timeout=setTimeout(()=>ctrl.abort(),15000);
+ personalMonth=month;
+ personalControls();
+ $('mineTotals').hidden=true;$('mineNote').textContent='';
+ $('mineList').innerHTML='<p class="mineBlank">正在讀取出坡紀錄…</p>';
+ try{
+  const url=new URL(api,location.href);
+  url.searchParams.set('scope','mine');
+  if(month)url.searchParams.set('month',month);
+  const response=await fetch(url,{headers:{'X-Duty-Key':device},credentials:pagesMode?'omit':'same-origin',cache:'no-store',redirect:'error',signal:ctrl.signal});
+  if(!response.ok)throw Error('history');
+  const data=await response.json();
+  if(personalRequest!==ctrl||currentPage!=='personal')return;
+  if(!data.month||!Array.isArray(data.entries)||typeof data.guest!=='boolean'||(month&&month!==data.month))throw Error('history');
+  personalCurrent=data.today.slice(0,7);personalMonth=data.month;
+  renderPersonal(data);
+ }catch{
+  if(personalRequest===ctrl)$('mineList').innerHTML='<p class="mineBlank">暫時無法讀取，請確認網路後按「更新紀錄」。</p>';
+ }finally{
+  clearTimeout(timeout);
+  if(personalRequest===ctrl){personalRequest=null;personalControls()}
+ }
+}
+$('minePrev').onclick=()=>personalShift(-1);
+$('mineNext').onclick=()=>personalShift(1);
+$('mineToday').onclick=()=>loadPersonal();
+$('mineReload').onclick=()=>loadPersonal(personalMonth);
+document.addEventListener('visibilitychange',()=>{
+ if(!document.hidden&&currentPage==='personal')loadPersonal(personalMonth===personalCurrent?'':personalMonth);
+});
+
 $('shareQR').onclick=()=>$('qrDialog').showModal();
 $('qrExit').onclick=()=>$('qrDialog').close();
 const wantsAdmin=()=>location.hash==='#admin'||new URLSearchParams(location.search).get('admin')==='1';
@@ -2173,7 +2344,7 @@ $('managerForm').onsubmit=e=>{
 };
 
 // The generated release file is public and has no record or login data.
-const APP_VERSION='c501ae5f59b59485', readingKey='evddmhl.reading-size.v1';
+const APP_VERSION='51aa2d9c9b043ace', readingKey='evddmhl.reading-size.v1';
 function setReadingSize(size,remember=true){
  if(!['normal','large','xl'].includes(size))size='normal';
  document.documentElement.dataset.readingSize=size;
